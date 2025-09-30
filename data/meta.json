@@ -1,0 +1,13 @@
+{
+  "lastUpdated": "2026-12-02T05:53:12.381Z",
+  "counts": {
+    "systems": 6,
+    "test": 0,
+    "software": 0,
+    "total": 6
+  },
+  "lastAttempt": {
+    "status": "success",
+    "completedAt": "2026-12-02T15:48:23.000Z"
+  }
+}

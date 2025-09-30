@@ -1,0 +1,14 @@
+{
+  "lastUpdated": "2026-12-02T15:49:23.932Z",
+  "lastAttempt": {
+    "status": "success",
+    "completedAt": "2026-12-02T15:49:23.932Z"
+  },
+  "counts": {
+    "total": 23,
+    "pinned": 5,
+    "systems": 0,
+    "test": 1,
+    "software": 22
+  }
+}
