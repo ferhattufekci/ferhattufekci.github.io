@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, expectSection } from './fixtures.mjs';
-import { mockCatalog } from './data/catalog.mjs';
+import { mockCatalog, repo } from './data/catalog.mjs';
 
 test('R-SYNC-UI-03 | disclosure stays read-only and preserves catalog details when metadata cannot be loaded', async ({ page }) => {
   await mockCatalog(page, { 'meta.json': 'network-error', 'github-meta.json': 'malformed-json' });
@@ -60,3 +60,25 @@ test('R-SYNC-UI-05 | the card fits a short viewport and its last link is reachab
   await expect(card.locator('.sync-card-entry')).toBeFocused();
   await expect(card.locator('.sync-card-entry')).toBeInViewport({ ratio: 1 });
 });
+
+for (const [status, label, message] of [
+  ['success', 'Synced', 'The project list was updated.'],
+  ['failure', 'Sync failed', 'The project list could not be updated.']
+]) {
+  test('R-SYNC-UI-01 | Projects shows the published ' + status + ' in English', async ({ page }) => {
+    const lastUpdated = '2026-11-30T15:31:11.066Z';
+    const completedAt = status === 'success' ? lastUpdated : '2026-12-01T09:40:12.000Z';
+    await mockCatalog(page, {
+      'github-meta.json': { lastUpdated, counts: { total: 1 }, lastAttempt: { status, completedAt } },
+      'github-repos.json': [repo('example')]
+    });
+    await page.goto('/#projects');
+    const host = page.locator('#proj-updated');
+    const button = host.getByRole('button');
+    await expect(host.locator('.sync-badge-status')).toHaveText(label);
+    await button.click();
+    await expect(host.locator('.sync-card')).toHaveAttribute('lang', 'en');
+    await expect(host.locator('.sync-card-result')).toHaveText(message);
+    await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
+  });
+}

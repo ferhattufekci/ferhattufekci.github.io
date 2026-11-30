@@ -212,7 +212,9 @@ test('sync entry point: GitHub fetches REST/GraphQL, paginates, filters and sort
   assert.deepEqual(repos.map(item => item.pinned), [true, false]);
   assert.deepEqual(repos.map(item => item.lang), ['en', 'tr']);
   assert.deepEqual(repos[0].languages.map(item => item.percent), [75, 25]);
-  assert.equal(JSON.parse(result.contents['github-meta.json']).counts.total, 2);
+  const meta = JSON.parse(result.contents['github-meta.json']);
+  assert.equal(meta.counts.total, 2);
+  assert.deepEqual(meta.lastAttempt, { status: 'success', completedAt: meta.lastUpdated });
   const starred = JSON.parse(result.contents['github-starred.json']);
   assert.equal(starred.length, 101);
   assert.equal(starred[0].name, 'star-last');
@@ -224,6 +226,7 @@ test('sync entry point: GitHub fetches REST/GraphQL, paginates, filters and sort
 test('sync entry point: GitHub retains the public no-token mode and legitimate empty metadata', async () => {
   const result = await runFetcher('fetch-github', 'languages-empty', '');
   assert.equal(result.code, 0, result.output);
+  assert.equal(JSON.parse(result.contents['github-meta.json']).lastAttempt, undefined);
   assert.ok(!result.requests.some(request => request.url === '/graphql'));
   assert.ok(result.requests.every(request => !request.headers.authorization));
   assert.ok(JSON.parse(result.contents['github-repos.json']).every(repo => !repo.pinned && repo.languages.length === 0));

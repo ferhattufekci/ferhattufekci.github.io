@@ -2462,6 +2462,8 @@ button.sync-badge-trigger:is(:hover, :focus, :active) {
 button.sync-badge-trigger:is(:hover, :active, [aria-expanded="true"]) {
   border-color: var(--color-text-secondary);
 }
+.sync-badge-icon.fa-check-circle { color: var(--color-success); }
+.sync-badge-icon.fa-times-circle { color: var(--color-danger); }
 .sync-badge-chevron { font-size: 0.8em; }
 [aria-expanded="true"] > .sync-badge-chevron { transform: rotate(180deg); }
 .sync-badge.is-ready {
