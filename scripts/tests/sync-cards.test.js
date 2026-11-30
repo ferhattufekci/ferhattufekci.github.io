@@ -50,6 +50,36 @@ test('missing or incomplete records leave just the profile header and sync time 
     const card = cardFor('GitHub', records);
     assert.equal(card.querySelector('.sync-card-latest').hidden, true);
     assert.equal(card.querySelector('.sync-card-profile').href, 'https://github.com/ferhattufekci');
-    assert.equal(card.querySelector('.sync-card-sync').textContent, 'Last repo sync · 14:00');
+    assert.equal(card.querySelector('.sync-card-sync').textContent, 'Project list last updated · 14:00');
+  }
+});
+
+test('R-SYNC-UI-01: a published snapshot identifies its provider but cannot confirm the latest attempt', () => {
+  for (const source of ['Medium', 'GitHub']) {
+    const card = cardFor(source, []);
+    const button = card.previousElementSibling;
+    assert.equal(button.querySelector('.sync-badge-status').textContent, 'Unknown');
+    assert.equal(button.querySelector('.fa-question-circle').getAttribute('aria-hidden'), 'true');
+    assert.equal(button.querySelector('.sync-badge-source').textContent, source);
+    assert.equal(button.getAttribute('aria-controls'), card.id);
+    assert.equal(card.querySelector('.sync-card-result').textContent, 'The result of the last update is unknown.');
+    assert.ok(button.querySelector('.sync-badge-chevron'));
+  }
+});
+
+test('R-SYNC-UI-06: GitHub details loaded after a Turkish Blog selection are entirely English', () => {
+  const { win, window, document } = browser(template);
+  load('sync-cards.js', { window: win, document, navigator: { language: 'tr-TR' }, URL, Image: window.Image });
+  const card = document.querySelector('.sync-card');
+  win.PortfolioSyncCards.setBlogLanguage('tr');
+  win.PortfolioSyncCards.populate(card, 'badge', 'GitHub', '', []);
+  const initial = card.textContent;
+  for (const filter of ['all', 'en', 'tr']) {
+    win.PortfolioSyncCards.setBlogLanguage(filter);
+    assert.equal(card.lang, 'en');
+    assert.equal(card.querySelector('.sync-card-result').textContent, 'The result of the last update is unknown.');
+    assert.equal(card.querySelector('.sync-card-clock').textContent, 'Date unavailable');
+    assert.equal(card.previousElementSibling.querySelector('.sync-badge-purpose').textContent, 'sync information');
+    assert.equal(card.textContent, initial);
   }
 });

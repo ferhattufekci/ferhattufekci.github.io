@@ -219,7 +219,7 @@
     <link rel="stylesheet" href="css/animate.css?v=2faed2dab1cae781" type="text/css" />
     <link rel="stylesheet" href="css/animations.css?v=d06db7059ec84420" type="text/css" />
     <link rel="stylesheet" href="css/owl.carousel.css?v=67525619190cda63" type="text/css" />
-    <link rel="stylesheet" href="css/main.css?v=bb2e59929423e119" type="text/css" />
+    <link rel="stylesheet" href="css/main.css?v=7a61eb50b42b8599" type="text/css" />
     <link rel="stylesheet" href="css/hero-fix.css?v=d08f5613048653d9" type="text/css" />
     <link rel="stylesheet" href="css/dark-theme.css?v=526f6669d94807a0" type="text/css" />
     <link rel="stylesheet" href="css/blog-cards.css?v=4b4f15dd378c58f7" type="text/css" />
@@ -276,13 +276,8 @@
         border: 0 !important;
       }
 
-      .sync-badge[data-tooltip-host] { cursor: pointer; }
       /* A newly shown badge or card must expose its native Tab stops immediately. */
       .sync-badge :is(button, a) { transition-property: color, background-color, border-color; }
-      .sync-badge-anchor {
-        display: inline-flex;
-        margin: calc((1em - var(--info-target-size)) / 2);
-      }
       .sync-badge .sync-card {
         --sync-card-surface: var(--color-surface);
         --sync-card-border: var(--color-border-strong);
@@ -298,6 +293,12 @@
         border-radius: 10px;
         box-shadow: var(--card-hover-shadow);
         font-variant-numeric: tabular-nums;
+      }
+      .sync-card-scroll {
+        max-block-size: var(--sync-card-space);
+        scroll-padding-block: 0.5em;
+        overflow-y: auto;
+        overscroll-behavior: contain;
       }
       [data-theme="dark"] .sync-badge .sync-card {
         --sync-card-surface: #151b26;
@@ -326,23 +327,11 @@
         background: var(--color-filter-bg);
         font-size: 17px;
       }
-      .sync-card-icon::after {
-        content: "";
-        position: absolute;
-        right: -1px;
-        bottom: -1px;
-        width: 9px;
-        height: 9px;
-        box-sizing: border-box;
-        border: 2px solid var(--sync-card-surface);
-        border-radius: 50%;
-        background: var(--color-success);
-      }
       .sync-card a { color: var(--card-link-color); }
       .sync-card a:hover, .sync-card a:focus-visible { text-decoration: underline; }
       .sync-card a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
       .sync-card-profile { font-weight: 700; }
-      .sync-card-sync, .sync-card-latest-label {
+      .sync-card-sync, .sync-card-result, .sync-card-latest-label {
         display: block;
         color: var(--color-text-secondary);
         font-size: 12px;
@@ -368,7 +357,7 @@
       }
     </style>
 
-    <script src="js/sync-cards.js?v=4cbd84537cde1d39"></script>
+    <script src="js/sync-cards.js?v=5738af1f7ee84bfa"></script>
     <script>
       window.fmtDT = function (iso) {
         if (!iso || iso === "undefined") return "";
@@ -407,17 +396,19 @@
       /* The static site displays the last sync time; triggering its publishing Action would require a private write token. */
       window.renderSyncBadge = function (elId, sourceLabel, isoDate, records) {
         var el = document.getElementById(elId);
-        if (!el || !isoDate) return;
-        var d = new Date(isoDate);
-        if (isNaN(d.getTime())) return;
+        if (!el) return;
         var badge = document.getElementById("sync-badge-template").content.cloneNode(true);
         var time = badge.querySelector("time");
-        badge.querySelector(".sync-badge-source").textContent = sourceLabel;
-        time.dateTime = d.toISOString();
-        time.dataset.ts = d.getTime();
-        time.textContent = window.relTime(d);
+        var date = window.PortfolioSyncCards.snapshotDate(isoDate);
+        if (date) {
+          time.dateTime = date.toISOString();
+          time.dataset.ts = date.getTime();
+          time.textContent = window.relTime(date);
+        } else {
+          time.remove();
+        }
         window.PortfolioSyncCards.populate(
-          badge.querySelector(".sync-card"), elId, sourceLabel, window.fmtDT(isoDate).slice(-5), records
+          badge.querySelector(".sync-card"), elId, sourceLabel, date ? window.fmtDT(isoDate) : "", records
         );
         el.setAttribute("data-tooltip-host", "");
         el.replaceChildren(badge);
@@ -440,22 +431,26 @@
 
   <body>
     <template id="sync-badge-template">
-      <span class="sync-badge-anchor">
-        <button type="button" class="info-tooltip-button" aria-expanded="false"><i class="fas fa-info-circle" aria-hidden="true"></i></button>
-        <span class="sync-badge-tip sync-card" role="group" aria-label="@ferhattufekci">
-          <span class="sync-card-header">
-            <i class="sync-card-icon fab" aria-hidden="true"></i>
-            <a class="sync-card-profile" target="_blank" rel="noopener noreferrer">@ferhattufekci</a>
-          </span>
-          <span class="sync-card-sync"><span class="sync-card-sync-label"></span> · <span class="sync-card-clock"></span></span>
-          <span class="sync-card-latest" hidden>
-            <span class="sync-card-latest-label"></span>
-            <a class="sync-card-entry" target="_blank" rel="noopener noreferrer"><span class="sync-card-title"></span></a>
-          </span>
+      <button type="button" class="sync-badge-trigger" aria-expanded="false">
+        <i class="fas sync-badge-icon" aria-hidden="true"></i>
+        <span class="sync-badge-source"></span>
+        <span class="sr-only sync-badge-purpose"></span>
+        <span class="sync-badge-status" lang="en"></span>
+        <time class="sync-badge-time"></time>
+        <i class="fas fa-chevron-down sync-badge-chevron" aria-hidden="true"></i>
+      </button>
+      <span class="sync-badge-tip sync-card" tabindex="-1" role="group" aria-label="@ferhattufekci">
+        <span class="sync-card-header">
+          <i class="sync-card-icon fab" aria-hidden="true"></i>
+          <a class="sync-card-profile" target="_blank" rel="noopener noreferrer">@ferhattufekci</a>
+        </span>
+        <span class="sync-card-result"></span>
+        <span class="sync-card-sync"><span class="sync-card-sync-label"></span> · <span class="sync-card-clock"></span></span>
+        <span class="sync-card-latest" hidden>
+          <span class="sync-card-latest-label"></span>
+          <a class="sync-card-entry" target="_blank" rel="noopener noreferrer"><span class="sync-card-title"></span></a>
         </span>
       </span>
-      <span class="sync-badge-source"></span>
-      <time class="sync-badge-time"></time>
     </template>
     <a class="skip-link" href="#main">Skip to content</a>
     <h1 class="sr-only">Ferhat Tüfekçi</h1>
@@ -3679,7 +3674,7 @@
                   if (["all", "tr", "en"].indexOf(lf) === -1) return;
                   if (curLang === lf) return;
                   curLang = lf;
-                  window.PortfolioSyncCards.setLanguage(lf);
+                  window.PortfolioSyncCards.setBlogLanguage(lf);
                   syncBlogLangButtons();
                   render();
                   PortfolioContentPanels.reset(document.querySelector('.pt-page[data-id="blog"]'));
@@ -4016,7 +4011,7 @@
       });
     </script>
     <script src="js/tab-title.js?v=bcb8a01b27c37c6f"></script>
-    <script src="js/site-tooltips.js?v=5124815e5f1ce2c0" defer></script>
+    <script src="js/site-tooltips.js?v=6d77a1a90bcb4846" defer></script>
     <script src="js/theme.js?v=1012a69a00ea2713"></script>
 
     <script>

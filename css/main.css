@@ -2432,38 +2432,46 @@ ul.resume-item-tags {
 
 /* This status is read-only: the static site cannot trigger the GitHub Action that produces its data. */
 .sync-badge {
-  position: relative;  
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+button.sync-badge-trigger,
+button.sync-badge-trigger:is(:hover, :focus, :active) {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  margin-left: 10px;
-  vertical-align: middle;
-  background: var(--color-filter-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  font-size: 11px;
-  line-height: 1.4;
+  justify-content: center;
+  gap: 0.4em;
+  min-block-size: var(--info-target-size);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 3px 8px;
   color: var(--color-text-secondary);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(-2px);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    var(--transition-theme);
+  background: var(--color-filter-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  box-shadow: none;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  cursor: pointer;
 }
+button.sync-badge-trigger:is(:hover, :active, [aria-expanded="true"]) {
+  border-color: var(--color-text-secondary);
+}
+.sync-badge-chevron { font-size: 0.8em; }
+[aria-expanded="true"] > .sync-badge-chevron { transform: rotate(180deg); }
 .sync-badge.is-ready {
   opacity: 1;
-  transform: none;
 }
 [data-tooltip-host] {
   --info-target-size: 24px;
   position: relative;
   display: inline-flex;
 }
-/* Reserve one text em for the sync glyph while keeping its full hit target. */
-.sync-badge [data-tooltip-host] { margin: calc((1em - var(--info-target-size)) / 2); }
 button.info-tooltip-button,
 button.info-tooltip-button:is(:hover, :focus, :active) {
   display: inline-grid;
@@ -2484,18 +2492,13 @@ button.info-tooltip-button:focus-visible { outline: 2px solid var(--color-accent
 
 .sync-badge-source {
   font-weight: 600;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
-
 .sync-badge-time {
-  color: var(--color-text-muted);
+  padding-inline-start: 0.45em;
+  border-inline-start: 1px solid var(--color-border-strong);
   font-variant-numeric: tabular-nums;
-}
-/* Keep the separator presentational rather than including it in the generated status text. */
-.sync-badge-time::before {
-  content: "\00b7";
-  margin: 0 3px;
-  color: var(--color-border-strong);
+  white-space: nowrap;
 }
 
 /* Use one themed tooltip for hover, keyboard focus and touch instead of a desktop-only native title. */
@@ -4815,18 +4818,22 @@ i.resume-cta__icon {
   }
 }
 
-/* Hide the source label on narrow screens while retaining it in the tooltip and accessible name. */
+/* Keep source and outcome together beside the language filters. */
 @media only screen and (max-width: 480px) {
-  .sync-badge {
-    padding: 3px 8px;
+  button.sync-badge-trigger,
+  button.sync-badge-trigger:is(:hover, :focus, :active) {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 0 0.3em;
+    padding-inline: 6px;
   }
-  .sync-badge-source {
-    display: none;
+  .sync-badge-time {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    padding: 0;
+    border: 0;
   }
-  .sync-badge-time::before {
-    content: none;
-    margin: 0;
-  }
+  .sync-badge-chevron { grid-column: 4; grid-row: 1; }
 }
 
 .pt-page[data-id="blog"] .portfolio-page-content,

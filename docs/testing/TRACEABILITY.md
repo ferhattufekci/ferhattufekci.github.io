@@ -4,7 +4,7 @@
 > [GKP.md](GKP.md). Do not edit by hand; `scripts/tests/traceability.test.js` fails when this file is stale.
 > Each CI build regenerates it with that build's browser results (job summary and `merged-browser-report`).
 
-**319 requirement ids carried by automated tests; 316 (99.1%) also have a manual procedure step.**
+**325 requirement ids carried by automated tests; 316 (97.2%) also have a manual procedure step.**
 **47 procedure cases; steps: Not Run 195.**
 
 A manual step result is recorded in GKP.md by the person who executes it; an automated pass never marks a manual step Pass.
@@ -271,6 +271,12 @@ A manual step result is recorded in GKP.md by the person who executes it; an aut
 | R-SHELL-03 | not-found-shell.test.js | GKP-046 | Not Run 1 |
 | R-SHELL-04 | not-found-shell.spec.mjs | GKP-003 | Not Run 2 |
 | R-SHELL-05 | not-found-shell.spec.mjs | GKP-044 | Not Run 1 |
+| R-SYNC-UI-01 | sync-cards.test.js | **none** | — |
+| R-SYNC-UI-02 | inline-script-contract.spec.mjs | **none** | — |
+| R-SYNC-UI-03 | sync-status.spec.mjs | **none** | — |
+| R-SYNC-UI-04 | sync-status.spec.mjs | **none** | — |
+| R-SYNC-UI-05 | sync-status.spec.mjs | **none** | — |
+| R-SYNC-UI-06 | inline-script-contract.spec.mjs, sync-cards.test.js | **none** | — |
 | R-THEME-01 | agent-documents.test.js, theme.test.js | GKP-046 | Not Run 1 |
 | R-THEME-02 | portfolio.spec.mjs, theme.test.js | GKP-004 | Not Run 3 |
 | R-THEME-03 | theme.test.js | GKP-006 | Not Run 3 |

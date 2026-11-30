@@ -55,6 +55,20 @@ for (const path of ['/', '/#resume', '/#blog', '/#projects', '/#contact', '/abou
       // Those controls are correctly hidden and must not become Tab stops.
       .filter(el => el.tabIndex >= 0 && !el.closest('[inert]') && el.checkVisibility({ visibilityProperty: true }))
       .map((el, index) => { el.dataset.keyboardAuditId = String(index); return String(index); }));
+    // Focusing the Unknown disclosure reveals these exact links, including when
+    // the catalog fixture has no timestamp. Require each in the full Tab walk.
+    if (path === '/#blog' || path === '/#projects') {
+      const badge = page.locator(path === '/#blog' ? '#blog-updated' : '#proj-updated');
+      await expect(badge.getByRole('button')).toHaveAttribute('aria-expanded', 'false');
+      const links = badge.locator('.sync-card a[href]');
+      await expect(links).toHaveCount(path === '/#blog' ? 2 : 1);
+      for (const [index, link] of (await links.all()).entries()) {
+        await expect(link).toBeHidden();
+        const id = 'sync-link-' + index;
+        await link.evaluate((el, value) => { el.dataset.keyboardAuditId = value; }, id);
+        expected.push(id);
+      }
+    }
     const visited = new Set([await skip.getAttribute('data-keyboard-audit-id')]), order = [];
     // Traverse from the first document stop. Browser chrome focus after the last
     // stop is engine-specific; do not mistake that for a website keyboard trap.
