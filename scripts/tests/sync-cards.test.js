@@ -6,11 +6,11 @@ import { browser, load } from './helpers/browser-dom.js';
 const source = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const template = source.match(/<template id="sync-badge-template">([\s\S]*?)<\/template>/)[1];
 
-function cardFor(platform, records) {
+function cardFor(platform, records, metadata) {
   const { win, window, document } = browser(template);
   load('sync-cards.js', { window: win, document, navigator: { language: 'en-US' }, URL, Image: window.Image });
   const card = document.querySelector('.sync-card');
-  win.PortfolioSyncCards.populate(card, 'badge', platform, '14:00', records);
+  win.PortfolioSyncCards.populate(card, 'badge', platform, '14:00', records, metadata);
   return card;
 }
 
@@ -81,5 +81,24 @@ test('R-SYNC-UI-06: GitHub details loaded after a Turkish Blog selection are ent
     assert.equal(card.querySelector('.sync-card-clock').textContent, 'Date unavailable');
     assert.equal(card.previousElementSibling.querySelector('.sync-badge-purpose').textContent, 'sync information');
     assert.equal(card.textContent, initial);
+  }
+});
+
+test('GitHub shows the published outcome and rejects incomplete or inconsistent success records', () => {
+  const updated = '2026-11-30T15:31:11.066Z';
+  const later = '2026-11-30T16:00:00.000Z';
+  for (const [status, completedAt, total, expected, icon] of [
+    ['success', updated, 1, 'Synced', 'fa-check-circle'],
+    ['failure', later, 1, 'Sync failed', 'fa-times-circle'],
+    ['success', later, 1, 'Unknown', 'fa-question-circle'],
+    ['success', updated, 0, 'Unknown', 'fa-question-circle'],
+    ['success', 'invalid', 1, 'Unknown', 'fa-question-circle'],
+    ['failure', '2025-11-30T16:00:00Z', 1, 'Unknown', 'fa-question-circle'],
+    ['pending', updated, 1, 'Unknown', 'fa-question-circle']
+  ]) {
+    const meta = { lastUpdated: updated, counts: { total }, lastAttempt: { status, completedAt } };
+    const card = cardFor('GitHub', [{ name: 'example' }], meta);
+    assert.equal(card.previousElementSibling.querySelector('.sync-badge-status').textContent, expected);
+    assert.ok(card.previousElementSibling.querySelector('.' + icon));
   }
 });

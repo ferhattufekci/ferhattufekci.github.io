@@ -219,7 +219,7 @@
     <link rel="stylesheet" href="css/animate.css?v=2faed2dab1cae781" type="text/css" />
     <link rel="stylesheet" href="css/animations.css?v=d06db7059ec84420" type="text/css" />
     <link rel="stylesheet" href="css/owl.carousel.css?v=67525619190cda63" type="text/css" />
-    <link rel="stylesheet" href="css/main.css?v=7a61eb50b42b8599" type="text/css" />
+    <link rel="stylesheet" href="css/main.css?v=53a4dcb4485979ee" type="text/css" />
     <link rel="stylesheet" href="css/hero-fix.css?v=d08f5613048653d9" type="text/css" />
     <link rel="stylesheet" href="css/dark-theme.css?v=526f6669d94807a0" type="text/css" />
     <link rel="stylesheet" href="css/blog-cards.css?v=4b4f15dd378c58f7" type="text/css" />
@@ -357,7 +357,7 @@
       }
     </style>
 
-    <script src="js/sync-cards.js?v=5738af1f7ee84bfa"></script>
+    <script src="js/sync-cards.js?v=30cf1cc427e48989"></script>
     <script>
       window.fmtDT = function (iso) {
         if (!iso || iso === "undefined") return "";
@@ -394,7 +394,7 @@
       };
 
       /* The static site displays the last sync time; triggering its publishing Action would require a private write token. */
-      window.renderSyncBadge = function (elId, sourceLabel, isoDate, records) {
+      window.renderSyncBadge = function (elId, sourceLabel, isoDate, records, metadata) {
         var el = document.getElementById(elId);
         if (!el) return;
         var badge = document.getElementById("sync-badge-template").content.cloneNode(true);
@@ -408,7 +408,7 @@
           time.remove();
         }
         window.PortfolioSyncCards.populate(
-          badge.querySelector(".sync-card"), elId, sourceLabel, date ? window.fmtDT(isoDate) : "", records
+          badge.querySelector(".sync-card"), elId, sourceLabel, date ? window.fmtDT(isoDate) : "", records, metadata
         );
         el.setAttribute("data-tooltip-host", "");
         el.replaceChildren(badge);
@@ -2994,7 +2994,7 @@
                       if (Array.isArray(data)) allRepos = data;
                       reposLoaded = true;
                       render();
-                      return Array.isArray(data) ? data : [];
+                      return Array.isArray(data) ? data : null;
                     })
                     .catch(function () {
                       reposLoaded = true;
@@ -3018,7 +3018,7 @@
                     .catch(function () {});
 
                   var badgeP = Promise.all([metaP, reposP]).then(function ([meta, repos]) {
-                    window.renderSyncBadge("proj-updated", "GitHub", meta && meta.lastUpdated, repos);
+                    window.renderSyncBadge("proj-updated", "GitHub", meta && meta.lastUpdated, repos, meta);
                   });
                   return Promise.all([badgeP, starredP]);
                 }
@@ -3788,7 +3788,7 @@
                   var snapshotP = fromCatFiles();
                   var badgeP = Promise.all([gj("data/meta.json"), snapshotP]).then(function ([meta, entries]) {
                     var records = entries.map(function (entry) { return entry.article; });
-                    window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records);
+                    window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records, meta);
                   });
                   // Only the committed snapshots describe the synchronization shown in the badge.
                   var articlesP = snapshotP

@@ -4,7 +4,7 @@
 > `scripts/tests/rtm.test.js` fails when this file is stale. Direction covered here: **requirement id -> verifying test**.
 > Not covered: business objective -> requirement (see `docs/business-analysis/`) and requirement -> source code.
 
-**325 requirement ids, 375 test titles, 65 areas.**
+**325 requirement ids, 377 test titles, 65 areas.**
 
 | Area | Ids |
 |---|---|
@@ -334,12 +334,12 @@
 | R-SHELL-03 | changing the source shell is reflected in the next generated 404 | Unit/contract (node:test) | `scripts/tests/not-found-shell.test.js` |
 | R-SHELL-04 | Missing fragments and root/nested paths present the same shell, content and recovery semantics | Browser (Playwright) | `tests/browser/not-found-shell.spec.mjs` |
 | R-SHELL-05 | A path-based 404 remains readable and recoverable with JavaScript disabled | Browser (Playwright) | `tests/browser/not-found-shell.spec.mjs` |
-| R-SYNC-UI-01 | a published snapshot identifies its provider but cannot confirm the latest attempt | Unit/contract (node:test) | `scripts/tests/sync-cards.test.js` |
+| R-SYNC-UI-01 | Projects shows the published ' + status + ' in English | Browser (Playwright), Unit/contract (node:test) | `tests/browser/sync-status.spec.mjs`<br>`scripts/tests/sync-cards.test.js` |
 | R-SYNC-UI-02 | missing or invalid metadata exposes a neutral disclosure without a fabricated date | Browser (Playwright) | `tests/browser/inline-script-contract.spec.mjs` |
 | R-SYNC-UI-03 | disclosure stays read-only and preserves catalog details when metadata cannot be loaded | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
 | R-SYNC-UI-04 | status and details remain readable with larger text and keyboard focus | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
 | R-SYNC-UI-05 | the card fits a short viewport and its last link is reachable | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
-| R-SYNC-UI-06 | the Blog language filter changes only Medium details and preserves both catalog links | Browser (Playwright), Unit/contract (node:test) | `tests/browser/inline-script-contract.spec.mjs`<br>`scripts/tests/sync-cards.test.js` |
+| R-SYNC-UI-06 | the Blog language filter changes only Medium details and preserves both catalog links | Browser (Playwright), Unit/contract (node:test) | `tests/browser/inline-script-contract.spec.mjs`<br>`tests/browser/sync-status.spec.mjs`<br>`scripts/tests/sync-cards.test.js` |
 | R-THEME-01 | theme boot replacement is explicit and fails loudly on damaged markers | Unit/contract (node:test) | `scripts/tests/agent-documents.test.js`<br>`scripts/tests/theme.test.js` |
 | R-THEME-02 | Given corrupt stored preferences, when loading, then OS preference remains usable | Browser (Playwright), Unit/contract (node:test) | `tests/browser/portfolio.spec.mjs`<br>`scripts/tests/theme.test.js` |
 | R-THEME-03 | blocked storage does not prevent the initial theme being applied | Unit/contract (node:test) | `scripts/tests/theme.test.js` |

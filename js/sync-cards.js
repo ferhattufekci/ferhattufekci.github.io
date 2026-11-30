@@ -6,25 +6,38 @@
     Medium: {
       profile: "https://medium.com/@ferhattufekci",
       icon: "fa-medium-m",
+      success: { tr: "Yazı listesi doğrulandı.", en: "The article list was verified." },
+      failure: { tr: "Yazı listesi güncellenemedi.", en: "The article list could not be updated." },
       sync: { tr: "Yazı listesinin son güncellemesi", en: "Article list last updated" },
       latest: { tr: "Son Yazı", en: "Latest Article" },
     },
     GitHub: {
       profile: "https://github.com/ferhattufekci",
       icon: "fa-github",
+      success: { en: "The project list was updated." },
+      failure: { en: "The project list could not be updated." },
       sync: { tr: "Proje listesinin son güncellemesi", en: "Project list last updated" },
       latest: { tr: "Son Repo", en: "Latest Repo" },
     },
   };
 
-  // Neither publisher records the outcome of the most recent attempt.
-  // A later failed run can leave exactly the same snapshot in place.
-  const latestAttempt = {
-    label: "Unknown",
-    icon: "fa-question-circle",
-    en: "The result of the last update is unknown.",
-    tr: "Son güncellemenin sonucu bilinmiyor.",
+  const states = {
+    unknown: { label: "Unknown", icon: "fa-question-circle" },
+    success: { label: "Synced", icon: "fa-check-circle" },
+    failure: { label: "Sync failed", icon: "fa-times-circle" },
   };
+  const unknownMessage = { en: "The result of the last update is unknown.", tr: "Son güncellemenin sonucu bilinmiyor." };
+
+  function publishedStatus(source, meta, records) {
+    const attempt = meta?.lastAttempt;
+    const completed = snapshotDate(attempt?.completedAt);
+    const updated = snapshotDate(meta?.lastUpdated);
+    if (!completed || !updated || completed < updated) return "unknown";
+    if (attempt.status === "failure") return "failure";
+    if (attempt.status === "success" && (source === "Medium" || completed.getTime() === updated.getTime()) &&
+        Array.isArray(records) && records.length === meta.counts?.total) return "success";
+    return "unknown";
+  }
 
   let blogLanguage = "all";
 
@@ -43,7 +56,8 @@
     const purpose = trigger.querySelector(".sync-badge-purpose");
     purpose.lang = lang;
     purpose.textContent = lang === "tr" ? "senkronizasyon bilgisi" : "sync information";
-    card.querySelector(".sync-card-result").textContent = latestAttempt[lang];
+    const message = platform[card.dataset.status] || unknownMessage;
+    card.querySelector(".sync-card-result").textContent = message[lang];
     if (!card.querySelector(".sync-card-clock").hasAttribute("data-available")) {
       card.querySelector(".sync-card-clock").textContent = lang === "tr" ? "Tarih yok" : "Date unavailable";
     }
@@ -79,7 +93,7 @@
     return latest;
   }
 
-  function populate(card, id, source, clock, records) {
+  function populate(card, id, source, clock, records, metadata) {
     const platform = platforms[source];
     card.id = id + "-tooltip";
     card.dataset.platform = source;
@@ -94,8 +108,10 @@
     description.id = id + "-sync";
     const trigger = card.previousElementSibling;
     trigger.querySelector(".sync-badge-source").textContent = source;
-    trigger.querySelector(".sync-badge-status").textContent = latestAttempt.label;
-    trigger.querySelector(".sync-badge-icon").classList.add(latestAttempt.icon);
+    card.dataset.status = publishedStatus(source, metadata, records);
+    const status = states[card.dataset.status];
+    trigger.querySelector(".sync-badge-status").textContent = status.label;
+    trigger.querySelector(".sync-badge-icon").classList.add(status.icon);
     trigger.setAttribute("aria-controls", card.id);
     trigger.setAttribute("aria-describedby", description.id);
     localize(card);
@@ -116,14 +132,15 @@
     card.querySelector(".sync-card-latest").hidden = false;
   }
 
+  // Validate UTC dates before comparing attempt times or formatting the clock.
+  function snapshotDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return null;
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 19) === value.slice(0, 19) ? date : null;
+  }
+
   window.PortfolioSyncCards = {
-    // The generators serialize UTC instants. Reject coercible values and
-    // rolled-over calendar dates before passing them to the relative clock.
-    snapshotDate(value) {
-      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return null;
-      const date = new Date(value);
-      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 19) === value.slice(0, 19) ? date : null;
-    },
+    snapshotDate,
     populate,
     setBlogLanguage(value) {
       blogLanguage = value;

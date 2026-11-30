@@ -216,8 +216,15 @@ async function run() {
     return b.stars - a.stars;
   });
 
+  console.log('\n⭐ Starred repolar çekiliyor...');
+  const starred = await fetchStarred();
+  starred.sort((a, b) => b.stars - a.stars);
+
+  const completedAt = new Date().toISOString();
   const meta = {
-    lastUpdated: new Date().toISOString(),
+    lastUpdated: completedAt,
+    // Without a token the pinned-repository query is skipped.
+    ...(TOKEN && { lastAttempt: { status: 'success', completedAt } }),
     counts: {
       total:   out.length,
       pinned:  out.filter(r => r.pinned).length,
@@ -226,14 +233,11 @@ async function run() {
       software:out.filter(r => r.category === 'software').length,
     }
   };
-  console.log('\n⭐ Starred repolar çekiliyor...');
-  const starred = await fetchStarred();
-  starred.sort((a, b) => b.stars - a.stars);
 
   // Complete every upstream request before replacing any published snapshot.
   writeFileSync(join(DATA_DIR, 'github-repos.json'), JSON.stringify(out, null, 2), 'utf-8');
-  writeFileSync(join(DATA_DIR, 'github-meta.json'), JSON.stringify(meta, null, 2), 'utf-8');
   writeFileSync(join(DATA_DIR, 'github-starred.json'), JSON.stringify(starred, null, 2), 'utf-8');
+  writeFileSync(join(DATA_DIR, 'github-meta.json'), JSON.stringify(meta, null, 2), 'utf-8');
   console.log(`💾 github-starred.json: ${starred.length} repo`);
   console.log('\n✅ Tamamlandı:', meta.counts);
 }

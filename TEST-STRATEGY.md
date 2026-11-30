@@ -67,8 +67,13 @@ Resume uses native details/summary without runtime data fetching. Decorative clo
 R-SYNC-UI-01 through R-SYNC-UI-06 cover the read-only disclosures on both pages.
 Medium's `data/meta.json` dates the last changed snapshot. GitHub's
 `data/github-meta.json` dates the generated repository snapshot. Either can
-survive a later failed run. Neither publishes the last attempt's outcome, an
-active run or a freshness policy. Both indicators therefore show **Unknown**.
+survive a later failed run. Medium records the result of RSS synchronization separately from the article change date.
+An unchanged feed after a successful check produces no new data PR. Recovery from failure
+records success even when the articles are identical. GitHub records
+`lastAttempt` after an authenticated fetch. A matching success timestamp and
+repository count yield **Synced**. On fetch failure the sync workflow proposes
+the failure record with the previous catalog and date. Pages shows **Sync failed**
+once that record is released. Legacy or inconsistent metadata yields **Unknown**.
 Valid timestamps retain their relative age and Istanbul time. Tests cover
 missing dates, opening details without a sync request, larger text and access
 to the last link in a short viewport. GitHub details always use English.
@@ -206,8 +211,13 @@ Resume, çalışma anında veri indirmeden yerel details/summary kullanır. Kapa
 R-SYNC-UI-01–06 iki sayfanın salt okunur durum göstergelerini kapsar. Medium
 tarihi son içerik değişikliğini, GitHub tarihi yayımlanan repo verisinin üretim
 zamanını gösterir. Başarısız bir denemeden sonra bu tarihler korunabilir.
-Üreticiler son denemenin sonucunu, etkin çalışmayı veya güncellik kuralını
-yayımlamadığı için her iki gösterge **Unknown** kullanır. Testler geçerli
+Medium RSS kontrolünün sonucunu son içerik değişikliğinden ayrı kaydeder. Başarılı
+kontrolden sonra yazılar aynıysa yeni PR açılmaz. Bir hatanın ardından yazılar aynı
+kalsa bile yeni başarı kaydı yayıma hazırlanır.
+GitHub’da doğrulanmış eşitlemenin zamanı ve proje sayısı kayıtla uyuşuyorsa
+**Synced** görünür. Veri alınamazsa iş akışı hata kaydını önceki liste ve tarihle
+birlikte PR’a ekler. Bu kayıt yayımlandığında **Sync failed** görünür. Eksik veya
+tutarsız kayıtta gösterge **Unknown** olur. Testler geçerli
 tarihin ve İstanbul saatinin korunmasını, eksik tarihi, yeni istek olmadan
 detayların açılmasını, büyütülmüş metni ve kısa ekranda son bağlantıya erişimi
 kapsar. GitHub detayları her zaman İngilizcedir. Blog dil seçimi ve All

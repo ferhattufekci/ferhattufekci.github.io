@@ -22,9 +22,15 @@ test('R-CI-01: sync workflows read with the job token and leave changes only thr
     assert.equal(app.with['permission-contents'], 'write');
     assert.equal(app.with['permission-pull-requests'], 'write');
     assert.equal(app.with['private-key'], '${{ secrets.SYNC_APP_PRIVATE_KEY }}');
-    const last = job.steps.at(-1);
-    assert.equal(last.run, `node scripts/ci/sync-pr.mjs ${source}`);
-    assert.equal(job.steps.indexOf(app), job.steps.length - 2, 'the App token exists only for the final step');
+    const proposal = job.steps[job.steps.indexOf(app) + 1];
+    assert.equal(proposal.run, `node scripts/ci/sync-pr.mjs ${source}`);
+    const afterProposal = job.steps.slice(job.steps.indexOf(proposal) + 1);
+    assert.deepEqual(afterProposal.map(step => [step.if, step.run]), [["steps.fetch.outcome == 'failure'", 'exit 1']]);
+    const fetch = job.steps.find(step => step.id === 'fetch');
+    assert.equal(fetch['continue-on-error'], true);
+    const failure = job.steps[job.steps.indexOf(fetch) + 1];
+    assert.equal(failure.if, "steps.fetch.outcome == 'failure'");
+    assert.equal(failure.run, `node scripts/ci/record-failed-fetch.mjs ${source}`);
     assert.doesNotMatch(JSON.stringify(job.steps), /git push|contents: write/);
   }
 });

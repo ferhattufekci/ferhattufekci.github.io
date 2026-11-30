@@ -204,9 +204,24 @@ async function run() {
   files['medium-all.json'] = allForBrowser;
 
   const counts = { systems: buckets.systems.length, test: buckets.test.length, software: buckets.software.length, total: all.length };
-  const { changed } = writeSnapshot(DATA_DIR, files, 'meta.json', () => ({ lastUpdated: new Date().toISOString(), counts }));
+  const completedAt = new Date().toISOString();
+  const lastAttempt = { status: 'success', completedAt };
+  const { changed } = writeSnapshot(DATA_DIR, files, 'meta.json', () => ({ lastUpdated: completedAt, counts, lastAttempt }));
   if (!changed.length) {
-    console.log('\n✅ İçerik değişmedi; veri dosyalarına dokunulmadı (commit ve CI tetiklenmez).', counts);
+    const path = join(DATA_DIR, 'meta.json');
+    let meta;
+    try { meta = JSON.parse(readFileSync(path, 'utf8')); } catch { /* Restore missing metadata after a verified fetch. */ }
+    const lastUpdated = meta?.lastUpdated;
+    const previousAttemptTime = Date.parse(meta?.lastAttempt?.completedAt);
+    const countsMatch = Object.entries(counts).every(([key, count]) => meta?.counts?.[key] === count);
+    const validAttempt = Number.isFinite(previousAttemptTime) && (lastUpdated === null || previousAttemptTime >= Date.parse(lastUpdated));
+    if (countsMatch && meta?.lastAttempt?.status === 'success' && validAttempt) {
+      console.log('\n✅ İçerik değişmedi; veri dosyalarına dokunulmadı (commit ve CI tetiklenmez).', counts);
+      return;
+    }
+    const verified = { lastUpdated: Number.isFinite(Date.parse(lastUpdated)) ? lastUpdated : null, counts, lastAttempt };
+    writeFileSync(path, JSON.stringify(verified, null, 2));
+    console.log('Yazılar değişmedi; doğrulama sonucu kaydedildi.', counts);
     return;
   }
   console.log('\n✅ Tamamlandı:', counts, 'değişen:', changed.join(', '));

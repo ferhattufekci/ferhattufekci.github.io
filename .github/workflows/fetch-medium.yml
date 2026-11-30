@@ -43,7 +43,13 @@ jobs:
         run: npm ci
 
       - name: Fetch Medium articles
+        id: fetch
+        continue-on-error: true
         run: node scripts/fetch-medium.js
+
+      - name: Record failed fetch against the previous article list
+        if: steps.fetch.outcome == 'failure'
+        run: node scripts/ci/record-failed-fetch.mjs medium
 
       - name: Regenerate static SEO fallback content
         run: npm run generate
@@ -65,3 +71,7 @@ jobs:
           SYNC_TOKEN: ${{ steps.app.outputs.token }}
           SYNC_BOT: ${{ steps.app.outputs.app-slug }}[bot]
         run: node scripts/ci/sync-pr.mjs medium
+
+      - name: Report the unsuccessful fetch
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

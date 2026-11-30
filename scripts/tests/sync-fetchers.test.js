@@ -175,6 +175,18 @@ test('R-DATA-SYNC-01: a Medium sync with no content change leaves every data fil
   // commit, and every commit started a full CI validation.
   assert.deepEqual(second.contents, first.contents);
   assert.match(second.output, /İçerik değişmedi/);
+
+  const original = JSON.parse(first.contents['meta.json']);
+  const failure = { ...original, lastAttempt: { status: 'failure', completedAt: original.lastUpdated } };
+  const recovered = await runFetcher('fetch-medium', 'success', '', {
+    ...first.contents, 'meta.json': JSON.stringify(failure)
+  });
+  assert.equal(recovered.code, 0, recovered.output);
+  const verified = JSON.parse(recovered.contents['meta.json']);
+  assert.equal(verified.lastAttempt.status, 'success');
+  assert.ok(Date.parse(verified.lastAttempt.completedAt) >= Date.parse(original.lastUpdated));
+  assert.equal(verified.lastUpdated, original.lastUpdated);
+  assert.deepEqual({ ...recovered.contents, 'meta.json': first.contents['meta.json'] }, first.contents);
 });
 
 test('R-DATA-URL-03: Medium sync drops non-http(s) links and resolves or drops covers before anything is written', async () => {
@@ -212,7 +224,9 @@ test('sync entry point: GitHub fetches REST/GraphQL, paginates, filters and sort
   assert.deepEqual(repos.map(item => item.pinned), [true, false]);
   assert.deepEqual(repos.map(item => item.lang), ['en', 'tr']);
   assert.deepEqual(repos[0].languages.map(item => item.percent), [75, 25]);
-  assert.equal(JSON.parse(result.contents['github-meta.json']).counts.total, 2);
+  const meta = JSON.parse(result.contents['github-meta.json']);
+  assert.equal(meta.counts.total, 2);
+  assert.deepEqual(meta.lastAttempt, { status: 'success', completedAt: meta.lastUpdated });
   const starred = JSON.parse(result.contents['github-starred.json']);
   assert.equal(starred.length, 101);
   assert.equal(starred[0].name, 'star-last');
@@ -224,6 +238,7 @@ test('sync entry point: GitHub fetches REST/GraphQL, paginates, filters and sort
 test('sync entry point: GitHub retains the public no-token mode and legitimate empty metadata', async () => {
   const result = await runFetcher('fetch-github', 'languages-empty', '');
   assert.equal(result.code, 0, result.output);
+  assert.equal(JSON.parse(result.contents['github-meta.json']).lastAttempt, undefined);
   assert.ok(!result.requests.some(request => request.url === '/graphql'));
   assert.ok(result.requests.every(request => !request.headers.authorization));
   assert.ok(JSON.parse(result.contents['github-repos.json']).every(repo => !repo.pinned && repo.languages.length === 0));
