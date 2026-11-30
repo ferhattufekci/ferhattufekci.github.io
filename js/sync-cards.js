@@ -6,33 +6,51 @@
     Medium: {
       profile: "https://medium.com/@ferhattufekci",
       icon: "fa-medium-m",
-      sync: { tr: "Son yazı senkronizasyonu", en: "Last article sync" },
+      sync: { tr: "Yazı listesinin son güncellemesi", en: "Article list last updated" },
       latest: { tr: "Son Yazı", en: "Latest Article" },
     },
     GitHub: {
       profile: "https://github.com/ferhattufekci",
       icon: "fa-github",
-      sync: { tr: "Son repo senkronizasyonu", en: "Last repo sync" },
+      sync: { tr: "Proje listesinin son güncellemesi", en: "Project list last updated" },
       latest: { tr: "Son Repo", en: "Latest Repo" },
     },
   };
 
-  let selection = "all";
+  // Neither publisher records the outcome of the most recent attempt.
+  // A later failed run can leave exactly the same snapshot in place.
+  const latestAttempt = {
+    label: "Unknown",
+    icon: "fa-question-circle",
+    en: "The result of the last update is unknown.",
+    tr: "Son güncellemenin sonucu bilinmiyor.",
+  };
+
+  let blogLanguage = "all";
 
   function localize(card) {
-    const lang = selection === "all" ? (/^tr(?:-|$)/i.test(navigator.language) ? "tr" : "en") : selection;
     const source = card.dataset.platform;
+    let lang = "en";
+    if (source === "Medium") {
+      const browserLanguage = /^tr(?:-|$)/i.test(navigator.language) ? "tr" : "en";
+      lang = blogLanguage === "all" ? browserLanguage : blogLanguage;
+    }
     const platform = platforms[source];
     card.lang = lang;
     card.querySelector(".sync-card-sync-label").textContent = platform.sync[lang];
     card.querySelector(".sync-card-latest-label").textContent = platform.latest[lang];
     const trigger = card.previousElementSibling;
-    trigger.lang = lang;
-    trigger.setAttribute("aria-label", source + (lang === "tr" ? " senkronizasyon bilgisi" : " sync information"));
+    const purpose = trigger.querySelector(".sync-badge-purpose");
+    purpose.lang = lang;
+    purpose.textContent = lang === "tr" ? "senkronizasyon bilgisi" : "sync information";
+    card.querySelector(".sync-card-result").textContent = latestAttempt[lang];
+    if (!card.querySelector(".sync-card-clock").hasAttribute("data-available")) {
+      card.querySelector(".sync-card-clock").textContent = lang === "tr" ? "Tarih yok" : "Date unavailable";
+    }
   }
 
-  function refreshLanguage() {
-    document.querySelectorAll(".sync-card[data-platform]").forEach(localize);
+  function refreshBlogLanguage() {
+    document.querySelectorAll('.sync-card[data-platform="Medium"]').forEach(localize);
   }
 
   function httpsUrl(value) {
@@ -67,10 +85,17 @@
     card.dataset.platform = source;
     card.querySelector(".sync-card-icon").classList.add(platform.icon);
     card.querySelector(".sync-card-profile").href = platform.profile;
-    card.querySelector(".sync-card-clock").textContent = clock;
+    const clockNode = card.querySelector(".sync-card-clock");
+    if (clock) {
+      clockNode.setAttribute("data-available", "");
+      clockNode.textContent = clock;
+    }
     const description = card.querySelector(".sync-card-sync");
     description.id = id + "-sync";
     const trigger = card.previousElementSibling;
+    trigger.querySelector(".sync-badge-source").textContent = source;
+    trigger.querySelector(".sync-badge-status").textContent = latestAttempt.label;
+    trigger.querySelector(".sync-badge-icon").classList.add(latestAttempt.icon);
     trigger.setAttribute("aria-controls", card.id);
     trigger.setAttribute("aria-describedby", description.id);
     localize(card);
@@ -92,11 +117,18 @@
   }
 
   window.PortfolioSyncCards = {
+    // The generators serialize UTC instants. Reject coercible values and
+    // rolled-over calendar dates before passing them to the relative clock.
+    snapshotDate(value) {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return null;
+      const date = new Date(value);
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 19) === value.slice(0, 19) ? date : null;
+    },
     populate,
-    setLanguage(value) {
-      selection = value;
-      refreshLanguage();
+    setBlogLanguage(value) {
+      blogLanguage = value;
+      refreshBlogLanguage();
     },
   };
-  window.addEventListener("languagechange", refreshLanguage);
+  window.addEventListener("languagechange", refreshBlogLanguage);
 })();

@@ -129,18 +129,18 @@ test.describe('A0-06 | sync badge', () => {
     await expect(badge.locator('time.sync-badge-time')).toHaveText('1h ago');
     await expect(badge.locator('time.sync-badge-time')).toHaveAttribute('datetime', '2026-11-08T11:00:00.000Z');
     await expect(badge.locator('time.sync-badge-time')).toHaveAttribute('data-ts', String(Date.parse('2026-11-08T11:00:00Z')));
-    await expect(badge.locator('.sync-card-sync')).toHaveText('Last repo sync · 14:00');
+    await expect(badge.locator('.sync-card-sync')).toHaveText('Project list last updated · 08.11.2026 14:00');
     await expect(badge.locator('.sync-card-profile')).toHaveAttribute('href', 'https://github.com/ferhattufekci');
     await expect(badge.locator('.sync-card-latest')).toBeHidden();
-    const trigger = badge.getByRole('button', { name: 'GitHub sync information' });
-    await expect(trigger.locator('.fa-info-circle')).toHaveAttribute('aria-hidden', 'true');
-    await expect(trigger).toHaveAccessibleDescription('Last repo sync · 14:00');
+    const trigger = badge.getByRole('button', { name: 'GitHub sync information Unknown 1h ago', exact: true });
+    await expect(trigger.locator('.fa-question-circle')).toHaveAttribute('aria-hidden', 'true');
+    await expect(trigger).toHaveAccessibleDescription('Project list last updated · 08.11.2026 14:00');
     await expect(badge).not.toHaveAttribute('tabindex', /.*/);
     await expect(badge).not.toHaveAttribute('title', /.*/);
     await expect(badge).toHaveClass(/\bis-ready\b/);
   });
 
-  test('the cards use the selected language and link to the newest synchronized records', async ({ page }) => {
+  test('R-SYNC-UI-06 | the Blog language filter changes only Medium details and preserves both catalog links', async ({ page }) => {
     const lastUpdated = '2026-11-08T11:00:00Z';
     await mockCatalog(page, {
       'meta.json': { lastUpdated }, 'github-meta.json': { lastUpdated },
@@ -158,41 +158,51 @@ test.describe('A0-06 | sync badge', () => {
     await expect(projects.locator('.sync-card-entry')).toHaveAttribute('href', 'https://github.com/fixture/new-push');
     await page.getByRole('button', { name: 'TR', exact: true }).click();
     await expect(blog.locator('.sync-card-latest-label')).toHaveText('Son Yazı');
-    await expect(projects.locator('.sync-card-latest-label')).toHaveText('Son Repo');
-    await expect(blog.locator('.sync-card-sync')).toHaveText('Son yazı senkronizasyonu · 14:00');
-    await expect(projects.locator('.sync-card-sync')).toHaveText('Son repo senkronizasyonu · 14:00');
+    await expect(projects.locator('.sync-card-latest-label')).toHaveText('Latest Repo');
+    await expect(projects.locator('.sync-card-result')).toHaveText('The result of the last update is unknown.');
+    await expect(blog.locator('.sync-card-result')).toHaveText('Son güncellemenin sonucu bilinmiyor.');
+    await expect(blog.locator('.sync-card-sync')).toHaveText('Yazı listesinin son güncellemesi · 08.11.2026 14:00');
+    await expect(projects.locator('.sync-card-sync')).toHaveText('Project list last updated · 08.11.2026 14:00');
     await expect(blog.locator('.sync-card-profile')).toHaveText('@ferhattufekci');
     await expect(blog.locator('.sync-card-profile')).toHaveAttribute('href', 'https://medium.com/@ferhattufekci');
     await expect(blog.locator('.sync-card-title')).toHaveText('Systems EN');
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await expect(blog.locator('.sync-card-latest-label')).toHaveText('Latest Article');
     await expect(projects.locator('.sync-card-latest-label')).toHaveText('Latest Repo');
-    await expect(blog.locator('.sync-card-sync')).toHaveText('Last article sync · 14:00');
+    await expect(blog.locator('.sync-card-sync')).toHaveText('Article list last updated · 08.11.2026 14:00');
   });
 
   test.describe('All with a Turkish browser', () => {
     test.use({ locale: 'tr-TR' });
 
-    test('changing from EN back to All restores Turkish on both cards', async ({ page }) => {
+    test('R-SYNC-UI-06 | GitHub stays English in a Turkish browser while Medium switches to EN and back to All', async ({ page }) => {
       const meta = { lastUpdated: '2026-11-08T11:00:00Z' };
       await mockCatalog(page, { 'meta.json': meta, 'github-meta.json': meta });
       await page.goto('/#blog');
       const labels = page.locator('.sync-card-sync-label');
-      await expect(labels).toHaveText(['Son repo senkronizasyonu', 'Son yazı senkronizasyonu']);
+      await expect(labels).toHaveText(['Project list last updated', 'Yazı listesinin son güncellemesi']);
       await page.evaluate(() => window.setBlogLang('en'));
-      await expect(labels).toHaveText(['Last repo sync', 'Last article sync']);
+      await expect(labels).toHaveText(['Project list last updated', 'Article list last updated']);
+      await expect(page.locator('#proj-updated .sync-card-result')).toHaveText('The result of the last update is unknown.');
+      await expect(page.locator('#proj-updated .sync-badge-purpose')).toHaveAttribute('lang', 'en');
       await page.evaluate(() => window.setBlogLang('all'));
-      await expect(labels).toHaveText(['Son repo senkronizasyonu', 'Son yazı senkronizasyonu']);
+      await expect(labels).toHaveText(['Project list last updated', 'Yazı listesinin son güncellemesi']);
     });
   });
 
-  test('missing element, empty date or invalid date change nothing and do not throw', async ({ page }) => {
+  test('R-SYNC-UI-02 | missing or invalid metadata exposes a neutral disclosure without a fabricated date', async ({ page }) => {
     await open(page);
     await mount(page);
-    for (const [id, iso] of [['a0-missing', '2026-11-08T11:00:00Z'], ['a0-badge', ''], ['a0-badge', undefined], ['a0-badge', 'garbage']]) {
-      await page.evaluate(([i, d]) => window.renderSyncBadge(i, 'GitHub', d), [id, iso]);
-      await expect(page.locator('#a0-badge')).toHaveText('untouched');
-      await expect(page.locator('#a0-badge')).not.toHaveAttribute('tabindex', /.*/);
+    await page.evaluate(() => window.renderSyncBadge('a0-missing', 'GitHub', '2026-11-08T11:00:00Z'));
+    const badge = page.locator('#a0-badge');
+    await expect(badge).toHaveText('untouched');
+    for (const date of ['', undefined, 'garbage', 1, {}, '2026-02-31T11:00:00Z']) {
+      await page.evaluate(d => window.renderSyncBadge('a0-badge', 'GitHub', d), date);
+      const trigger = badge.getByRole('button', { name: 'GitHub sync information Unknown', exact: true });
+      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+      await expect(trigger.locator('time')).toHaveCount(0);
+      await expect(trigger).toHaveAccessibleDescription('Project list last updated · Date unavailable');
+      await expect(badge).not.toHaveAttribute('tabindex', /.*/);
     }
   });
 

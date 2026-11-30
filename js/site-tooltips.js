@@ -33,12 +33,22 @@
 
     var anchor = host.getBoundingClientRect();
     var panel = host.closest(".pt-page");
-    var top = panel ? Math.max(0, panel.getBoundingClientRect().top) : 0;
-    var needed = tip.offsetHeight + 8;
-    host.classList.toggle("tip-above", anchor.top - top >= needed);
+    var bounds = panel && panel.getBoundingClientRect();
+    var inset = 8;
+    var above = anchor.top - Math.max(0, bounds ? bounds.top : 0) - inset;
+    var openAbove = above >= tip.offsetHeight;
+    if (tip.classList.contains("sync-card")) {
+      var below = Math.min(document.documentElement.clientHeight, bounds ? bounds.bottom : Infinity) - anchor.bottom - inset;
+      // Measure the full content even if a previous opening constrained the card.
+      var height = tip.scrollHeight + tip.offsetHeight - tip.clientHeight;
+      openAbove = above >= height || (below < height && above > below);
+      var available = Math.max(0, openAbove ? above : below);
+      tip.classList.toggle("sync-card-scroll", height > available);
+      tip.style.setProperty("--sync-card-space", available + "px");
+    }
+    host.classList.toggle("tip-above", openAbove);
 
     var box = tip.getBoundingClientRect();
-    var inset = 8;
     var shift = Math.max(0, inset - box.left) -
       Math.max(0, box.right + inset - document.documentElement.clientWidth);
     if (shift) host.style.setProperty("--tip-offset", -shift + "px");

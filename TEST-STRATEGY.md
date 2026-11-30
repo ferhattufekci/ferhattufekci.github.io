@@ -64,6 +64,16 @@ Resume uses native details/summary without runtime data fetching. Decorative clo
 
 ### Blog and Projects regression coverage
 
+R-SYNC-UI-01 through R-SYNC-UI-06 cover the read-only disclosures on both pages.
+Medium's `data/meta.json` dates the last changed snapshot. GitHub's
+`data/github-meta.json` dates the generated repository snapshot. Either can
+survive a later failed run. Neither publishes the last attempt's outcome, an
+active run or a freshness policy. Both indicators therefore show **Unknown**.
+Valid timestamps retain their relative age and Istanbul time. Tests cover
+missing dates, opening details without a sync request, larger text and access
+to the last link in a short viewport. GitHub details always use English.
+Only Medium follows the Blog language filter and the browser locale under All.
+
 `R-PANEL-01–07` validates fixed title/control geometry while the named content region scrolls with real wheel/touch events; one vertical owner, reachable last content, category/language reset with retained focus, repeated selection and horizontal-scroll independence, paging keys, inert/history/menu behavior, loading/empty/rapid-result states and print overflow release. Responsive checks cover 320/390/768/1440px, short landscape and 200% desktop reflow emulated with a 720×450 CSS viewport at device scale 2. This is browser emulation, not physical hardware or a native browser-menu zoom measurement. All/Summary keep separate semantics even when both resolve to scroll position zero. The visible helper label was removed; navigation retains its accessible name. PANEL-07 covers the Contact title/description row, natural short-screen scrolling, fully reachable last link, keyboard paging, route/history resets and print overflow release; Contact is now the fourth panel page.
 
 `R-RESUME-NAV-01–07` covers all ten jump destinations with scroll-container/viewport geometry, distinct All/Summary behavior, stable hash/history, keyboard focus, horizontal-only item reveal, retained native disclosure state, rapid requests, both motion preferences, lifecycle reactivation and route history. Shared visual properties are compared with Blog controls; 320/390/768/1440px and both themes cover overflow and a focused axe scan. Navigation does not filter content or update selection during manual scrolling. A click during page activation is deferred to the settled lifecycle event, without a fixed timer. NAV-07 requires strict top alignment for Certifications with its disclosure closed/open/closed, keyboard focus and a fully visible PDF; it includes 1785×934 and tall 1440×1400 desktop viewports, tablet and mobile heights.
@@ -192,6 +202,16 @@ BDD senaryoları Playwright Test içinde `Given / When / Then` adımlarıyla yü
 Resume, çalışma anında veri indirmeden yerel details/summary kullanır. Kapalı önizlemeler dekoratiftir; erişilebilirlik ağacına ve üretilen Markdown'a alınmaz, tam semantik listelerde özgün öğeler korunur. `tests/fixtures/resume-content.json` üretim verisi değil, sabit regresyon referansıdır; yalnız onaylanmış içerik değişikliklerinde güncellenmelidir. `R-LINK-03`, Illinois kaydının korunan düzenini ve yeni sekme hedefini sınamadan önce sonraki sertifikaları açar. Yeni Resume birim testleri ve masaüstü okuma sırası senaryosu uygulamadan önce başarısız çalıştırıldı; odaklı axe kontrolü yeni açılır arayüzü kapsar, mevcut portföy bulguları ayrı izlenir.
 
 ### Blog ve Projects regresyon kapsamı
+
+R-SYNC-UI-01–06 iki sayfanın salt okunur durum göstergelerini kapsar. Medium
+tarihi son içerik değişikliğini, GitHub tarihi yayımlanan repo verisinin üretim
+zamanını gösterir. Başarısız bir denemeden sonra bu tarihler korunabilir.
+Üreticiler son denemenin sonucunu, etkin çalışmayı veya güncellik kuralını
+yayımlamadığı için her iki gösterge **Unknown** kullanır. Testler geçerli
+tarihin ve İstanbul saatinin korunmasını, eksik tarihi, yeni istek olmadan
+detayların açılmasını, büyütülmüş metni ve kısa ekranda son bağlantıya erişimi
+kapsar. GitHub detayları her zaman İngilizcedir. Blog dil seçimi ve All
+seçiliyken tarayıcı dili yalnızca Medium kartını etkiler.
 
 `R-PANEL-01–07`, gerçek tekerlek/dokunma olaylarıyla içerik kayarken sabit başlık/kontrol geometrisini sınar: tek dikey sahip, son içeriğe erişim, odağı koruyan kategori/dil sıfırlaması, tekrarlı seçim ve yatay kaydırma bağımsızlığı, sayfalama tuşları, inert/geçmiş/menü, yükleme/boş/hızlı sonuç durumları ve yazdırmada taşma kısıtlarının kaldırılması. 320/390/768/1440px, kısa yatay ekran ve ölçek 2 ile 720×450 CSS viewport üzerinden %200 masaüstü yeniden akış emülasyonu kapsanır. Bu, fiziksel cihaz veya tarayıcı menüsünden gerçek zoom ölçümü değildir. All/Summary, kaydırma konumları sıfır olsa da ayrı anlamlarını korur. Görünür yardımcı etiket kaldırılmış, erişilebilir gezinme adı korunmuştur. PANEL-07, dördüncü panel sayfası olan Contact için başlık/açıklama satırını, kısa ekranda doğal kaydırmayı, son bağlantıya tam erişimi, klavye sayfalamayı, rota/geçmiş sıfırlamasını ve yazdırma taşmasını doğrular.
 

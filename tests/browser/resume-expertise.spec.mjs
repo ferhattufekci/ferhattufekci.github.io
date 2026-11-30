@@ -83,8 +83,8 @@ test('Blog, Projects, Contact and Resume share divider edges and vertical spacin
 
 for (const [id, label, description] of [
   ['resume', 'About M-Shaped Computer Engineer', /Depth in three fields/],
-  ['blog', 'Medium sync information', /Last article sync/],
-  ['projects', 'GitHub sync information', /Last repo sync/]
+  ['blog', /^Medium sync information Unknown .+$/, /Article list last updated/],
+  ['projects', /^GitHub sync information Unknown .+$/, /Project list last updated/]
 ]) {
   test(id + ' tooltip visibly dismisses on the second activation and Escape', async ({ page }, info) => {
     if (id !== 'resume') {
@@ -109,8 +109,15 @@ for (const [id, label, description] of [
     }
     await expect(tip).toBeHidden();
     await expect(trigger).toHaveAccessibleDescription(description);
-    const referenceIcon = page.locator('.resume-personality-info i');
-    await expect(trigger.locator('.fa-info-circle')).toHaveCSS('color', await referenceIcon.evaluate(el => getComputedStyle(el).color));
+    if (id === 'resume') {
+      const referenceIcon = page.locator('.resume-personality-info i');
+      await expect(trigger.locator('.fa-info-circle')).toHaveCSS('color', await referenceIcon.evaluate(el => getComputedStyle(el).color));
+    } else {
+      await expect(trigger.locator('.fa-question-circle')).toBeVisible();
+      await expect(trigger.locator('.sync-badge-status')).toHaveText('Unknown');
+      await expect(tip.locator('.sync-card-result')).toHaveText('The result of the last update is unknown.');
+      await expect(trigger.locator('.sync-badge-chevron')).toHaveCSS('transform', 'none');
+    }
     const bounds = await trigger.boundingBox();
     expect(bounds.width).toBeGreaterThanOrEqual(24);
     expect(bounds.height).toBeGreaterThanOrEqual(24);
@@ -140,6 +147,7 @@ for (const [id, label, description] of [
     await expect(tip).toBeVisible();
     if (id !== 'resume') {
       await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await expect(trigger.locator('.sync-badge-chevron')).toHaveCSS('transform', 'matrix(-1, 0, 0, -1, 0, 0)');
       await page.keyboard.press('Tab');
       await expect(tip.getByRole('link', { name: '@ferhattufekci', exact: true })).toBeFocused();
       await page.keyboard.press('Tab');
