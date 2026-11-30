@@ -357,7 +357,7 @@
       }
     </style>
 
-    <script src="js/sync-cards.js?v=08f8eafe0e60e3f0"></script>
+    <script src="js/sync-cards.js?v=30cf1cc427e48989"></script>
     <script>
       window.fmtDT = function (iso) {
         if (!iso || iso === "undefined") return "";
@@ -3788,7 +3788,7 @@
                   var snapshotP = fromCatFiles();
                   var badgeP = Promise.all([gj("data/meta.json"), snapshotP]).then(function ([meta, entries]) {
                     var records = entries.map(function (entry) { return entry.article; });
-                    window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records);
+                    window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records, meta);
                   });
                   // Only the committed snapshots describe the synchronization shown in the badge.
                   var articlesP = snapshotP

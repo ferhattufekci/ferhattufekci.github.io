@@ -82,3 +82,25 @@ for (const [status, label, message] of [
     await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
   });
 }
+
+for (const [status, label, en, tr] of [
+  ['success', 'Synced', 'The article list was verified.', 'Yazı listesi doğrulandı.'],
+  ['failure', 'Sync failed', 'The article list could not be updated.', 'Yazı listesi güncellenemedi.']
+]) {
+  test('R-SYNC-UI-06 | Blog localizes the published ' + status + ' while retaining the article date', async ({ page }) => {
+    const lastUpdated = '2026-11-10T14:30:46.684Z';
+    await mockCatalog(page, { 'meta.json': {
+      lastUpdated, counts: { total: 6 }, lastAttempt: { status, completedAt: '2026-11-30T16:28:13.000Z' }
+    } });
+    await page.goto('/#blog');
+    const host = page.locator('#blog-updated');
+    await expect(host.locator('.sync-badge-status')).toHaveText(label);
+    for (const [lang, message] of [['TR', tr], ['EN', en]]) {
+      await page.locator('#blog-lang-toggle').getByRole('button', { name: lang, exact: true }).click();
+      await host.getByRole('button').click();
+      await expect(host.locator('.sync-card-result')).toHaveText(message);
+      await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
+      await host.getByRole('button').press('Escape');
+    }
+  });
+}

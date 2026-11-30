@@ -25,13 +25,12 @@ test('R-CI-01: sync workflows read with the job token and leave changes only thr
     const proposal = job.steps[job.steps.indexOf(app) + 1];
     assert.equal(proposal.run, `node scripts/ci/sync-pr.mjs ${source}`);
     const afterProposal = job.steps.slice(job.steps.indexOf(proposal) + 1);
-    assert.deepEqual(afterProposal.map(step => [step.if, step.run]), source === 'github'
-      ? [["steps.fetch.outcome == 'failure'", 'exit 1']] : []);
-    if (source === 'github') {
-      const fetch = job.steps.find(step => step.id === 'fetch');
-      assert.equal(fetch['continue-on-error'], true);
-      assert.equal(job.steps[job.steps.indexOf(fetch) + 1].if, "steps.fetch.outcome == 'failure'");
-    }
+    assert.deepEqual(afterProposal.map(step => [step.if, step.run]), [["steps.fetch.outcome == 'failure'", 'exit 1']]);
+    const fetch = job.steps.find(step => step.id === 'fetch');
+    assert.equal(fetch['continue-on-error'], true);
+    const failure = job.steps[job.steps.indexOf(fetch) + 1];
+    assert.equal(failure.if, "steps.fetch.outcome == 'failure'");
+    assert.equal(failure.run, `node scripts/ci/record-failed-fetch.mjs ${source}`);
     assert.doesNotMatch(JSON.stringify(job.steps), /git push|contents: write/);
   }
 });

@@ -51,15 +51,7 @@ jobs:
 
       - name: Record failed fetch against the previous project list
         if: steps.fetch.outcome == 'failure'
-        run: |
-          git restore -- data/github-repos.json data/github-starred.json data/github-meta.json
-          node --input-type=module <<'JS'
-          import { readFileSync, writeFileSync } from 'node:fs';
-          const file = 'data/github-meta.json';
-          const meta = JSON.parse(readFileSync(file, 'utf8'));
-          meta.lastAttempt = { status: 'failure', completedAt: new Date().toISOString() };
-          writeFileSync(file, JSON.stringify(meta, null, 2));
-          JS
+        run: node scripts/ci/record-failed-fetch.mjs github
 
       - name: Regenerate static SEO fallback content
         run: npm run generate

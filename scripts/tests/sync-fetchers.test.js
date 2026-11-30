@@ -175,6 +175,18 @@ test('R-DATA-SYNC-01: a Medium sync with no content change leaves every data fil
   // commit, and every commit started a full CI validation.
   assert.deepEqual(second.contents, first.contents);
   assert.match(second.output, /İçerik değişmedi/);
+
+  const original = JSON.parse(first.contents['meta.json']);
+  const failure = { ...original, lastAttempt: { status: 'failure', completedAt: original.lastUpdated } };
+  const recovered = await runFetcher('fetch-medium', 'success', '', {
+    ...first.contents, 'meta.json': JSON.stringify(failure)
+  });
+  assert.equal(recovered.code, 0, recovered.output);
+  const verified = JSON.parse(recovered.contents['meta.json']);
+  assert.equal(verified.lastAttempt.status, 'success');
+  assert.ok(Date.parse(verified.lastAttempt.completedAt) >= Date.parse(original.lastUpdated));
+  assert.equal(verified.lastUpdated, original.lastUpdated);
+  assert.deepEqual({ ...recovered.contents, 'meta.json': first.contents['meta.json'] }, first.contents);
 });
 
 test('R-DATA-URL-03: Medium sync drops non-http(s) links and resolves or drops covers before anything is written', async () => {

@@ -5,5 +5,9 @@
     "test": 0,
     "software": 0,
     "total": 6
+  },
+  "lastAttempt": {
+    "status": "success",
+    "completedAt": "2026-11-30T16:28:13.000Z"
   }
 }

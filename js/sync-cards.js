@@ -6,40 +6,37 @@
     Medium: {
       profile: "https://medium.com/@ferhattufekci",
       icon: "fa-medium-m",
+      success: { tr: "Yazı listesi doğrulandı.", en: "The article list was verified." },
+      failure: { tr: "Yazı listesi güncellenemedi.", en: "The article list could not be updated." },
       sync: { tr: "Yazı listesinin son güncellemesi", en: "Article list last updated" },
       latest: { tr: "Son Yazı", en: "Latest Article" },
     },
     GitHub: {
       profile: "https://github.com/ferhattufekci",
       icon: "fa-github",
+      success: { en: "The project list was updated." },
+      failure: { en: "The project list could not be updated." },
       sync: { tr: "Proje listesinin son güncellemesi", en: "Project list last updated" },
       latest: { tr: "Son Repo", en: "Latest Repo" },
     },
   };
 
-  const unknown = {
-    label: "Unknown",
-    icon: "fa-question-circle",
-    en: "The result of the last update is unknown.",
-    tr: "Son güncellemenin sonucu bilinmiyor.",
+  const states = {
+    unknown: { label: "Unknown", icon: "fa-question-circle" },
+    success: { label: "Synced", icon: "fa-check-circle" },
+    failure: { label: "Sync failed", icon: "fa-times-circle" },
   };
+  const unknownMessage = { en: "The result of the last update is unknown.", tr: "Son güncellemenin sonucu bilinmiyor." };
 
-  const synced = {
-    label: "Synced", icon: "fa-check-circle", en: "The project list was updated."
-  };
-  const failed = {
-    label: "Sync failed", icon: "fa-times-circle", en: "The project list could not be updated."
-  };
-
-  function githubStatus(meta, records) {
+  function publishedStatus(source, meta, records) {
     const attempt = meta?.lastAttempt;
     const completed = snapshotDate(attempt?.completedAt);
     const updated = snapshotDate(meta?.lastUpdated);
-    if (!completed || !updated || completed < updated) return unknown;
-    if (attempt.status === "failure") return failed;
-    if (attempt.status === "success" && completed.getTime() === updated.getTime() &&
-        Array.isArray(records) && records.length === meta.counts?.total) return synced;
-    return unknown;
+    if (!completed || !updated || completed < updated) return "unknown";
+    if (attempt.status === "failure") return "failure";
+    if (attempt.status === "success" && (source === "Medium" || completed.getTime() === updated.getTime()) &&
+        Array.isArray(records) && records.length === meta.counts?.total) return "success";
+    return "unknown";
   }
 
   let blogLanguage = "all";
@@ -59,7 +56,8 @@
     const purpose = trigger.querySelector(".sync-badge-purpose");
     purpose.lang = lang;
     purpose.textContent = lang === "tr" ? "senkronizasyon bilgisi" : "sync information";
-    if (source === "Medium") card.querySelector(".sync-card-result").textContent = unknown[lang];
+    const message = platform[card.dataset.status] || unknownMessage;
+    card.querySelector(".sync-card-result").textContent = message[lang];
     if (!card.querySelector(".sync-card-clock").hasAttribute("data-available")) {
       card.querySelector(".sync-card-clock").textContent = lang === "tr" ? "Tarih yok" : "Date unavailable";
     }
@@ -110,10 +108,10 @@
     description.id = id + "-sync";
     const trigger = card.previousElementSibling;
     trigger.querySelector(".sync-badge-source").textContent = source;
-    const status = source === "GitHub" ? githubStatus(metadata, records) : unknown;
+    card.dataset.status = publishedStatus(source, metadata, records);
+    const status = states[card.dataset.status];
     trigger.querySelector(".sync-badge-status").textContent = status.label;
     trigger.querySelector(".sync-badge-icon").classList.add(status.icon);
-    card.querySelector(".sync-card-result").textContent = status.en;
     trigger.setAttribute("aria-controls", card.id);
     trigger.setAttribute("aria-describedby", description.id);
     localize(card);

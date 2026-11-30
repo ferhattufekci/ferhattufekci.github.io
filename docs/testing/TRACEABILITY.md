@@ -276,7 +276,7 @@ A manual step result is recorded in GKP.md by the person who executes it; an aut
 | R-SYNC-UI-03 | sync-status.spec.mjs | **none** | — |
 | R-SYNC-UI-04 | sync-status.spec.mjs | **none** | — |
 | R-SYNC-UI-05 | sync-status.spec.mjs | **none** | — |
-| R-SYNC-UI-06 | inline-script-contract.spec.mjs, sync-cards.test.js | **none** | — |
+| R-SYNC-UI-06 | inline-script-contract.spec.mjs, sync-cards.test.js, sync-status.spec.mjs | **none** | — |
 | R-THEME-01 | agent-documents.test.js, theme.test.js | GKP-046 | Not Run 1 |
 | R-THEME-02 | portfolio.spec.mjs, theme.test.js | GKP-004 | Not Run 3 |
 | R-THEME-03 | theme.test.js | GKP-006 | Not Run 3 |
