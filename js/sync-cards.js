@@ -131,10 +131,17 @@
       link.setAttribute("hreflang", latest.lang);
     }
     if (source === "GitHub") {
-      const folder = document.createElement("i");
-      folder.className = "fas fa-folder-open";
-      folder.setAttribute("aria-hidden", "true");
-      link.prepend(folder);
+      const folder = link.querySelector(".repo-folder");
+      folder.hidden = false;
+      link.addEventListener("click", () => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        for (const layer of folder.children) {
+          layer.animate([
+            { transform: "var(--open)", offset: 0.35 },
+            { transform: "var(--open)", offset: 0.55 },
+          ], { duration: 420, easing: "ease-out" });
+        }
+      });
     }
     if (latest.cover) {
       const image = new Image(54, 40);
