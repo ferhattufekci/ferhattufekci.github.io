@@ -222,7 +222,7 @@
     <link rel="stylesheet" href="css/main.css?v=53a4dcb4485979ee" type="text/css" />
     <link rel="stylesheet" href="css/hero-fix.css?v=d08f5613048653d9" type="text/css" />
     <link rel="stylesheet" href="css/dark-theme.css?v=526f6669d94807a0" type="text/css" />
-    <link rel="stylesheet" href="css/blog-cards.css?v=4b4f15dd378c58f7" type="text/css" />
+    <link rel="stylesheet" href="css/blog-cards.css?v=26a1c344cd3bce2b" type="text/css" />
     <link rel="stylesheet" href="css/card-interactions.css?v=51dad1ea111817fd" type="text/css" />
     <link rel="stylesheet" href="css/category-filters.css?v=b403f269118b8fd7" type="text/css" />
     <link rel="stylesheet" href="css/resume-expertise.css?v=658d27f45d77c6ac" type="text/css" />
@@ -338,12 +338,14 @@
       }
       .sync-card-sync { margin-top: 8px; }
       .sync-card-latest:not([hidden]) {
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
         margin-top: 9px;
         padding-top: 8px;
         border-top: 1px solid var(--sync-card-border);
       }
-      .sync-card-latest-label { margin-bottom: 4px; }
+      .sync-card-language { justify-self: start; }
       .sync-card-entry img {
         flex: none;
         width: 54px;
@@ -351,13 +353,61 @@
         border-radius: 4px;
         object-fit: cover;
       }
+      .repo-folder {
+        position: relative;
+        flex: 0 0 32px;
+        height: 30px;
+        perspective: 64px;
+      }
+      .repo-folder::before {
+        content: "";
+        position: absolute;
+        inset: 7px 1px 2px;
+        border-radius: 3px;
+        background: currentColor;
+        opacity: .6;
+        clip-path: polygon(0 0, 39% 0, 50% 16%, 100% 16%, 100% 100%, 0 100%);
+      }
+      .repo-sheet, .repo-flap {
+        position: absolute;
+        border: 1px solid currentColor;
+        border-radius: 2px;
+        transform-origin: center bottom;
+      }
+      .repo-sheet {
+        inset: 12px 4px 4px;
+        background: var(--sync-card-surface);
+        --peek: translate(-2px, -5px) rotate(-12deg);
+        --open: translate(-3px, -9px) rotate(-18deg);
+      }
+      .repo-sheet + .repo-sheet {
+        --peek: translate(2px, -3px) rotate(9deg);
+        --open: translate(3px, -7px) rotate(15deg);
+      }
+      .repo-flap {
+        inset: 13px 0 2px;
+        background: currentColor;
+        --peek: rotateX(-34deg);
+        --open: rotateX(-62deg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .repo-folder > span { transition: transform 150ms ease-out; }
+        .sync-card-entry:focus-visible .repo-folder > span { transform: var(--peek); }
+        @media (hover: hover) {
+          .sync-card-entry:hover .repo-folder > span { transform: var(--peek); }
+        }
+        .sync-card-entry:active .repo-folder > span {
+          transform: var(--open);
+          transition-duration: 50ms;
+        }
+      }
       .sync-card-title { overflow-wrap: anywhere; }
       .sync-card[data-platform="GitHub"] .sync-card-title {
         font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       }
     </style>
 
-    <script src="js/sync-cards.js?v=30cf1cc427e48989"></script>
+    <script src="js/sync-cards.js?v=46103b4d0a40d3bd"></script>
     <script>
       window.fmtDT = function (iso) {
         if (!iso || iso === "undefined") return "";
@@ -448,7 +498,15 @@
         <span class="sync-card-sync"><span class="sync-card-sync-label"></span> · <span class="sync-card-clock"></span></span>
         <span class="sync-card-latest" hidden>
           <span class="sync-card-latest-label"></span>
-          <a class="sync-card-entry" target="_blank" rel="noopener noreferrer"><span class="sync-card-title"></span></a>
+          <span class="sync-card-language" hidden><span aria-hidden="true"></span><span class="sr-only"></span></span>
+          <a class="sync-card-entry" target="_blank" rel="noopener noreferrer">
+            <span class="repo-folder" aria-hidden="true" hidden>
+              <span class="repo-sheet"></span>
+              <span class="repo-sheet"></span>
+              <span class="repo-flap"></span>
+            </span>
+            <span class="sync-card-title"></span>
+          </a>
         </span>
       </span>
     </template>
@@ -3787,7 +3845,9 @@
                 function fetchBlogData() {
                   var snapshotP = fromCatFiles();
                   var badgeP = Promise.all([gj("data/meta.json"), snapshotP]).then(function ([meta, entries]) {
-                    var records = entries.map(function (entry) { return entry.article; });
+                    var records = entries.map(function (entry) {
+                      return Object.assign({}, entry.article, { lang: entry.lang });
+                    });
                     window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records, meta);
                   });
                   // Only the committed snapshots describe the synchronization shown in the badge.

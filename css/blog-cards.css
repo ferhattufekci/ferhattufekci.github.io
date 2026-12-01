@@ -381,7 +381,8 @@
   min-width: 0;
 }
 
-.blog-language-badge {
+.blog-language-badge,
+.sync-card-language {
   flex: none;
   padding: 3px 6px;
   border: 1px solid var(--color-border-strong);

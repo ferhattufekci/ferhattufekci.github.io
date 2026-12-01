@@ -18,8 +18,8 @@ test('Medium compares feed and snapshot dates, keeps the title as text and drops
   const url = 'https://medium.com/@ferhattufekci/new';
   const cover = 'https://cdn-images-1.medium.com/cover.png';
   const card = cardFor('Medium', [
-    { title: 'Older', date: '2025-01-01', url },
-    { title: 'SLI < SLO', pubDate: 'Fri, 13 Feb 2026 20:01:58 GMT', link: url, thumbnail: cover },
+    { title: 'Older', lang: 'en', date: '2025-01-01', url },
+    { title: 'SLI < SLO', lang: 'tr', pubDate: 'Fri, 13 Feb 2026 20:01:58 GMT', link: url, thumbnail: cover },
     { title: 'Unusable link', date: '2027-01-01', url: 'about:blank' },
     { title: 'Unusable date', date: 'unknown', url },
   ]);
@@ -27,6 +27,11 @@ test('Medium compares feed and snapshot dates, keeps the title as text and drops
   assert.equal(card.querySelector('.sync-card-title').textContent, 'SLI < SLO');
   const entry = card.querySelector('.sync-card-entry');
   assert.equal(entry.href, url);
+  assert.equal(entry.getAttribute('lang'), 'tr');
+  assert.equal(entry.getAttribute('hreflang'), 'tr');
+  const badge = card.querySelector('.sync-card-language');
+  assert.equal(badge.querySelector('[aria-hidden="true"]').textContent, 'TR');
+  assert.equal(badge.querySelector('.sr-only').textContent, 'Türkçe yazı');
   const image = entry.querySelector('img');
   assert.equal(image.src, cover);
   image.dispatchEvent(new image.ownerDocument.defaultView.Event('error'));
@@ -42,6 +47,7 @@ test('GitHub uses the push time before the update time and accepts the normalize
     { name: 'newest', html_url: url + 'newest', updated_at: '2026-01-01' },
   ]);
   assert.equal(card.querySelector('.sync-card-title').textContent, 'newest');
+  assert.equal(card.querySelector('.sync-card-language').hidden, true);
   assert.equal(card.querySelector('.sync-card-entry').href, url + 'newest');
 });
 
