@@ -222,7 +222,7 @@
     <link rel="stylesheet" href="css/main.css?v=53a4dcb4485979ee" type="text/css" />
     <link rel="stylesheet" href="css/hero-fix.css?v=d08f5613048653d9" type="text/css" />
     <link rel="stylesheet" href="css/dark-theme.css?v=526f6669d94807a0" type="text/css" />
-    <link rel="stylesheet" href="css/blog-cards.css?v=4b4f15dd378c58f7" type="text/css" />
+    <link rel="stylesheet" href="css/blog-cards.css?v=26a1c344cd3bce2b" type="text/css" />
     <link rel="stylesheet" href="css/card-interactions.css?v=51dad1ea111817fd" type="text/css" />
     <link rel="stylesheet" href="css/category-filters.css?v=b403f269118b8fd7" type="text/css" />
     <link rel="stylesheet" href="css/resume-expertise.css?v=658d27f45d77c6ac" type="text/css" />
@@ -338,12 +338,14 @@
       }
       .sync-card-sync { margin-top: 8px; }
       .sync-card-latest:not([hidden]) {
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
         margin-top: 9px;
         padding-top: 8px;
         border-top: 1px solid var(--sync-card-border);
       }
-      .sync-card-latest-label { margin-bottom: 4px; }
+      .sync-card-language { justify-self: start; }
       .sync-card-entry img {
         flex: none;
         width: 54px;
@@ -357,7 +359,7 @@
       }
     </style>
 
-    <script src="js/sync-cards.js?v=30cf1cc427e48989"></script>
+    <script src="js/sync-cards.js?v=3f17e170aa918228"></script>
     <script>
       window.fmtDT = function (iso) {
         if (!iso || iso === "undefined") return "";
@@ -448,6 +450,7 @@
         <span class="sync-card-sync"><span class="sync-card-sync-label"></span> · <span class="sync-card-clock"></span></span>
         <span class="sync-card-latest" hidden>
           <span class="sync-card-latest-label"></span>
+          <span class="sync-card-language" hidden><span aria-hidden="true"></span><span class="sr-only"></span></span>
           <a class="sync-card-entry" target="_blank" rel="noopener noreferrer"><span class="sync-card-title"></span></a>
         </span>
       </span>
@@ -3787,7 +3790,9 @@
                 function fetchBlogData() {
                   var snapshotP = fromCatFiles();
                   var badgeP = Promise.all([gj("data/meta.json"), snapshotP]).then(function ([meta, entries]) {
-                    var records = entries.map(function (entry) { return entry.article; });
+                    var records = entries.map(function (entry) {
+                      return Object.assign({}, entry.article, { lang: entry.lang });
+                    });
                     window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records, meta);
                   });
                   // Only the committed snapshots describe the synchronization shown in the badge.
