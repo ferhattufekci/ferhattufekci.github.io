@@ -79,7 +79,7 @@ for (const [status, label, message] of [
     await button.click();
     const repository = host.getByRole('link', { name: 'example', exact: true });
     await expect(repository).toHaveAttribute('href', 'https://github.com/fixture/example');
-    await expect(repository.locator('.fa-folder-open[aria-hidden="true"]')).toBeVisible();
+    await expect(repository.locator('.repo-folder[aria-hidden="true"]')).toBeVisible();
     await expect(host.locator('.sync-card')).toHaveAttribute('lang', 'en');
     await expect(host.locator('.sync-card-result')).toHaveText(message);
     await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
@@ -111,5 +111,46 @@ for (const [status, label, en, tr] of [
       await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
       await host.getByRole('button').press('Escape');
     }
+  });
+}
+
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  test('R-SYNC-UI-04 | activating the repository link with motion preference ' + reducedMotion, async ({ page, context }, info) => {
+    const item = { ...repo('example'), updatedAt: '2026-11-30T15:31:11.066Z' };
+    await mockCatalog(page, { 'github-repos.json': [item] });
+    await context.route(item.url, route => route.fulfill({ contentType: 'text/html', body: '<title>Example repository</title>' }));
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/#projects');
+    await expectSection(page, 'projects');
+    const host = page.locator('#proj-updated');
+    await host.getByRole('button').click();
+    const link = host.getByRole('link', { name: 'example', exact: true });
+    if (!info.project.use.hasTouch && await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
+      const flap = link.locator('.repo-flap');
+      const papers = link.locator('.repo-sheet');
+      await link.hover();
+      if (reducedMotion === 'no-preference') {
+        await expect(flap).not.toHaveCSS('transform', 'none');
+        await expect(papers.first()).not.toHaveCSS('transform', 'none');
+        await expect(papers.last()).not.toHaveCSS('transform', 'none');
+      } else {
+        await expect(flap).toHaveCSS('transform', 'none');
+        await expect(papers.first()).toHaveCSS('transform', 'none');
+      }
+    }
+    // Capture the activation animations before the new tab takes focus.
+    await link.evaluate(el => el.addEventListener('click', () => {
+      const layers = [...el.querySelector('.repo-folder').children];
+      el.dataset.animatedLayers = String(layers.filter(layer =>
+        layer.getAnimations().some(animation => animation.constructor.name === 'Animation')).length);
+    }, { once: true }));
+    const opening = page.waitForEvent('popup');
+    if (reducedMotion === 'reduce') await link.press('Enter');
+    else if (info.project.use.hasTouch) await link.tap();
+    else await link.click();
+    const destination = await opening;
+    await expect(destination).toHaveURL(item.url);
+    await expect(host.locator('.sync-card-entry')).toHaveAttribute('data-animated-layers', reducedMotion === 'reduce' ? '0' : '3');
+    await destination.close();
   });
 }
