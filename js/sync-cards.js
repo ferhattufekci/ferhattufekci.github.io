@@ -88,7 +88,7 @@
       if (!Number.isFinite(timestamp) || typeof title !== "string" || !title.trim()) continue;
       if (latest && latest.timestamp >= timestamp) continue;
       const url = httpsUrl(record.link || record.url || record.html_url);
-      if (url) latest = { timestamp, title, url, cover: medium && httpsUrl(record.thumbnail) };
+      if (url) latest = { timestamp, title, url, lang: medium && record.lang, cover: medium && httpsUrl(record.thumbnail) };
     }
     return latest;
   }
@@ -121,6 +121,21 @@
     const link = card.querySelector(".sync-card-entry");
     link.href = latest.url;
     link.querySelector(".sync-card-title").textContent = latest.title;
+    if (latest.lang === "tr" || latest.lang === "en") {
+      const badge = card.querySelector(".sync-card-language");
+      badge.querySelector('[aria-hidden="true"]').textContent = latest.lang.toUpperCase();
+      badge.querySelector(".sr-only").textContent = latest.lang === "tr" ? "Türkçe yazı" : "English article";
+      badge.lang = latest.lang;
+      badge.hidden = false;
+      link.lang = latest.lang;
+      link.setAttribute("hreflang", latest.lang);
+    }
+    if (source === "GitHub") {
+      const folder = document.createElement("i");
+      folder.className = "fas fa-folder-open";
+      folder.setAttribute("aria-hidden", "true");
+      link.prepend(folder);
+    }
     if (latest.cover) {
       const image = new Image(54, 40);
       image.alt = "";
