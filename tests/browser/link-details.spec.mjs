@@ -94,7 +94,7 @@ test('R-LINK-01 | Privacy inherits copyright typography, keeps theme color and s
 
 test('R-LINK-02 | Contact icons preserve text fonts and new-tab destinations without changing the reference link', async ({ page, context }, testInfo) => {
   const destinations = [
-    ['Set Up A Job Interview', 'https://calendly.com/ferhattufekci/60min'],
+    ['Set Up a Job Interview', 'https://calendly.com/ferhattufekci/60min'],
     ['All My Links', 'https://linktr.ee/ferhattufekci']
   ];
   for (const [name, url] of destinations) {

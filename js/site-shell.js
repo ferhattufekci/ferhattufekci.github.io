@@ -13,6 +13,12 @@
         target.focus({ preventScroll: true });
       }
     });
+    document.querySelectorAll('.crafter-link').forEach(function (link) {
+      link.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') link.setAttribute('data-tip-dismissed', '');
+      });
+      link.addEventListener('blur', function () { link.removeAttribute('data-tip-dismissed'); });
+    });
     var header = document.getElementById('site_header');
     var mobileHeader = document.querySelector('.mobile-header');
     var toggle = document.querySelector('.menu-toggle');

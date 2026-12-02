@@ -9,7 +9,7 @@ test('R-EXTERNAL-01 | Given an unavailable scheduler script, then a first-time v
   await expectSection(page, 'contact');
   await expect(page.locator('.preloader')).toHaveCount(0);
   await expect(page.locator('.calendly-badge-widget')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Set Up A Job Interview (opens in a new tab)', exact: true })).toHaveAttribute('href', 'https://calendly.com/ferhattufekci/60min');
+  await expect(page.getByRole('link', { name: 'Set Up a Job Interview (opens in a new tab)', exact: true })).toHaveAttribute('href', 'https://calendly.com/ferhattufekci/60min');
   await navigateToSection(page, 'resume');
 });
 

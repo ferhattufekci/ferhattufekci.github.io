@@ -40,6 +40,34 @@ async function ready(page, path) {
   await expect(page.locator('.preloader')).toHaveCount(0);
 }
 
+test('Software Crafter has one visible Tab stop and opens the manifesto in a new tab', async ({ page, context }) => {
+  const manifesto = 'https://manifesto.softwarecraftsmanship.org/';
+  await context.route(manifesto, route => route.fulfill({ contentType: 'text/html', body: '<title>Manifesto</title>' }));
+  await ready(page, '/#resume');
+  const link = page.getByRole('link', { name: /Software Crafter.*opens in a new tab/ });
+  await expect(link).toHaveCount(1);
+  const description = 'The Manifesto for Software Craftsmanship Shapes My Engineering Approach';
+  await expect(link).toHaveAttribute('title', description);
+  const focusHint = () => link.evaluate(el => getComputedStyle(el, '::after').content);
+  expect(await focusHint()).toBe('none');
+  await tabTo(page, link);
+  await visibleFocus(link);
+  await expect.poll(focusHint).toContain(description);
+  await page.keyboard.press('Escape');
+  await expect(link).toBeFocused();
+  expect(await focusHint()).toBe('none');
+  await page.keyboard.press('Tab');
+  await expect(link).not.toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(link).toBeFocused();
+  await expect.poll(focusHint).toContain(description);
+  const [tab] = await Promise.all([page.waitForEvent('popup'), page.keyboard.press('Enter')]);
+  await expect(tab).toHaveURL(manifesto);
+  expect(await tab.evaluate(() => window.opener === null)).toBe(true);
+  await tab.close();
+  await expectSection(page, 'resume');
+});
+
 for (const path of ['/', '/#resume', '/#blog', '/#projects', '/#contact', '/about/', '/contact/', '/privacy/', '/404.html']) {
   test(`R-KEYBOARD-01 | ${path} | Every page has a visible sequential focus order, working skip link and no hidden-page tab stops`, async ({ page }, info) => {
     test.setTimeout(120000);
