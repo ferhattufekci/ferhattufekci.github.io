@@ -7,7 +7,7 @@
     "homepage": "https://codecrafters.io/",
     "language": "Markdown",
     "langColor": "#8b949e",
-    "stars": 566850,
+    "stars": 566989,
     "topics": [
       "awesome-list",
       "free",
@@ -25,7 +25,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 546110,
+    "stars": 546390,
     "topics": [
       "awesome",
       "awesome-list",
@@ -42,7 +42,7 @@
     "homepage": "https://apilayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 502487,
+    "stars": 502602,
     "topics": [
       "api",
       "apis",
@@ -67,7 +67,7 @@
     "homepage": "https://rea.tools/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 486367,
+    "stars": 486949,
     "topics": [
       "agent-skills",
       "ai",
@@ -99,7 +99,7 @@
     "homepage": "https://contribute.freecodecamp.org/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 459836,
+    "stars": 459864,
     "topics": [
       "careers",
       "certification",
@@ -126,7 +126,7 @@
     "homepage": "https://ebookfoundation.github.io/free-programming-books/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 402982,
+    "stars": 403041,
     "topics": [
       "books",
       "education",
@@ -143,7 +143,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 379994,
+    "stars": 380080,
     "topics": [
       "design",
       "design-patterns",
@@ -168,7 +168,7 @@
     "homepage": "https://roadmap.sh/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 373182,
+    "stars": 373210,
     "topics": [
       "angular-roadmap",
       "backend-roadmap",
@@ -198,7 +198,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 365300,
+    "stars": 365332,
     "topics": [
       "algorithm",
       "algorithms",
@@ -222,7 +222,7 @@
     "homepage": "https://awesome-selfhosted.net/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 342382,
+    "stars": 342528,
     "topics": [
       "awesome",
       "awesome-list",
@@ -242,7 +242,7 @@
     "homepage": "https://aihero.dev/skills",
     "language": "Shell",
     "langColor": "#89e051",
-    "stars": 337314,
+    "stars": 337680,
     "topics": []
   },
   {
@@ -253,7 +253,7 @@
     "homepage": null,
     "language": "Shell",
     "langColor": "#89e051",
-    "stars": 330752,
+    "stars": 331149,
     "topics": [
       "ai",
       "brainstorming",
@@ -273,7 +273,7 @@
     "homepage": "https://ecc.tools/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 314704,
+    "stars": 315055,
     "topics": [
       "ai-agents",
       "anthropic",
@@ -293,7 +293,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 290842,
+    "stars": 290870,
     "topics": [
       "beginner-project",
       "cpp",
@@ -313,7 +313,7 @@
     "homepage": "https://hermes-agent.nousresearch.com/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 267584,
+    "stars": 267712,
     "topics": [
       "ai",
       "ai-agent",
@@ -338,7 +338,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 262938,
+    "stars": 263046,
     "topics": [
       "awesome",
       "awesome-list",
@@ -369,7 +369,7 @@
     "homepage": null,
     "language": "C",
     "langColor": "#8b949e",
-    "stars": 257498,
+    "stars": 257580,
     "topics": []
   },
   {
@@ -380,7 +380,7 @@
     "homepage": "https://react.dev/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 253026,
+    "stars": 253046,
     "topics": [
       "declarative",
       "frontend",
@@ -398,7 +398,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 237880,
+    "stars": 238007,
     "topics": []
   },
   {
@@ -409,7 +409,7 @@
     "homepage": "https://opencode.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 230519,
+    "stars": 230613,
     "topics": []
   },
   {
@@ -420,7 +420,7 @@
     "homepage": "https://cs.ossu.dev/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 211741,
+    "stars": 211789,
     "topics": [
       "awesome-list",
       "computer-science",
@@ -436,7 +436,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 203352,
+    "stars": 203541,
     "topics": [
       "agent-skills"
     ]
@@ -449,7 +449,7 @@
     "homepage": "https://ponytail.dev/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 203109,
+    "stars": 203465,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -471,7 +471,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 199348,
+    "stars": 199443,
     "topics": [
       "autogen",
       "autogen-extension",
@@ -490,7 +490,7 @@
     "homepage": "https://prompts.chat/",
     "language": "MDX",
     "langColor": "#8b949e",
-    "stars": 179072,
+    "stars": 179113,
     "topics": [
       "ai",
       "artificial-intelligence",
@@ -520,7 +520,7 @@
     "homepage": "https://code.claude.com/docs/en/overview",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 157817,
+    "stars": 157874,
     "topics": []
   },
   {
@@ -531,7 +531,7 @@
     "homepage": "https://www.uupm.cc/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 157080,
+    "stars": 157391,
     "topics": [
       "ai-skills",
       "antigravity",
@@ -562,7 +562,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 155977,
+    "stars": 156175,
     "topics": [
       "ai-agents",
       "antigravity",
@@ -594,7 +594,7 @@
     "homepage": "https://github.github.com/spec-kit/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 153369,
+    "stars": 153453,
     "topics": [
       "ai",
       "copilot",
@@ -613,7 +613,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 147161,
+    "stars": 147246,
     "topics": [
       "ai-video-generator",
       "content-creation",
@@ -639,7 +639,7 @@
     "homepage": "https://free-for.dev/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 144617,
+    "stars": 144660,
     "topics": [
       "awesome-list",
       "free-for-developers"
@@ -653,7 +653,7 @@
     "homepage": "https://www.techinterviewhandbook.org/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 143831,
+    "stars": 143836,
     "topics": [
       "algorithm",
       "algorithm-interview",
@@ -675,7 +675,7 @@
     "homepage": null,
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 137040,
+    "stars": 137105,
     "topics": []
   },
   {
@@ -686,7 +686,7 @@
     "homepage": "https://excalidraw.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 136725,
+    "stars": 136761,
     "topics": [
       "canvas",
       "collaboration",
@@ -705,7 +705,7 @@
     "homepage": "https://rustdesk.com/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 132605,
+    "stars": 132759,
     "topics": [
       "android",
       "anydesk",
@@ -736,7 +736,7 @@
     "homepage": "https://getdesign.md/design-md-pro",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 130312,
+    "stars": 130982,
     "topics": [
       "awesome-list",
       "design-md",
@@ -757,7 +757,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 124695,
+    "stars": 124721,
     "topics": [
       "ai",
       "azure",
@@ -776,28 +776,6 @@
     ]
   },
   {
-    "name": "caveman",
-    "owner": "JuliusBrussee",
-    "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
-    "url": "https://github.com/JuliusBrussee/caveman",
-    "homepage": "https://docs.caveman.so/caveman",
-    "language": "Go",
-    "langColor": "#00ADD8",
-    "stars": 124271,
-    "topics": [
-      "ai",
-      "anthropic",
-      "caveman",
-      "claude",
-      "claude-code",
-      "llm",
-      "meme",
-      "prompt-engineering",
-      "skill",
-      "tokens"
-    ]
-  },
-  {
     "name": "taste-skill",
     "owner": "Leonxlnx",
     "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
@@ -805,7 +783,7 @@
     "homepage": "https://tasteskill.dev/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 124259,
+    "stars": 124523,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -821,6 +799,28 @@
     ]
   },
   {
+    "name": "caveman",
+    "owner": "JuliusBrussee",
+    "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "homepage": "https://docs.caveman.so/caveman",
+    "language": "Go",
+    "langColor": "#00ADD8",
+    "stars": 124400,
+    "topics": [
+      "ai",
+      "anthropic",
+      "caveman",
+      "claude",
+      "claude-code",
+      "llm",
+      "meme",
+      "prompt-engineering",
+      "skill",
+      "tokens"
+    ]
+  },
+  {
     "name": "agent-skills",
     "owner": "addyosmani",
     "description": "Production-grade engineering skills for AI coding agents.",
@@ -828,7 +828,7 @@
     "homepage": "https://skills.addy.ie/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 121905,
+    "stars": 122011,
     "topics": [
       "agent-skills",
       "antigravity",
@@ -846,7 +846,7 @@
     "homepage": "https://voicestudio.sh/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 121507,
+    "stars": 121736,
     "topics": [
       "ai",
       "audiobook",
@@ -877,7 +877,7 @@
     "homepage": "https://claude-mem.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 121234,
+    "stars": 121329,
     "topics": [
       "ai",
       "ai-agents",
@@ -909,7 +909,7 @@
     "homepage": "https://impeccable.style/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 120457,
+    "stars": 120766,
     "topics": [
       "agent-skills",
       "ai",
@@ -926,7 +926,7 @@
     "homepage": "https://paperclip.ing/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 118773,
+    "stars": 118889,
     "topics": [
       "acpx",
       "agent-orchestration",
@@ -958,7 +958,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 116526,
+    "stars": 116665,
     "topics": [
       "agent-infrastructure",
       "ai-agent",
@@ -987,7 +987,7 @@
     "homepage": "https://open-design.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 110642,
+    "stars": 110716,
     "topics": [
       "agent-skills",
       "ai-design",
@@ -1019,7 +1019,7 @@
     "homepage": "https://playwright.dev/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 101548,
+    "stars": 101605,
     "topics": [
       "automation",
       "chrome",
@@ -1063,7 +1063,7 @@
     "homepage": "https://glama.ai/mcp/servers",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 98715,
+    "stars": 98736,
     "topics": [
       "ai",
       "mcp"
@@ -1091,7 +1091,7 @@
     "homepage": "https://understand-anything.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 95119,
+    "stars": 95162,
     "topics": [
       "antigravity-skills",
       "business-knowledge",
@@ -1120,7 +1120,7 @@
     "homepage": "https://ragflow.io/",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 95032,
+    "stars": 95058,
     "topics": [
       "agent-harness",
       "agent-native-database",
@@ -1148,7 +1148,7 @@
     "homepage": "https://hyperframes.studio/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 94265,
+    "stars": 94566,
     "topics": [
       "agent-skills",
       "ai",
@@ -1180,7 +1180,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 92579,
+    "stars": 92583,
     "topics": [
       "data-science",
       "education",
@@ -1204,7 +1204,7 @@
     "homepage": "https://modelcontextprotocol.io/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 92424,
+    "stars": 92446,
     "topics": []
   },
   {
@@ -1215,7 +1215,7 @@
     "homepage": "https://omniroute.online/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 91702,
+    "stars": 91782,
     "topics": [
       "a2a",
       "ai-agents",
@@ -1247,7 +1247,7 @@
     "homepage": "https://www.rtk-ai.app/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 88473,
+    "stars": 88539,
     "topics": [
       "agentic-coding",
       "ai-coding",
@@ -1272,7 +1272,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 87044,
+    "stars": 87052,
     "topics": [
       "ansible",
       "aws",
@@ -1303,7 +1303,7 @@
     "homepage": null,
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 84231,
+    "stars": 84242,
     "topics": [
       "cli",
       "git",
@@ -1318,7 +1318,7 @@
     "homepage": "https://cognitum.one/ruPro",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 82762,
+    "stars": 82775,
     "topics": [
       "agent-memory",
       "agent-orchestration",
@@ -1350,7 +1350,18 @@
     "homepage": "https://screenshottocode.com/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 81541,
+    "stars": 81547,
+    "topics": []
+  },
+  {
+    "name": "security-audit-skill",
+    "owner": "cloudflare",
+    "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+    "url": "https://github.com/cloudflare/security-audit-skill",
+    "homepage": null,
+    "language": "JavaScript",
+    "langColor": "#f1e05a",
+    "stars": 81518,
     "topics": []
   },
   {
@@ -1361,7 +1372,7 @@
     "homepage": "https://aka.ms/ai-agents-beginners",
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 81429,
+    "stars": 81489,
     "topics": [
       "agentic-ai",
       "agentic-framework",
@@ -1377,17 +1388,6 @@
     ]
   },
   {
-    "name": "security-audit-skill",
-    "owner": "cloudflare",
-    "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
-    "url": "https://github.com/cloudflare/security-audit-skill",
-    "homepage": null,
-    "language": "JavaScript",
-    "langColor": "#f1e05a",
-    "stars": 81307,
-    "topics": []
-  },
-  {
     "name": "headroom",
     "owner": "headroomlabs-ai",
     "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
@@ -1395,7 +1395,7 @@
     "homepage": "https://docs.headroomlabs.ai/docs",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 81293,
+    "stars": 81351,
     "topics": [
       "agent",
       "ai",
@@ -1427,7 +1427,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 80816,
+    "stars": 80851,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -1456,7 +1456,7 @@
     "homepage": "https://colbymchenry.github.io/codegraph/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 79376,
+    "stars": 79421,
     "topics": []
   },
   {
@@ -1467,7 +1467,7 @@
     "homepage": "https://remotion.dev/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 77123,
+    "stars": 77232,
     "topics": [
       "javascript",
       "react",
@@ -1482,7 +1482,7 @@
     "homepage": "https://skills.sh/blader/humanizer",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 75992,
+    "stars": 76184,
     "topics": [
       "agent-skills",
       "ai-humanizer",
@@ -1507,7 +1507,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 75458,
+    "stars": 75456,
     "topics": [
       "awesome",
       "awesome-list",
@@ -1529,7 +1529,7 @@
     "homepage": "https://frontendchecklist.io/",
     "language": "MDX",
     "langColor": "#8b949e",
-    "stars": 74910,
+    "stars": 74912,
     "topics": [
       "ai-agent",
       "ai-agents",
@@ -1556,7 +1556,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 74227,
+    "stars": 74297,
     "topics": [
       "ai",
       "ai-agents",
@@ -1591,7 +1591,7 @@
     "homepage": "https://nektosact.com/",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 72853,
+    "stars": 72857,
     "topics": [
       "ci",
       "devops",
@@ -1607,7 +1607,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 71493,
+    "stars": 71507,
     "topics": [
       "ai",
       "artificial-intelligence",
@@ -1629,7 +1629,7 @@
     "homepage": "https://linkedin.com/in/shanraisshan",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 69604,
+    "stars": 69611,
     "topics": [
       "agentic-ai",
       "agentic-coding",
@@ -1661,7 +1661,7 @@
     "homepage": "https://ffmpeg.org/",
     "language": "C",
     "langColor": "#8b949e",
-    "stars": 68681,
+    "stars": 68719,
     "topics": [
       "audio",
       "c",
@@ -1688,7 +1688,7 @@
     "homepage": null,
     "language": "Java",
     "langColor": "#b07219",
-    "stars": 67370,
+    "stars": 67389,
     "topics": [
       "algorithm",
       "algorithm-challenges",
@@ -1710,7 +1710,7 @@
     "homepage": "https://winutil.christitus.com/",
     "language": "PowerShell",
     "langColor": "#8b949e",
-    "stars": 67026,
+    "stars": 67052,
     "topics": []
   },
   {
@@ -1721,7 +1721,7 @@
     "homepage": "https://www.youtube.com/channel/UCKvwPt6BifPP54yzH99ff1g?view_as=subscriber",
     "language": "Java",
     "langColor": "#b07219",
-    "stars": 65581,
+    "stars": 65580,
     "topics": [
       "algorithm",
       "algorithm-challenges",
@@ -1753,7 +1753,7 @@
     "homepage": "https://hindsight.ai/oss",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 64495,
+    "stars": 64528,
     "topics": [
       "agentic-ai",
       "agents",
@@ -1769,7 +1769,7 @@
     "homepage": "https://www.diagrams.net/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 64243,
+    "stars": 64247,
     "topics": [
       "diagram-editor",
       "electron-app",
@@ -1785,7 +1785,7 @@
     "homepage": null,
     "language": "PowerShell",
     "langColor": "#8b949e",
-    "stars": 64141,
+    "stars": 64181,
     "topics": [
       "automated",
       "bloatware",
@@ -1817,7 +1817,7 @@
     "homepage": "https://developer.chrome.com/docs/devtools/agents",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 60123,
+    "stars": 60172,
     "topics": [
       "browser",
       "chrome",
@@ -1837,7 +1837,7 @@
     "homepage": null,
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 59863,
+    "stars": 59890,
     "topics": [
       "antigravity",
       "claude",
@@ -1857,7 +1857,7 @@
     "homepage": "https://buymeacoffee.com/crucify020v",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 59315,
+    "stars": 59397,
     "topics": [
       "academic-pipeline",
       "academic-writing",
@@ -1877,7 +1877,7 @@
     "homepage": "https://microsoft.github.io/VibeVoice/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 57662,
+    "stars": 57673,
     "topics": []
   },
   {
@@ -1888,7 +1888,7 @@
     "homepage": "https://firstcontributions.github.io/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 57068,
+    "stars": 57072,
     "topics": [
       "beginner",
       "beginner-friendly",
@@ -1910,7 +1910,7 @@
     "homepage": "https://agent-browser.dev/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 55019,
+    "stars": 55108,
     "topics": []
   },
   {
@@ -1921,7 +1921,7 @@
     "homepage": null,
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 53507,
+    "stars": 53517,
     "topics": []
   },
   {
@@ -1932,7 +1932,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 49684,
+    "stars": 49686,
     "topics": [
       "awesome",
       "awesome-list"
@@ -1946,7 +1946,7 @@
     "homepage": "https://code.claude.com/docs/en/plugins",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 48930,
+    "stars": 48969,
     "topics": [
       "claude-code",
       "mcp",
@@ -1961,7 +1961,7 @@
     "homepage": "http://luongnv.com/claude-howto/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 47774,
+    "stars": 47787,
     "topics": [
       "claude-code",
       "guide",
@@ -1976,7 +1976,7 @@
     "homepage": "https://react-typescript-cheatsheet.netlify.app/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 47089,
+    "stars": 47088,
     "topics": [
       "cheatsheet",
       "guide",
@@ -1992,7 +1992,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 47030,
+    "stars": 47034,
     "topics": [
       "30daysofjavascript",
       "angular",
@@ -2024,7 +2024,7 @@
     "homepage": "https://lecoupa.github.io/awesome-cheatsheets/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 46730,
+    "stars": 46736,
     "topics": [
       "backend",
       "bash",
@@ -2056,7 +2056,7 @@
     "homepage": null,
     "language": "PowerShell",
     "langColor": "#8b949e",
-    "stars": 45578,
+    "stars": 45620,
     "topics": []
   },
   {
@@ -2067,7 +2067,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 44922,
+    "stars": 44921,
     "topics": [
       "interview-preparation",
       "interview-questions",
@@ -2092,7 +2092,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 43768,
+    "stars": 43799,
     "topics": [
       "chinese-llm",
       "chinese-nlp",
@@ -2117,7 +2117,7 @@
     "homepage": "https://skills.sh/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 41733,
+    "stars": 41935,
     "topics": []
   },
   {
@@ -2128,7 +2128,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 41637,
+    "stars": 41646,
     "topics": []
   },
   {
@@ -2139,7 +2139,7 @@
     "homepage": "https://pageindex.ai/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 40862,
+    "stars": 40869,
     "topics": [
       "agentic-ai",
       "agents",
@@ -2163,7 +2163,7 @@
     "homepage": "https://dsc.gg/jcodesmore",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 40210,
+    "stars": 40273,
     "topics": [
       "ai",
       "ai-agents",
@@ -2194,7 +2194,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 40135,
+    "stars": 40142,
     "topics": []
   },
   {
@@ -2205,7 +2205,7 @@
     "homepage": "https://mindshub.ai/",
     "language": "Makefile",
     "langColor": "#8b949e",
-    "stars": 39906,
+    "stars": 39910,
     "topics": [
       "agents",
       "ai",
@@ -2232,7 +2232,7 @@
     "homepage": "https://asp.net/",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 38553,
+    "stars": 38555,
     "topics": [
       "aspnetcore",
       "dotnet",
@@ -2248,7 +2248,7 @@
     "homepage": "https://ccrdesk.top/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 38449,
+    "stars": 38454,
     "topics": []
   },
   {
@@ -2259,7 +2259,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 38242,
+    "stars": 38244,
     "topics": [
       "data-analysis",
       "data-science",
@@ -2277,7 +2277,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 37502,
+    "stars": 37523,
     "topics": []
   },
   {
@@ -2288,7 +2288,7 @@
     "homepage": null,
     "language": "MDX",
     "langColor": "#8b949e",
-    "stars": 35679,
+    "stars": 35713,
     "topics": [
       "agentic-ai",
       "agents",
@@ -2307,7 +2307,7 @@
     "homepage": "https://pentagi.com/",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 35462,
+    "stars": 35525,
     "topics": [
       "ai-agents",
       "ai-security-tool",
@@ -2337,7 +2337,7 @@
     "homepage": "https://skills.sh/vercel-labs/agent-skills",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 35321,
+    "stars": 35342,
     "topics": []
   },
   {
@@ -2348,7 +2348,7 @@
     "homepage": "https://contextmode.ai/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 34672,
+    "stars": 34692,
     "topics": [
       "antigravity",
       "claude",
@@ -2380,7 +2380,7 @@
     "homepage": "http://astryx.atmeta.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 34343,
+    "stars": 34410,
     "topics": []
   },
   {
@@ -2391,7 +2391,7 @@
     "homepage": "https://filee.sh/",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 33180,
+    "stars": 33289,
     "topics": [
       "audio-converter",
       "avalonia",
@@ -2423,7 +2423,7 @@
     "homepage": "https://atuin.sh/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 32787,
+    "stars": 32802,
     "topics": [
       "ai-agents",
       "bash",
@@ -2446,7 +2446,7 @@
     "homepage": null,
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 32565,
+    "stars": 32575,
     "topics": [
       "browser-extension",
       "chrome-extension",
@@ -2465,7 +2465,7 @@
     "homepage": "https://univer.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 32354,
+    "stars": 32390,
     "topics": [
       "board",
       "collaboration",
@@ -2497,7 +2497,7 @@
     "homepage": null,
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 31778,
+    "stars": 31795,
     "topics": []
   },
   {
@@ -2508,7 +2508,7 @@
     "homepage": "https://bit.ly/awesome-gh",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 31709,
+    "stars": 31715,
     "topics": [
       "awesome",
       "awesome-list",
@@ -2527,7 +2527,7 @@
     "homepage": "https://www.90daysofdevops.com/",
     "language": "Shell",
     "langColor": "#89e051",
-    "stars": 30970,
+    "stars": 30973,
     "topics": [
       "ansible",
       "backup",
@@ -2547,7 +2547,7 @@
     "homepage": "https://www.agent-memory.dev/docs",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 30727,
+    "stars": 30735,
     "topics": [
       "agentmemory",
       "agents",
@@ -2576,7 +2576,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 27533,
+    "stars": 27534,
     "topics": [
       "30dayofjavascript",
       "challenge",
@@ -2602,7 +2602,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 25825,
+    "stars": 25830,
     "topics": [
       "deep-learning",
       "platform",
@@ -2628,7 +2628,7 @@
     "homepage": "https://vanna.ai/docs/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 23792,
+    "stars": 23791,
     "topics": [
       "agent",
       "ai",
@@ -2648,7 +2648,7 @@
     "homepage": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
     "language": "C++",
     "langColor": "#f34b7d",
-    "stars": 22905,
+    "stars": 22935,
     "topics": [
       "3d",
       "animation",
@@ -2666,7 +2666,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 22406,
+    "stars": 22468,
     "topics": []
   },
   {
@@ -2677,7 +2677,7 @@
     "homepage": "https://docs.nvidia.com/openshell/latest/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 22125,
+    "stars": 22142,
     "topics": []
   },
   {
@@ -2688,7 +2688,7 @@
     "homepage": "https://newsletter.techworld-with-milan.com/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 21066,
+    "stars": 21068,
     "topics": [
       "aws",
       "azure",
@@ -2719,7 +2719,7 @@
     "homepage": "https://motion-canvas.io/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 20659,
+    "stars": 20686,
     "topics": [
       "animation",
       "presentation",
@@ -2734,7 +2734,7 @@
     "homepage": "https://openjarvis.stanford.edu/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 19851,
+    "stars": 19905,
     "topics": []
   },
   {
@@ -2756,7 +2756,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 18703,
+    "stars": 18825,
     "topics": []
   },
   {
@@ -2767,7 +2767,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 18478,
+    "stars": 18490,
     "topics": []
   },
   {
@@ -2797,7 +2797,7 @@
     "homepage": "https://dagger.io/",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 16664,
+    "stars": 16665,
     "topics": [
       "agents",
       "caching",
@@ -2819,7 +2819,7 @@
     "homepage": "http://www.nikse.dk/SubtitleEdit/Help",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 15193,
+    "stars": 15203,
     "topics": []
   },
   {
@@ -2830,7 +2830,7 @@
     "homepage": "https://devblogs.microsoft.com/dotnet/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 15126,
+    "stars": 15125,
     "topics": []
   },
   {
@@ -2841,7 +2841,7 @@
     "homepage": "https://learn.microsoft.com/ef/",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 14830,
+    "stars": 14829,
     "topics": [
       "aspnet-product",
       "c-sharp",
@@ -2862,7 +2862,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 14571,
+    "stars": 14585,
     "topics": [
       "ai",
       "aion",
@@ -2918,7 +2918,7 @@
     "homepage": "https://www.gitbook.com/book/krasimir/react-in-patterns/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 13568,
+    "stars": 13570,
     "topics": [
       "data-flow",
       "dependency",
@@ -2935,7 +2935,7 @@
     "homepage": "https://projectlombok.org/",
     "language": "Java",
     "langColor": "#b07219",
-    "stars": 13481,
+    "stars": 13480,
     "topics": []
   },
   {
@@ -2946,7 +2946,7 @@
     "homepage": "https://jakub.kr/skills",
     "language": "Markdown",
     "langColor": "#8b949e",
-    "stars": 13183,
+    "stars": 13232,
     "topics": []
   },
   {
@@ -2974,7 +2974,7 @@
     "homepage": "https://opusjake.ai/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 11160,
+    "stars": 11204,
     "topics": [
       "agent",
       "agent-skills",
@@ -2999,17 +2999,6 @@
     "topics": []
   },
   {
-    "name": "React-Native-Apps",
-    "owner": "ReactNativeNews",
-    "description": "Curated List of Open Source React Native Apps.  Curation curtesy of",
-    "url": "https://github.com/ReactNativeNews/React-Native-Apps",
-    "homepage": "https://infinite.red/technologies/react-native",
-    "language": null,
-    "langColor": "#8b949e",
-    "stars": 10405,
-    "topics": []
-  },
-  {
     "name": "app-store-compliance",
     "owner": "mjmirza",
     "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
@@ -3017,7 +3006,7 @@
     "homepage": "https://mjmirza.github.io/app-store-compliance/",
     "language": "Shell",
     "langColor": "#89e051",
-    "stars": 10285,
+    "stars": 10469,
     "topics": [
       "accessibility",
       "ai-agents",
@@ -3040,6 +3029,17 @@
       "pre-submission-checklist",
       "privacy-manifest"
     ]
+  },
+  {
+    "name": "React-Native-Apps",
+    "owner": "ReactNativeNews",
+    "description": "Curated List of Open Source React Native Apps.  Curation curtesy of",
+    "url": "https://github.com/ReactNativeNews/React-Native-Apps",
+    "homepage": "https://infinite.red/technologies/react-native",
+    "language": null,
+    "langColor": "#8b949e",
+    "stars": 10405,
+    "topics": []
   },
   {
     "name": "Sophia-Script-for-Windows",
@@ -3090,7 +3090,7 @@
     "homepage": "https://wwweb-dev-resources.netlify.app/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 8104,
+    "stars": 8102,
     "topics": [
       "chrome-extensions",
       "color-palettes",
@@ -3133,7 +3133,7 @@
     "homepage": "http://owlcarousel2.github.io/OwlCarousel2/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 7874,
+    "stars": 7873,
     "topics": []
   },
   {
@@ -3144,7 +3144,7 @@
     "homepage": "https://www.npmjs.com/package/opencommit",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 7555,
+    "stars": 7554,
     "topics": [
       "ai",
       "ai-commit",
@@ -3164,7 +3164,7 @@
     "homepage": "https://transitions.dev/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 6641,
+    "stars": 6650,
     "topics": [
       "design",
       "motion",
@@ -3177,6 +3177,20 @@
     ]
   },
   {
+    "name": "google-java-format",
+    "owner": "google",
+    "description": "Reformats Java source code to comply with Google Java Style.",
+    "url": "https://github.com/google/google-java-format",
+    "homepage": null,
+    "language": "Java",
+    "langColor": "#b07219",
+    "stars": 6234,
+    "topics": [
+      "formatter",
+      "java"
+    ]
+  },
+  {
     "name": "claude-scholar",
     "owner": "Galaxy-Dawn",
     "description": "Semi-automated research assistant for academic research and software development. Supports Claude Code, Codex CLI, Kimi Code CLI, and OpenCode across ideation, coding, experiments, writing, and publication.",
@@ -3184,7 +3198,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 6136,
+    "stars": 6138,
     "topics": [
       "academic-research",
       "ai-agents",
@@ -3208,7 +3222,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 5932,
+    "stars": 5934,
     "topics": []
   },
   {
@@ -3219,7 +3233,7 @@
     "homepage": "https://www.onlyoffice.com/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 5852,
+    "stars": 5857,
     "topics": [
       "collaboration",
       "desktop",
@@ -3245,7 +3259,7 @@
     "homepage": null,
     "language": "Batchfile",
     "langColor": "#8b949e",
-    "stars": 5591,
+    "stars": 5593,
     "topics": [
       "batch",
       "edge",
@@ -3267,7 +3281,7 @@
     "homepage": "https://agentation.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 5522,
+    "stars": 5529,
     "topics": [
       "ai",
       "design",
@@ -3283,7 +3297,7 @@
     "homepage": "https://libraries.dev/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 5276,
+    "stars": 5288,
     "topics": [
       "beam",
       "design",
@@ -3324,7 +3338,7 @@
     "homepage": "https://kananinirav.com/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 4360,
+    "stars": 4361,
     "topics": [
       "amazon-web-services",
       "aws",
@@ -3351,7 +3365,7 @@
     "homepage": "https://opusjake.ai/r/linkedin-agent",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 4156,
+    "stars": 4170,
     "topics": [
       "agent-skills",
       "ai-humanizer",
@@ -3490,7 +3504,7 @@
     "homepage": "https://extensions.gnome.org/extension/8834/copyous/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 668,
+    "stars": 669,
     "topics": [
       "clipboard-manager",
       "gnome",
@@ -3517,7 +3531,7 @@
     "homepage": "https://canirun.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 584,
+    "stars": 587,
     "topics": []
   },
   {
@@ -3528,7 +3542,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 485,
+    "stars": 486,
     "topics": []
   },
   {
@@ -3571,7 +3585,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 323,
+    "stars": 325,
     "topics": [
       "agent",
       "chatgpt",
