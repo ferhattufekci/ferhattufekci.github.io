@@ -13,7 +13,7 @@ const html = await readFile(new URL('../../index.html', import.meta.url), 'utf8'
 export const KNOWN_INLINE = [
   ['theme boot', /Build embeds this source before stylesheets on every page/],
   ['gtag bootstrap', /function gtag\(\)/],
-  ['date and sync helpers', /window\.fmtDT = function/],
+  ['date and sync helpers', /window\.fmtDT = window\.PortfolioSyncCards\.fmtDT/],
   ['calendly widget', /document\.getElementById\("calendlyContainer"\)/],
   ['projects boot', /window\.showMoreStarred = function/],
   ['blog boot', /window\.setBlogLang = function/],

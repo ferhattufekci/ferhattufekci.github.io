@@ -7,14 +7,14 @@
   var progressPath = 'M21 12a9 9 0 1 1-9-9';
   var messages = {
     tr: {
-      SHARE: 'Paylaş', COPY: 'Bağlantıyı Kopyala', ARTICLE_URL: 'Yazı bağlantısı',
+      SHARE: 'Paylaş', COPY: 'Bağlantıyı Kopyala', ARTICLE_URL: 'Yazı Bağlantısı',
       COPY_PENDING: 'Bağlantı kopyalanıyor.', COPY_BUSY: 'Bir kopyalama işlemi sürüyor. Bitince yeniden deneyin.',
       COPY_SUCCESS: 'Bağlantı Kopyalandı', COPY_MANUAL: 'Otomatik kopyalanamadı. Bağlantıyı seçip kopyalayın.',
       NATIVE_PENDING: 'Paylaşım sürüyor…', NATIVE_BUSY: 'Paylaşım sürüyor. Lütfen bekleyin.',
       NATIVE_ABORT: 'Paylaşım yapılmadı.', NATIVE_ERROR: 'Paylaşım açılamadı. Bağlantıyı kopyalayabilirsiniz.'
     },
     en: {
-      SHARE: 'Share', COPY: 'Copy Link', ARTICLE_URL: 'Article link',
+      SHARE: 'Share', COPY: 'Copy Link', ARTICLE_URL: 'Article Link',
       COPY_PENDING: 'Copying the link.', COPY_BUSY: 'A copy operation is in progress. Try again when it finishes.',
       COPY_SUCCESS: 'Link Copied', COPY_MANUAL: 'Automatic copying was unavailable. Select and copy the link.',
       NATIVE_PENDING: 'Sharing…', NATIVE_BUSY: 'Sharing… Please wait.',

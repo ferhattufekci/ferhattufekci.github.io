@@ -219,7 +219,7 @@
     <link rel="stylesheet" href="css/animate.css?v=2faed2dab1cae781" type="text/css" />
     <link rel="stylesheet" href="css/animations.css?v=d06db7059ec84420" type="text/css" />
     <link rel="stylesheet" href="css/owl.carousel.css?v=67525619190cda63" type="text/css" />
-    <link rel="stylesheet" href="css/main.css?v=329000edc745869a" type="text/css" />
+    <link rel="stylesheet" href="css/main.css?v=3809c8ba34b64281" type="text/css" />
     <link rel="stylesheet" href="css/hero-fix.css?v=d08f5613048653d9" type="text/css" />
     <link rel="stylesheet" href="css/dark-theme.css?v=526f6669d94807a0" type="text/css" />
     <link rel="stylesheet" href="css/blog-cards.css?v=26a1c344cd3bce2b" type="text/css" />
@@ -336,6 +336,7 @@
         color: var(--color-text-secondary);
         font-size: 12px;
       }
+      .sync-card-result[hidden] { display: none; }
       .sync-card-sync { margin-top: 8px; }
       .sync-card-latest:not([hidden]) {
         display: grid;
@@ -407,43 +408,12 @@
       }
     </style>
 
-    <script src="js/sync-cards.js?v=46103b4d0a40d3bd"></script>
+    <script src="js/sync-cards.js?v=122a828dab922c29"></script>
     <script>
-      window.fmtDT = function (iso) {
-        if (!iso || iso === "undefined") return "";
-        var d = new Date(iso);
-        if (isNaN(d.getTime())) return "";
-        var p = new Intl.DateTimeFormat("en-GB", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-          timeZone: "Europe/Istanbul",
-        })
-          .formatToParts(d)
-          .reduce(function (a, x) {
-            a[x.type] = x.value;
-            return a;
-          }, {});
-        return (
-          p.day + "." + p.month + "." + p.year + " " + p.hour + ":" + p.minute
-        );
-      };
+      window.fmtDT = window.PortfolioSyncCards.fmtDT;
+      window.relTime = window.PortfolioSyncCards.relTime;
 
-      window.relTime = function (d) {
-        var diffMin = Math.round((Date.now() - d.getTime()) / 60000);
-        if (diffMin < 1) return "just now";
-        if (diffMin < 60) return diffMin + "m ago";
-        var diffHr = Math.round(diffMin / 60);
-        if (diffHr < 24) return diffHr + "h ago";
-        var diffDay = Math.round(diffHr / 24);
-        if (diffDay < 7) return diffDay + "d ago";
-        return window.fmtDT(d.toISOString()).split(" ")[0];
-      };
-
-      /* The static site displays the last sync time; triggering its publishing Action would require a private write token. */
+      /* Display the published catalog update and recorded attempt without starting a synchronization. */
       window.renderSyncBadge = function (elId, sourceLabel, isoDate, records, metadata) {
         var el = document.getElementById(elId);
         if (!el) return;
@@ -453,12 +423,11 @@
         if (date) {
           time.dateTime = date.toISOString();
           time.dataset.ts = date.getTime();
-          time.textContent = window.relTime(date);
         } else {
           time.remove();
         }
         window.PortfolioSyncCards.populate(
-          badge.querySelector(".sync-card"), elId, sourceLabel, date ? window.fmtDT(isoDate) : "", records, metadata
+          badge.querySelector(".sync-card"), elId, sourceLabel, "", records, metadata
         );
         el.setAttribute("data-tooltip-host", "");
         el.replaceChildren(badge);
@@ -473,7 +442,7 @@
         var nodes = document.querySelectorAll(".sync-badge-time[data-ts]");
         for (var i = 0; i < nodes.length; i++) {
           var ts = parseInt(nodes[i].getAttribute("data-ts"), 10);
-          if (!isNaN(ts)) nodes[i].textContent = window.relTime(new Date(ts));
+          if (!isNaN(ts)) nodes[i].textContent = window.relTime(new Date(ts), nodes[i].closest("button").lang);
         }
       }, 60000);
     </script>
@@ -485,7 +454,7 @@
         <i class="fas sync-badge-icon" aria-hidden="true"></i>
         <span class="sync-badge-source"></span>
         <span class="sr-only sync-badge-purpose"></span>
-        <span class="sync-badge-status" lang="en"></span>
+        <span class="sync-badge-status"></span>
         <time class="sync-badge-time"></time>
         <i class="fas fa-chevron-down sync-badge-chevron" aria-hidden="true"></i>
       </button>
@@ -494,8 +463,8 @@
           <i class="sync-card-icon fab" aria-hidden="true"></i>
           <a class="sync-card-profile" target="_blank" rel="noopener noreferrer">@ferhattufekci</a>
         </span>
-        <span class="sync-card-result"></span>
-        <span class="sync-card-sync"><span class="sync-card-sync-label"></span> · <span class="sync-card-clock"></span></span>
+        <span class="sync-card-result" hidden></span>
+        <span class="sync-card-sync"><span class="sync-card-sync-label"></span>: <span class="sync-card-clock"></span></span>
         <span class="sync-card-latest" hidden>
           <span class="sync-card-latest-label"></span>
           <span class="sync-card-language" hidden><span aria-hidden="true"></span><span class="sr-only"></span></span>
@@ -542,7 +511,7 @@
             <div class="site-title">Ferhat Tüfekçi</div>
             <div class="site-subtitle profile-subtitle">
               <a class="crafter-link" href="https://manifesto.softwarecraftsmanship.org/"
-                 title="The Manifesto for Software Craftsmanship Shapes My Engineering Approach"
+                 title="The Manifesto for Software Craftsmanship shapes my engineering approach."
                  target="_blank" rel="noopener noreferrer" aria-label="Software Crafter — Manifesto for Software Craftsmanship (opens in a new tab)">
                 <span class="t-shimmer" data-text="Software Crafter">Software Crafter</span>
                 <span aria-hidden="true">↗</span>
@@ -609,7 +578,7 @@
             type="button"
             class="icon-btn theme-toggle-btn mobile-hidden"
             aria-label="Switch to dark mode"
-            title="Dark mode"
+            title="Dark Mode"
           >
             <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
           </button>
@@ -767,7 +736,7 @@
             </div>
             <div class="mobile-site-subtitle profile-subtitle">
               <a class="crafter-link" href="https://manifesto.softwarecraftsmanship.org/"
-                 title="The Manifesto for Software Craftsmanship Shapes My Engineering Approach"
+                 title="The Manifesto for Software Craftsmanship shapes my engineering approach."
                  target="_blank" rel="noopener noreferrer" aria-label="Software Crafter — Manifesto for Software Craftsmanship (opens in a new tab)">
                 <span class="t-shimmer" data-text="Software Crafter">Software Crafter</span>
                 <span aria-hidden="true">↗</span>
@@ -780,7 +749,7 @@
           type="button"
           class="icon-btn theme-toggle-btn mobile-theme-toggle mobile-visible"
           aria-label="Switch to dark mode"
-          title="Dark mode"
+          title="Dark Mode"
         >
           <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
         </button>
@@ -903,7 +872,7 @@
                     <div class="col-xs-12 col-sm-12">
                       <div class="col-inner">
                         <div class="block-title">
-                          <h3>Why Work With Me?</h3>
+                          <h3>Why Work with Me?</h3>
                         </div>
                       </div>
                     </div>
@@ -1421,7 +1390,7 @@
                               <li class="resume-tag">Windows Presentation Foundation (WPF)</li>
                               <li class="resume-tag">Desktop App. Development</li>
                               <li class="resume-tag">Git Version Control System</li>
-                              <li class="resume-tag">Github Repo System</li>
+                              <li class="resume-tag">GitHub Repo System</li>
                               <li class="resume-tag">Computer Hardware</li>
                               <li class="resume-tag">Fundamentals of Networks</li>
                               <li class="resume-tag">Microsoft Office Programs (Word, Excel, PowerPoint, Outlook, OneNote, Access, OneDrive)</li>
@@ -2639,7 +2608,7 @@
                             <span
                               class="proj-section-divider-label"
                               id="proj-pinned-label"
-                              >📌 PINNED</span
+                              >📌 Pinned</span
                             >
                             <span class="proj-section-divider-line"></span>
                           </div>
@@ -2652,7 +2621,7 @@
                             <span
                               class="proj-section-divider-label"
                               id="proj-all-label"
-                              >📂 ALL REPOSITORIES</span
+                              >📂 All Repositories</span
                             >
                             <span class="proj-section-divider-line"></span>
                           </div>
@@ -2683,7 +2652,7 @@
                           <div class="proj-starred-divider">
                             <span class="proj-starred-divider-line"></span>
                             <span class="proj-starred-divider-label"
-                              >⭐ STARRED — RESOURCES I FIND VALUABLE</span
+                              >⭐ Starred — Resources I Find Valuable</span
                             >
                             <span class="proj-starred-divider-line"></span>
                           </div>
@@ -2707,7 +2676,7 @@
                               aria-controls="proj-starred-grid"
                               onclick="showMoreStarred()"
                             >
-                              Show more
+                              Show More
                               <span id="proj-starred-remaining"></span>
                             </button>
                           </div>
@@ -2890,8 +2859,8 @@
                       '<div class="empty-icon">📂</div>' +
                       "<h4>" +
                       (CAT_LABELS[curPCat]
-                        ? CAT_LABELS[curPCat] + " — No repos yet"
-                        : "No repos found") +
+                        ? CAT_LABELS[curPCat] + " — No Repositories Yet"
+                        : "No Repositories Found") +
                       "</h4>" +
                       '<p>Check back later or <a href="https://github.com/' +
                       "ferhattufekci" +
@@ -2933,9 +2902,9 @@
                       : "";
                   var elP = document.getElementById("proj-pinned-label");
                   var elA = document.getElementById("proj-all-label");
-                  if (elP) elP.textContent = "📌 PINNED" + filterSuffix;
+                  if (elP) elP.textContent = "📌 Pinned" + filterSuffix;
                   if (elA)
-                    elA.textContent = "📂 ALL REPOSITORIES" + filterSuffix;
+                    elA.textContent = "📂 All Repositories" + filterSuffix;
                   document
                     .querySelectorAll("#proj-filters li")
                     .forEach(function (li) {
@@ -3063,7 +3032,7 @@
                       return r.ok ? r.json() : null;
                     })
                     .then(function (data) {
-                      if (Array.isArray(data)) allRepos = data;
+                      if (Array.isArray(data)) allRepos = data.filter(repo => repo && typeof repo === "object");
                       reposLoaded = true;
                       render();
                       return Array.isArray(data) ? data : null;
@@ -3363,7 +3332,7 @@
             <script src="js/medium-language.js?v=c95c717ab28c3aff"></script>
             <script src="js/medium-excerpt.js?v=25b61a0f0878c134"></script>
             <script src="js/blog-sharing-data.js?v=88096301981a4600"></script>
-            <script src="js/blog-sharing.js?v=d4fee0a5c10a828c"></script>
+            <script src="js/blog-sharing.js?v=72871ee30172d642"></script>
             <script>
               (function () {
                 var CATS = {
@@ -3626,23 +3595,25 @@
                   var icon, iconFlag, title, desc;
                   if (catLabel) {
                     icon = catGroup === "category_testing" ? "🧪" : "💻";
-                    title = catLabel + " — Coming Soon";
+                    title = isTr
+                      ? (catGroup === "category_testing" ? "Test Mühendisliği" : "Yazılım Mühendisliği") + " — Yakında"
+                      : catLabel + " — Coming Soon";
                     desc = isTr
                       ? 'Bu alanda aktif olarak yazılar hazırlıyorum. <a href="https://medium.com/@ferhattufekci" target="_blank" rel="noopener">Medium</a>\'dan takip edebilirsiniz.'
                       : 'I\'m actively writing in this area. Follow me on <a href="https://medium.com/@ferhattufekci" target="_blank" rel="noopener">Medium</a> to be notified.';
                   } else if (langFilter === "en") {
                     // Use SVG flags because Windows Segoe UI Emoji does not supply flag glyphs.
                     iconFlag = "images/flags/gb.svg";
-                    title = "No English articles in this category";
+                    title = "No English Articles in This Category";
                     desc = "Most content is in Turkish. Try <b>All</b>.";
                   } else if (langFilter === "tr") {
                     iconFlag = "images/flags/tr.svg";
-                    title = "Bu kategoride Türkçe yazı yok";
+                    title = "Bu Kategoride Türkçe Yazı Yok";
                     desc =
                       'Yakında eklenecek. <a href="https://medium.com/@ferhattufekci" target="_blank" rel="noopener">Medium</a>\'dan takip edin.';
                   } else {
                     icon = "📂";
-                    title = "No articles found";
+                    title = "No Articles Found";
                     desc = "Try a different filter.";
                   }
                   var el = document.getElementById("blog-empty");
@@ -3757,7 +3728,7 @@
                     ["systems", "test", "software"].map(function (k) {
                       return gj("data/medium-" + k + ".json")
                         .then(function (d) {
-                          if (!Array.isArray(d) || !d.length) return [];
+                          if (!Array.isArray(d) || d.some(a => !a || typeof a !== "object")) return null;
                           return d.map(function (a) {
                             return {
                               article: a,
@@ -3767,11 +3738,11 @@
                           });
                         })
                         .catch(function () {
-                          return [];
+                          return null;
                         });
                     }),
-                  ).then(function (r) {
-                    return [].concat.apply([], r);
+                  ).then(function (parts) {
+                    return { entries: parts.filter(Array.isArray).flat(), complete: parts.every(Array.isArray) };
                   });
                 }
 
@@ -3858,16 +3829,17 @@
 
                 function fetchBlogData() {
                   var snapshotP = fromCatFiles();
-                  var badgeP = Promise.all([gj("data/meta.json"), snapshotP]).then(function ([meta, entries]) {
-                    var records = entries.map(function (entry) {
+                  var badgeP = Promise.all([gj("data/meta.json"), snapshotP]).then(function ([meta, snapshot]) {
+                    var records = snapshot.entries.map(function (entry) {
                       return Object.assign({}, entry.article, { lang: entry.lang });
                     });
-                    window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records, meta);
+                    window.renderSyncBadge("blog-updated", "Medium", meta && meta.lastUpdated, records, snapshot.complete ? meta : null);
                   });
                   // Only the committed snapshots describe the synchronization shown in the badge.
                   var articlesP = snapshotP
-                    .then(function (it) {
-                      if (it && it.length) {
+                    .then(function (snapshot) {
+                      var it = snapshot.entries;
+                      if (it.length) {
                         loaded = it;
                         articlesLoaded = true;
                         render();
@@ -4086,7 +4058,7 @@
     </script>
     <script src="js/tab-title.js?v=bcb8a01b27c37c6f"></script>
     <script src="js/site-tooltips.js?v=6d77a1a90bcb4846" defer></script>
-    <script src="js/theme.js?v=1012a69a00ea2713"></script>
+    <script src="js/theme.js?v=9ea8530fe74b8b4c"></script>
 
     <script>
       /* CSS covers hover and focus; click toggling and outside/Escape dismissal support touch. */

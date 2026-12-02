@@ -83,8 +83,8 @@ test('Blog, Projects, Contact and Resume share divider edges and vertical spacin
 
 for (const [id, label, description] of [
   ['resume', 'About M-Shaped Computer Engineer', /Depth in three fields/],
-  ['blog', /^Medium sync information Unknown .+$/, /Article list last updated/],
-  ['projects', /^GitHub sync information Unknown .+$/, /Project list last updated/]
+  ['blog', /^Medium Sync Details Status Unknown .+$/, /Last Updated/],
+  ['projects', /^GitHub Sync Details Status Unknown .+$/, /Last Updated/]
 ]) {
   test(id + ' tooltip visibly dismisses on the second activation and Escape', async ({ page }, info) => {
     if (id !== 'resume') {
@@ -114,8 +114,8 @@ for (const [id, label, description] of [
       await expect(trigger.locator('.fa-info-circle')).toHaveCSS('color', await referenceIcon.evaluate(el => getComputedStyle(el).color));
     } else {
       await expect(trigger.locator('.fa-question-circle')).toBeVisible();
-      await expect(trigger.locator('.sync-badge-status')).toHaveText('Unknown');
-      await expect(tip.locator('.sync-card-result')).toHaveText('The result of the last update is unknown.');
+      await expect(trigger.locator('.sync-badge-status')).toHaveText('Status Unknown');
+      await expect(tip.locator('.sync-card-result')).toHaveText('');
       await expect(trigger.locator('.sync-badge-chevron')).toHaveCSS('transform', 'none');
     }
     const bounds = await trigger.boundingBox();

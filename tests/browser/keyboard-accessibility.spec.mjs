@@ -46,7 +46,7 @@ test('Software Crafter has one visible Tab stop and opens the manifesto in a new
   await ready(page, '/#resume');
   const link = page.getByRole('link', { name: /Software Crafter.*opens in a new tab/ });
   await expect(link).toHaveCount(1);
-  const description = 'The Manifesto for Software Craftsmanship Shapes My Engineering Approach';
+  const description = 'The Manifesto for Software Craftsmanship shapes my engineering approach.';
   await expect(link).toHaveAttribute('title', description);
   const focusHint = () => link.evaluate(el => getComputedStyle(el, '::after').content);
   expect(await focusHint()).toBe('none');

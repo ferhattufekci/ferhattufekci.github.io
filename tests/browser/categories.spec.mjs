@@ -94,7 +94,7 @@ test('R-FILTER-02 | Given mixed pinned and ordinary repos, when all project cate
     await expect(names(page, 'proj-grid')).toHaveText(rest);
     if (pinned.length) {
       await expect(page.locator('#proj-pinned-wrap')).toBeVisible();
-      await expect(page.locator('#proj-pinned-label')).toHaveText(`📌 PINNED${label ? ` — ${label}` : ''}`);
+      await expect(page.locator('#proj-pinned-label')).toHaveText(`📌 Pinned${label ? ` — ${label}` : ''}`);
     } else await expect(page.locator('#proj-pinned-wrap')).toBeHidden();
     if (rest.length) await expect(page.locator('#proj-all-wrap')).toBeVisible();
     else await expect(page.locator('#proj-all-wrap')).toBeHidden();

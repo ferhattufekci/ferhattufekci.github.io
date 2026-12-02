@@ -4,7 +4,7 @@
 > `scripts/tests/rtm.test.js` fails when this file is stale. Direction covered here: **requirement id -> verifying test**.
 > Not covered: business objective -> requirement (see `docs/business-analysis/`) and requirement -> source code.
 
-**325 requirement ids, 377 test titles, 65 areas.**
+**326 requirement ids, 383 test titles, 66 areas.**
 
 | Area | Ids |
 |---|---|
@@ -64,6 +64,7 @@
 | R-THEME | 4 |
 | R-TIP | 5 |
 | R-TRUST | 5 |
+| R-UI-COPY | 1 |
 | R-UNIT-NOTFOUND | 2 |
 | R-UNIT-PANELS | 6 |
 | R-UNIT-PRELOADER | 3 |
@@ -335,7 +336,7 @@
 | R-SHELL-04 | Missing fragments and root/nested paths present the same shell, content and recovery semantics | Browser (Playwright) | `tests/browser/not-found-shell.spec.mjs` |
 | R-SHELL-05 | A path-based 404 remains readable and recoverable with JavaScript disabled | Browser (Playwright) | `tests/browser/not-found-shell.spec.mjs` |
 | R-SYNC-UI-01 | Projects shows the published ' + status + ' in English | Browser (Playwright), Unit/contract (node:test) | `tests/browser/sync-status.spec.mjs`<br>`scripts/tests/sync-cards.test.js` |
-| R-SYNC-UI-02 | missing or invalid metadata exposes a neutral disclosure without a fabricated date | Browser (Playwright) | `tests/browser/inline-script-contract.spec.mjs` |
+| R-SYNC-UI-02 | missing or invalid metadata exposes a neutral disclosure without a fabricated date | Browser (Playwright) | `tests/browser/inline-script-contract.spec.mjs`<br>`tests/browser/sync-status.spec.mjs` |
 | R-SYNC-UI-03 | disclosure stays read-only and preserves catalog details when metadata cannot be loaded | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
 | R-SYNC-UI-04 | status and details remain readable with larger text and keyboard focus | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
 | R-SYNC-UI-05 | the card fits a short viewport and its last link is reachable | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
@@ -354,6 +355,7 @@
 | R-TRUST-03 | navigation does not enter Markdown or alter generated public content and discovery files | Unit/contract (node:test) | `scripts/tests/trust-navigation.test.js` |
 | R-TRUST-04 | Trust headers offer one accessible return action while footer links retain discovery and current-page context | Browser (Playwright) | `tests/browser/trust-navigation.spec.mjs` |
 | R-TRUST-05 | The return action and theme control remain aligned, touch-sized and inside the viewport | Browser (Playwright) | `tests/browser/trust-navigation.spec.mjs` |
+| R-UI-COPY-01 | editorial labels and manifesto copy preserve grammar, brands and generated destinations | Unit/contract (node:test) | `scripts/tests/ui-content.test.js` |
 | R-UNIT-NOTFOUND-01 | Given no recovery view, then ensure renders it once; an existing view is reused | Unit/contract (node:test) | `scripts/tests/page-helpers.test.js` |
 | R-UNIT-NOTFOUND-02 | Given the recovery view, when activated, then it becomes current at the top, announces activation and focuses its title | Unit/contract (node:test) | `scripts/tests/page-helpers.test.js` |
 | R-UNIT-PANELS-01 | Given a page, then its content panel is the scroll owner, or the page itself without one | Unit/contract (node:test) | `scripts/tests/content-panels.test.js` |

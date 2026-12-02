@@ -4,8 +4,8 @@
 > [GKP.md](GKP.md). Do not edit by hand; `scripts/tests/traceability.test.js` fails when this file is stale.
 > Each CI build regenerates it with that build's browser results (job summary and `merged-browser-report`).
 
-**325 requirement ids carried by automated tests; 316 (97.2%) also have a manual procedure step.**
-**47 procedure cases; steps: Not Run 195.**
+**326 requirement ids carried by automated tests; 323 (99.1%) also have a manual procedure step.**
+**48 procedure cases; steps: Not Run 202.**
 
 A manual step result is recorded in GKP.md by the person who executes it; an automated pass never marks a manual step Pass.
 
@@ -271,12 +271,12 @@ A manual step result is recorded in GKP.md by the person who executes it; an aut
 | R-SHELL-03 | not-found-shell.test.js | GKP-046 | Not Run 1 |
 | R-SHELL-04 | not-found-shell.spec.mjs | GKP-003 | Not Run 2 |
 | R-SHELL-05 | not-found-shell.spec.mjs | GKP-044 | Not Run 1 |
-| R-SYNC-UI-01 | sync-cards.test.js, sync-status.spec.mjs | **none** | — |
-| R-SYNC-UI-02 | inline-script-contract.spec.mjs | **none** | — |
-| R-SYNC-UI-03 | sync-status.spec.mjs | **none** | — |
-| R-SYNC-UI-04 | sync-status.spec.mjs | **none** | — |
-| R-SYNC-UI-05 | sync-status.spec.mjs | **none** | — |
-| R-SYNC-UI-06 | inline-script-contract.spec.mjs, sync-cards.test.js, sync-status.spec.mjs | **none** | — |
+| R-SYNC-UI-01 | sync-cards.test.js, sync-status.spec.mjs | GKP-048 | Not Run 1 |
+| R-SYNC-UI-02 | inline-script-contract.spec.mjs, sync-status.spec.mjs | GKP-048 | Not Run 1 |
+| R-SYNC-UI-03 | sync-status.spec.mjs | GKP-048 | Not Run 1 |
+| R-SYNC-UI-04 | sync-status.spec.mjs | GKP-048 | Not Run 1 |
+| R-SYNC-UI-05 | sync-status.spec.mjs | GKP-048 | Not Run 1 |
+| R-SYNC-UI-06 | inline-script-contract.spec.mjs, sync-cards.test.js, sync-status.spec.mjs | GKP-048 | Not Run 1 |
 | R-THEME-01 | agent-documents.test.js, theme.test.js | GKP-046 | Not Run 1 |
 | R-THEME-02 | portfolio.spec.mjs, theme.test.js | GKP-004 | Not Run 3 |
 | R-THEME-03 | theme.test.js | GKP-006 | Not Run 3 |
@@ -291,6 +291,7 @@ A manual step result is recorded in GKP.md by the person who executes it; an aut
 | R-TRUST-03 | trust-navigation.test.js | GKP-045 | Not Run 1 |
 | R-TRUST-04 | trust-navigation.spec.mjs | GKP-023 | Not Run 4 |
 | R-TRUST-05 | trust-navigation.spec.mjs | GKP-044 | Not Run 1 |
+| R-UI-COPY-01 | ui-content.test.js | GKP-048 | Not Run 1 |
 | R-UNIT-NOTFOUND-01 | page-helpers.test.js | GKP-046 | Not Run 1 |
 | R-UNIT-NOTFOUND-02 | page-helpers.test.js | GKP-046 | Not Run 1 |
 | R-UNIT-PANELS-01 | content-panels.test.js | GKP-046 | Not Run 1 |
@@ -390,6 +391,7 @@ A manual step result is recorded in GKP.md by the person who executes it; an aut
 | GKP-045 | Makine okunur içerik ve CV bağlantısı | R-CONTENT-01, R-HTTP-07, R-TRUST-03 | Not Run 2 |
 | GKP-046 | Otomasyon sözleşmelerinin kanıt incelemesi | R-A0-01, R-A0-02, R-A0-05, R-A0-05b, R-A11Y-02, R-ASSET-01, R-CI-01, R-CI-APT-01, R-CI-APT-02, R-CI-KB-01, R-CI-KB-02, R-CI-PWC-01, R-CI-PWC-02, R-CI-RECOVER-01, R-CI-RECOVER-02, R-CI-RECOVER-03, R-CI-RECOVER-04, R-CI-RECOVER-05, R-CI-RECOVER-06, R-CI-RECOVER-07, R-CI-RECOVER-08, R-CI-RECOVER-09, R-CI-RECOVER-10, R-CI-RECOVER-11, R-CI-RECOVER-12, R-CI-RECOVER-13, R-CI-RECOVER-14, R-CI-RECOVER-15, R-CI-RECOVER-16, R-CI-RECOVER-17, R-CI-RECOVER-18, R-CI-RECOVER-19, R-CI-RECOVER-20, R-CI-RECOVER-21, R-CI-RECOVER-22, R-CI-RECOVER-23, R-CI-RECOVER-24, R-CI-RECOVER-C1-00, R-CI-RECOVER-C1-01, R-CI-RECOVER-C1-02, R-CI-RECOVER-C1-03, R-CI-RECOVER-C1-04, R-CI-RECOVER-C1-05, R-CI-RECOVER-C1-06, R-CI-RECOVER-C1-07, R-CI-RECOVER-C1-08, R-CI-RECOVER-C1-09, R-CI-RECOVER-C1-10, R-CI-RECOVER-C1-11, R-CI-RECOVER-C1-12, R-CI-RECOVER-C1-13, R-CI-SHARD-01, R-CONTENT-02, R-COV-01, R-COV-02, R-COV-03, R-COV-04, R-COV-05, R-DATA-COLOR-01, R-DATA-NUM-01, R-DATA-SYNC-01, R-DATA-SYNC-02, R-DATA-SYNC-03, R-DATA-SYNC-04, R-DATA-SYNC-05, R-DATA-URL-01, R-DATA-URL-02, R-DATA-URL-03, R-DATA-URL-04, R-DISCLOSURE-01, R-DISCLOSURE-02, R-DOC-01, R-DOC-02, R-DOC-03, R-DOC-RTM-01, R-DOC-RTM-02, R-DOC-RTM-03, R-DOC-RTM-04, R-DOC-TRACE-01, R-DOC-TRACE-02, R-DOC-TRACE-03, R-DOC-TRACE-04, R-DOC-TRACE-05, R-FIRST-01, R-FIRST-02, R-GKP-01, R-GKP-02, R-GKP-03, R-HTTP-02, R-HTTP-03, R-HTTP-04, R-HTTP-05, R-HTTP-06, R-NAV-03, R-NAV-06, R-PIPE-01, R-PIPE-02, R-PIPE-03, R-PIPE-04, R-PIPE-05, R-PIPE-06, R-PIPE-07, R-PIPE-08, R-PIPE-09, R-PIPE-10, R-PIPE-11, R-PIPE-12, R-PIPE-13, R-RELEASE-01, R-RELEASE-02, R-RELEASE-03, R-RELEASE-04, R-SHELL-02, R-SHELL-03, R-THEME-01, R-TIP-01, R-TIP-02, R-TIP-03, R-TIP-04, R-TIP-05, R-UNIT-NOTFOUND-01, R-UNIT-NOTFOUND-02, R-UNIT-PANELS-01, R-UNIT-PANELS-02, R-UNIT-PANELS-03, R-UNIT-PANELS-04, R-UNIT-PANELS-05, R-UNIT-PANELS-06, R-UNIT-PRELOADER-01, R-UNIT-PRELOADER-02, R-UNIT-PRELOADER-03, R-UNIT-RESNAV-01, R-UNIT-RESNAV-02, R-UNIT-RESNAV-03, R-UNIT-RESNAV-04, R-UNIT-RESNAV-05, R-UNIT-RESNAV-06, R-UNIT-RESNAV-07, R-UNIT-RESNAV-08, R-UNIT-SHELL-01, R-UNIT-SHELL-02, R-UNIT-SHELL-03, R-UNIT-SHELL-04, R-UNIT-SHELL-05, R-UNIT-SHELL-06, R-UNIT-SHELL-07, R-UNIT-SHELL-08, R-UNIT-STARRED-01, R-UNIT-STARRED-02, R-UNIT-STARRED-03, R-UNIT-TIP-00, R-UNIT-TIP-01, R-UNIT-TIP-02, R-UNIT-TIP-03, R-UNIT-TIP-04, R-UNIT-TIP-05, R-UNIT-TITLE-01, R-UNIT-TITLE-02, R-UNIT-TITLE-03, R-UNIT-TOUCHBAR-01, R-UNIT-TOUCHBAR-02, R-UNIT-TOUCHBAR-03, R-UNIT-TOUCHBAR-04, R-UNIT-TOUCHBAR-05, R-UNIT-TOUCHBAR-06, R-UNIT-TOUCHBAR-07 | Not Run 7 |
 | GKP-047 | Bağımlılık denetimi kapısı (npm audit) | R-AUDIT-01, R-AUDIT-02, R-AUDIT-03, R-AUDIT-04, R-AUDIT-05, R-AUDIT-06, R-AUDIT-07, R-AUDIT-08, R-AUDIT-09, R-AUDIT-10, R-AUDIT-11 | Not Run 4 |
+| GKP-048 | Arayüz yazımı ve senkronizasyon ayrıntıları | R-SYNC-UI-01, R-SYNC-UI-02, R-SYNC-UI-03, R-SYNC-UI-04, R-SYNC-UI-05, R-SYNC-UI-06, R-UI-COPY-01 | Not Run 7 |
 
 ## Consistency
 

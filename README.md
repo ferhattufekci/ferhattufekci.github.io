@@ -12,6 +12,8 @@ Personal portfolio website of **Ferhat Tüfekçi**.
 
 ### Documentation
 
+- [UI Content Style Guide](docs/design/ui-content-style-guide.md) for interface copy and content review.
+
 - [User guide](docs/USER-GUIDE.md): how to use the site: sections, filters, sharing, theme, keyboard, Markdown copies.
 - [Maintenance guide](#maintenance-guide): how content is generated, published and verified.
 - [Test strategy](TEST-STRATEGY.md#test-strategy-en): test layers, BDD scenarios and the deployment quality gate.
@@ -196,6 +198,8 @@ Any commercial use, redistribution, or derivative work requires prior written pe
 **Canlı:** https://ferhattufekci.github.io
 
 ### Dokümantasyon
+
+- [Arayüz Yazım Kılavuzu](docs/design/ui-content-style-guide.md) ile arayüz metinlerini ve çevirileri gözden geçirin.
 
 - [Kullanım kılavuzu](docs/USER-GUIDE.tr.md): sitenin kullanımı: bölümler, filtreler, paylaşım, tema, klavye, Markdown kopyaları.
 - [Bakım rehberi](#bakim-rehberi): içeriğin nasıl üretildiği, yayınlandığı ve doğrulandığı.

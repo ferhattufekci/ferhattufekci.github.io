@@ -389,6 +389,13 @@ Kapsam sütunundaki **Designed** yalnızca manuel tasarım bağlantısı olduğu
 | R-AUDIT-09 | Bağımlılık denetimi kapısı: lockfile'daki üretim ve geliştirme paketlerinde high/critical bulgu PR'ı durdurur; servis hatası güvenlik bulgusundan ayrı raporlanır ve hiçbir zaman başarılı sayılmaz | Otomasyon | GKP-047 | dependency-audit.test.js; gerçek npm audit | Yüksek | Designed | Derived / Pending Validation |
 | R-AUDIT-10 | Bağımlılık denetimi kapısı: lockfile'daki üretim ve geliştirme paketlerinde high/critical bulgu PR'ı durdurur; servis hatası güvenlik bulgusundan ayrı raporlanır ve hiçbir zaman başarılı sayılmaz | Otomasyon | GKP-047 | dependency-audit.test.js; gerçek npm audit | Yüksek | Designed | Derived / Pending Validation |
 | R-AUDIT-11 | Bağımlılık denetimi kapısı: lockfile'daki üretim ve geliştirme paketlerinde high/critical bulgu PR'ı durdurur; servis hatası güvenlik bulgusundan ayrı raporlanır ve hiçbir zaman başarılı sayılmaz | Otomasyon | GKP-047 | dependency-audit.test.js; gerçek npm audit | Yüksek | Designed | Derived / Pending Validation |
+| R-UI-COPY-01 | Siteye ait etiketler, doğal cümleler ve özgün adlar | Arayüz | GKP-048 | ui-content.test.js | Yüksek | Designed | Derived / Pending Validation |
+| R-SYNC-UI-01 | Yayımlanmış işlem sonucu | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
+| R-SYNC-UI-02 | Eksik kayıt ve tutarsız zaman | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
+| R-SYNC-UI-03 | Salt okunur ayrıntılar | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
+| R-SYNC-UI-04 | Odak, taşma ve kontrast | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
+| R-SYNC-UI-05 | Dar yükseklikte klavye erişimi | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
+| R-SYNC-UI-06 | Dil ve zaman politikası | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
 
 ## TEST DURUMLARI
 
@@ -917,6 +924,20 @@ Her vakanın adı, amacı, tekniği, önceliği ve otomasyon ilişkisi başlıkt
 | Güvenlik bulgusu | Yerel gerçek koşu | 2 | Boş bir geçici klasörde `npm install lodash@4.17.20 minimist@0.0.8 --package-lock-only --ignore-scripts --no-audit` çalıştır (paket kurulmaz, yalnızca lockfile yazılır); aynı klasörde `node <repo>/scripts/ci/dependency-audit.mjs`. | exit 1; **SECURITY FINDING**; minimist critical ve lodash high BLOCKING olarak, advisory URL'leriyle listelenir. | Geçici klasörü sonra sil | Not Run | R-AUDIT-02, R-AUDIT-03, R-AUDIT-04 | Node 20+, ağ | lodash 4.17.20, minimist 0.0.8 | Depoya bağımlılık eklenmez |
 | Servis hatası | Yerel gerçek koşu | 3 | Aynı klasörde `npm_config_registry=http://127.0.0.1:9/ node <repo>/scripts/ci/dependency-audit.mjs`. | exit 2; **INFRASTRUCTURE ERROR**; metin bunun güvenlik kararı olmadığını söyler; PASS görünmez. | — | Not Run | R-AUDIT-05, R-AUDIT-06, R-AUDIT-07, R-AUDIT-08 | Adım 2 | Erişilemeyen registry | — |
 | Boş yanıt | Kanıt | 4 | Build'in `unit-report` TAP çıktısında R-AUDIT-11'i ara. | `ok`: 200 ve boş advisory yanıtı veren servis canary'yi bildirmediği için temiz sonuç reddedilir (exit 2). | — | Not Run | R-AUDIT-11 | — | Kabul edilen build | Kayıtlı gerçek npm çıktısıyla otomasyon |
+
+### GKP-048 — Arayüz yazımı ve senkronizasyon ayrıntıları
+
+**Amaç:** Kaynak etiketleri ve kayıtlı durumu doğrulamak. **Tür:** İçerik ve erişilebilirlik. **Öncelik:** Yüksek. **Otomasyon:** R-UI-COPY-01 ve R-SYNC-UI testleri.
+
+| Test Durumu Adı | Test Durumu Açıklaması | Adım No | Test Adımı | Beklenen Test Sonuçları | Açıklama | Sonuç | Gereksinim No | Ön Koşul | Test Girdileri | Varsayımlar ve Kısıtlamalar |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| İçerik incelemesi | Siteye ait etiketler, doğal cümleler ve özgün adlar | 1 | About, Resume, Contact ve bağımsız güven sayfalarını kılavuzla karşılaştır. | Why Work with Me? ve Set Up a Job Interview etiketleri tutarlıdır. Öz geçmiş ve harici adlar özgün yazımlarını korur. | — | Not Run | R-UI-COPY-01 | ÖK-1, ÖK-2, ÖK-4 | TR/EN kılavuzu ve bağlantılar | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
+| İçerik incelemesi | Yayımlanmış işlem sonucu | 2 | Başarı ve başarısızlık örneklerini aç. Kayıtlı ve boş içerikleri karşılaştır. | Başarı bir kez yazılır. Hata açıklaması kayıtlı içerik olup olmadığıyla tutarlıdır. | — | Not Run | R-SYNC-UI-01 | ÖK-1, ÖK-2, ÖK-4 | Başarı, hata ve boş liste | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
+| İçerik incelemesi | Eksik kayıt ve tutarsız zaman | 3 | Bir kategori isteğini yerel ağ geçersiz kılma ile engelle ve sayfayı yenile. | Sonuç bilinmiyor görünür. Kullanılabilir kayıt açılır. | — | Not Run | R-SYNC-UI-02 | ÖK-1, ÖK-2, ÖK-4 | Bir eksik kategori ve kalan kayıtlar | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
+| İçerik incelemesi | Salt okunur ayrıntılar | 4 | Network açıkken kartı aç, kapat ve dili değiştir. | Yeni katalog isteği oluşmaz. Profil ve içerik bağlantıları doğru hedefe gider. | — | Not Run | R-SYNC-UI-03 | ÖK-1, ÖK-2, ÖK-4 | Yerel Blog ve Projects | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
+| İçerik incelemesi | Odak, taşma ve kontrast | 5 | 320 pikselde metni yüzde 200 büyüt. Tab ile uzun Türkçe hata etiketine ulaş. | Metin sığar, odak görünür, sonuç ve tarih ayrı okunur. | — | Not Run | R-SYNC-UI-04 | ÖK-1, ÖK-2, ÖK-4 | Açık ve koyu tema | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
+| İçerik incelemesi | Dar yükseklikte klavye erişimi | 6 | 568 × 320 görünümde son bağlantıya Tab ile ulaş ve Escape ile kapat. | Bağlantı görünür, kart kapanır, odak tetikleyiciye döner. | — | Not Run | R-SYNC-UI-05 | ÖK-1, ÖK-2, ÖK-4 | Yatay telefon görünümü | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
+| İçerik incelemesi | Dil ve zaman politikası | 7 | Blog dilini değiştir, bir dakika bekle ve Projects ayrıntısını aç. | Medium seçilen dili korur. Projects İngilizcedir. Son güncellemede İstanbul saati görünür. | — | Not Run | R-SYNC-UI-06 | ÖK-1, ÖK-2, ÖK-4 | All, TR ve EN | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
 
 ## Yürütme kaydı ve açıklıklar
 

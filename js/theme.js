@@ -39,7 +39,7 @@
         "aria-label",
         isDark ? "Switch to light mode" : "Switch to dark mode"
       );
-      btn.setAttribute("title", isDark ? "Light mode" : "Dark mode");
+      btn.setAttribute("title", isDark ? "Light Mode" : "Dark Mode");
       var icon = btn.querySelector(".theme-toggle-icon");
       if (icon) icon.textContent = isDark ? "☀️" : "🌙";
     }

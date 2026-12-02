@@ -91,7 +91,7 @@ export function renderDocument({ title, description, path, body, indexable = tru
   <a class="skip-link" href="#main">Skip to content</a>
   <main id="main" class="trust-document" tabindex="-1">
     <nav aria-label="Portfolio">
-      <a class="trust-back-link" href="/"><span aria-hidden="true">←</span> Back to portfolio</a>
+      <a class="trust-back-link" href="/"><span aria-hidden="true">←</span> Back to Portfolio</a>
       <button type="button" class="icon-btn theme-toggle-btn" aria-label="Switch theme">
         <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
       </button>

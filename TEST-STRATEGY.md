@@ -72,8 +72,8 @@ An unchanged feed after a successful check produces no new data PR. Recovery fro
 records success even when the articles are identical. GitHub records
 `lastAttempt` after an authenticated fetch. A matching success timestamp and
 repository count yield **Synced**. On fetch failure the sync workflow proposes
-the failure record with the previous catalog and date. Pages shows **Sync failed**
-once that record is released. Legacy or inconsistent metadata yields **Unknown**.
+the failure record with the previous catalog and date. Pages shows **Sync Failed**
+once that record is released. Legacy or inconsistent metadata yields **Status Unknown**.
 Valid timestamps retain their relative age and Istanbul time. Tests cover
 missing dates, opening details without a sync request, larger text and access
 to the last link in a short viewport. GitHub details always use English.
@@ -216,8 +216,8 @@ kontrolden sonra yazılar aynıysa yeni PR açılmaz. Bir hatanın ardından yaz
 kalsa bile yeni başarı kaydı yayıma hazırlanır.
 GitHub’da doğrulanmış eşitlemenin zamanı ve proje sayısı kayıtla uyuşuyorsa
 **Synced** görünür. Veri alınamazsa iş akışı hata kaydını önceki liste ve tarihle
-birlikte PR’a ekler. Bu kayıt yayımlandığında **Sync failed** görünür. Eksik veya
-tutarsız kayıtta gösterge **Unknown** olur. Testler geçerli
+birlikte PR’a ekler. Bu kayıt yayımlandığında **Sync Failed** görünür. Eksik veya
+tutarsız kayıtta gösterge **Status Unknown** olur. Testler geçerli
 tarihin ve İstanbul saatinin korunmasını, eksik tarihi, yeni istek olmadan
 detayların açılmasını, büyütülmüş metni ve kısa ekranda son bağlantıya erişimi
 kapsar. GitHub detayları her zaman İngilizcedir. Blog dil seçimi ve All
@@ -304,3 +304,9 @@ quality gates, zero retries and strict assertions remain mandatory.
 Full OS/browser-menu zoom, screen-reader output, physical devices and actual
 GitHub rerun execution need separate manual evidence; CSS zoom/engine emulation
 and deterministic rerun tests do not establish those manual results.
+
+## Interface Copy / Arayüz Metinleri
+
+R-UI-COPY-01 and R-SYNC-UI-01 through 06 cover authored labels, published evidence, time and localized disclosure behavior. Use the [style guide checklist](docs/design/ui-content-style-guide.md#review-checklist--inceleme-listesi) for contextual grammar and external names. Record manual findings separately from test results.
+
+Dilbilgisi ve terim seçimi kılavuzla incelenir. Testler kaynak etiketlerini, erişilebilir adları ve yayımlanmış durumları doğrular. Medium dil seçimini izler. Projects İngilizce kalır.

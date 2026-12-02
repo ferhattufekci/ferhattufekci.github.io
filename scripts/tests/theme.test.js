@@ -37,7 +37,7 @@ function expectTheme(fixture, theme) {
   assert.equal(fixture.document.documentElement.getAttribute('data-theme'), theme);
   for (const button of fixture.buttons) {
     assert.equal(button.getAttribute('aria-label'), theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    assert.equal(button.getAttribute('title'), theme === 'dark' ? 'Light mode' : 'Dark mode');
+    assert.equal(button.getAttribute('title'), theme === 'dark' ? 'Light Mode' : 'Dark Mode');
     assert.equal(button.querySelector('span').textContent, theme === 'dark' ? '☀️' : '🌙');
   }
 }

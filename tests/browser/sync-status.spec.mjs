@@ -9,7 +9,7 @@ test('R-SYNC-UI-03 | disclosure stays read-only and preserves catalog details wh
     await page.evaluate(hash => { location.hash = hash; }, section);
     await expectSection(page, section);
     const host = page.locator(id);
-    const button = host.getByRole('button', { name: provider + ' sync information Unknown', exact: true });
+    const button = host.getByRole('button', { name: provider + ' Sync Details Status Unknown', exact: true });
     const requests = [];
     const record = request => {
       if (['fetch', 'xhr'].includes(request.resourceType()) || request.method() !== 'GET') requests.push(request.url());
@@ -19,8 +19,8 @@ test('R-SYNC-UI-03 | disclosure stays read-only and preserves catalog details wh
     await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(host.locator('.sync-card-profile')).toBeVisible();
-    await expect(host.locator('.sync-card-clock')).toHaveText('Date unavailable');
-    await expect(host.locator('.sync-card-result')).toHaveText('The result of the last update is unknown.');
+    await expect(host.locator('.sync-card-clock')).toHaveText('Date Unavailable');
+    await expect(host.locator('.sync-card-result')).toHaveText('');
     await button.press('Escape');
     await expect(host.locator('.sync-card')).toBeHidden();
     page.off('request', record);
@@ -62,8 +62,8 @@ test('R-SYNC-UI-05 | the card fits a short viewport and its last link is reachab
 });
 
 for (const [status, label, message] of [
-  ['success', 'Synced', 'The project list was updated.'],
-  ['failure', 'Sync failed', 'The project list could not be updated.']
+  ['success', 'Synced', ''],
+  ['failure', 'Sync Failed', 'Showing previously saved content.']
 ]) {
   test('R-SYNC-UI-01 | Projects shows the published ' + status + ' in English', async ({ page }) => {
     const lastUpdated = '2026-11-30T15:31:11.066Z';
@@ -82,13 +82,14 @@ for (const [status, label, message] of [
     await expect(repository.locator('.repo-folder[aria-hidden="true"]')).toBeVisible();
     await expect(host.locator('.sync-card')).toHaveAttribute('lang', 'en');
     await expect(host.locator('.sync-card-result')).toHaveText(message);
+    await expect(host.locator('.sync-card-result')).toBeVisible({ visible: status === 'failure' });
     await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
   });
 }
 
 for (const [status, label, en, tr] of [
-  ['success', 'Synced', 'The article list was verified.', 'Yazı listesi doğrulandı.'],
-  ['failure', 'Sync failed', 'The article list could not be updated.', 'Yazı listesi güncellenemedi.']
+  ['success', 'Synced', '', ''],
+  ['failure', 'Sync Failed', 'Showing previously saved content.', 'Son kaydedilen içerikler gösteriliyor.']
 ]) {
   test('R-SYNC-UI-06 | Blog localizes the published ' + status + ' while retaining the article date', async ({ page }) => {
     const lastUpdated = '2026-11-10T14:30:46.684Z';
@@ -103,10 +104,12 @@ for (const [status, label, en, tr] of [
       await page.locator('#blog-lang-toggle').getByRole('button', { name: lang, exact: true }).click();
       await host.getByRole('button').click();
       await expect(host.locator('.sync-card-result')).toHaveText(message);
+      await expect(host.locator('.sync-card-result')).toBeVisible({ visible: status === 'failure' });
       await expect(host.locator('.sync-card-language')).toBeVisible();
+      await expect(host.locator('.sync-badge-status')).toHaveText(lang === 'EN' ? label : status === 'success' ? 'Senkronize Edildi' : 'Senkronizasyon Başarısız');
       const badge = host.locator('.sync-card-language');
       await expect(badge.locator('[aria-hidden="true"]')).toHaveText('EN');
-      await expect(badge).toMatchAriaSnapshot('- text: English article');
+      await expect(badge).toMatchAriaSnapshot(lang === 'TR' ? '- text: İngilizce yazı' : '- text: English article');
       await expect(host.locator('.sync-card-entry')).toHaveAttribute('hreflang', 'en');
       await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
       await host.getByRole('button').press('Escape');
@@ -154,3 +157,68 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
     await destination.close();
   });
 }
+
+test('R-SYNC-UI-02 | an unreadable article category keeps the status unknown even when remaining counts match', async ({ page }) => {
+  const stamp = '2026-12-02T05:53:00.000Z';
+  await mockCatalog(page, {
+    'medium-software.json': 'network-error',
+    'meta.json': { lastUpdated: stamp, lastAttempt: { status: 'success', completedAt: stamp }, counts: { total: 4 } }
+  });
+  await page.goto('/#blog');
+  const host = page.locator('#blog-updated');
+  await expect(host.locator('.sync-badge-status')).toHaveText('Status Unknown');
+  await host.getByRole('button').click();
+  await expect(host.locator('.sync-card-title')).toHaveText('Systems EN');
+  await expect(host.locator('.sync-card-clock')).toHaveText('2 Dec 2026, 08:53');
+});
+
+test('R-SYNC-UI-06 | the minute timer and browser language changes follow the selected locale without fetching a catalog', async ({ page }) => {
+  const stamp = '2026-12-02T05:53:00.000Z';
+  await page.clock.install({ time: new Date('2026-12-02T06:53:00Z') });
+  await mockCatalog(page, { 'meta.json': { lastUpdated: stamp, counts: { total: 6 }, lastAttempt: { status: 'success', completedAt: stamp } } });
+  await page.goto('/#blog');
+  const host = page.locator('#blog-updated');
+  await expect(host.locator('time')).toHaveText('1 hour ago');
+  await expect(page.locator('#proj-updated .sync-badge-status')).toHaveText('Status Unknown');
+  const dataRequests = [];
+  page.on('request', r => { if (new URL(r.url()).pathname.includes('/data/')) dataRequests.push(r.url()); });
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'language', { configurable: true, value: 'tr-TR' });
+    window.dispatchEvent(new Event('languagechange'));
+  });
+  await expect(host.locator('time')).toHaveText('1 saat önce');
+  await page.clock.fastForward('01:00:00');
+  await expect(host.locator('time')).toHaveText('2 saat önce');
+  await page.locator('#blog-lang-toggle [data-lang-filter="en"]').click();
+  await expect(host.locator('time')).toHaveText('2 hours ago');
+  await expect(page.locator('#proj-updated .sync-card')).toHaveAttribute('lang', 'en');
+  expect(dataRequests).toEqual([]);
+});
+
+test('R-SYNC-UI-04 | the Turkish failure label fits at 320 pixels with double-sized text', async ({ page }) => {
+  const stamp = '2026-12-02T05:53:00.000Z';
+  await page.setViewportSize({ width: 320, height: 800 });
+  await mockCatalog(page, { 'meta.json': { lastUpdated: stamp, counts: { total: 6 }, lastAttempt: { status: 'failure', completedAt: stamp } } });
+  await page.goto('/#blog');
+  await page.locator('#blog-lang-toggle [data-lang-filter="tr"]').click();
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const host = page.locator('#blog-updated');
+  await expect(host.locator('.sync-badge-status')).toHaveText('Senkronizasyon Başarısız');
+  const button = host.getByRole('button');
+  await button.focus();
+  await expect(host.locator('.sync-card-result')).toBeInViewport({ ratio: 1 });
+  expect(await button.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+});
+
+test('R-SYNC-UI-02 | a missing repository record leaves the available repository visible with unknown status', async ({ page }) => {
+  const stamp = '2026-12-02T05:53:00.000Z';
+  await mockCatalog(page, {
+    'github-meta.json': { lastUpdated: stamp, lastAttempt: { status: 'success', completedAt: stamp }, counts: { total: 2 } },
+    'github-repos.json': [null, { ...repo('Example-API'), updatedAt: stamp }]
+  });
+  await page.goto('/#projects');
+  const host = page.locator('#proj-updated');
+  await expect(host.locator('.sync-badge-status')).toHaveText('Status Unknown');
+  await host.getByRole('button').click();
+  await expect(host.locator('.sync-card-title')).toHaveText('Example-API');
+});

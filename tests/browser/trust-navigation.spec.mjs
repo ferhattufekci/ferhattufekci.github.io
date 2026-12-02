@@ -7,7 +7,7 @@ test('R-TRUST-04 | Trust headers offer one accessible return action while footer
   for (const [index, [label, path]] of pages.entries()) {
     expect((await page.goto(path)).status()).toBe(200);
     const header = page.getByRole('navigation', { name: 'Portfolio', exact: true });
-    const back = header.getByRole('link', { name: 'Back to portfolio', exact: true });
+    const back = header.getByRole('link', { name: 'Back to Portfolio', exact: true });
     const theme = header.getByRole('button');
     await expect(header.getByRole('link')).toHaveCount(1);
     await expect(header.getByRole('button')).toHaveCount(1);
@@ -47,7 +47,7 @@ test('R-TRUST-04 | Trust headers offer one accessible return action while footer
     const next = pages[(index + 1) % pages.length];
     await footer.getByRole('link', { name: next[0], exact: true }).click();
     await expect(page).toHaveURL(siteOrigin + next[1]);
-    const returnLink = page.getByRole('navigation').getByRole('link', { name: 'Back to portfolio', exact: true });
+    const returnLink = page.getByRole('navigation').getByRole('link', { name: 'Back to Portfolio', exact: true });
     if (testInfo.project.use.hasTouch) await returnLink.tap();
     else await returnLink.click();
     await expect(page).toHaveURL(siteOrigin + '/');

@@ -30,7 +30,7 @@ While I bring end-to-end ownership, I also integrate seamlessly by focusing deep
 
 [View Resume](https://ferhattufekci.github.io/#resume)
 
-### Why Work With Me?
+### Why Work with Me?
 
 #### Engineering Without Silos
 
@@ -190,7 +190,7 @@ Top of Department
 -   Windows Presentation Foundation (WPF)
 -   Desktop App. Development
 -   Git Version Control System
--   Github Repo System
+-   GitHub Repo System
 -   Computer Hardware
 -   Fundamentals of Networks
 -   Microsoft Office Programs (Word, Excel, PowerPoint, Outlook, OneNote, Access, OneDrive)
@@ -535,11 +535,11 @@ Selected projects (full list on [GitHub](https://github.com/ferhattufekci)):
 -   [java-champions](https://github.com/ferhattufekci/java-champions) — A list of Java Champions
 -   [SurveyApp](https://github.com/ferhattufekci/SurveyApp) (TypeScript) — Full-stack survey management system built with .NET 8 (Clean Architecture), RESTful API, Entity Framework Core, and React + TypeScript.
 
-📌 PINNED
+📌 Pinned
 
-📂 ALL REPOSITORIES
+📂 All Repositories
 
-⭐ STARRED — RESOURCES I FIND VALUABLE
+⭐ Starred — Resources I Find Valuable
 
 These are repositories starred by me, not my own work.
 

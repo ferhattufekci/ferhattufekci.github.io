@@ -4868,10 +4868,11 @@ i.resume-cta__icon {
   button.sync-badge-trigger,
   button.sync-badge-trigger:is(:hover, :focus, :active) {
     display: grid;
-    grid-template-columns: auto auto auto auto;
+    grid-template-columns: auto auto minmax(0, auto) auto;
     gap: 0 0.3em;
     padding-inline: 6px;
   }
+  .sync-badge-status { overflow-wrap: anywhere; }
   .sync-badge-time {
     grid-column: 2 / 4;
     grid-row: 2;

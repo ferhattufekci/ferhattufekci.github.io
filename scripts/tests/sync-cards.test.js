@@ -31,7 +31,7 @@ test('Medium compares feed and snapshot dates, keeps the title as text and drops
   assert.equal(entry.getAttribute('hreflang'), 'tr');
   const badge = card.querySelector('.sync-card-language');
   assert.equal(badge.querySelector('[aria-hidden="true"]').textContent, 'TR');
-  assert.equal(badge.querySelector('.sr-only').textContent, 'Türkçe yazı');
+  assert.equal(badge.querySelector('.sr-only').textContent, 'Turkish article');
   const image = entry.querySelector('img');
   assert.equal(image.src, cover);
   image.dispatchEvent(new image.ownerDocument.defaultView.Event('error'));
@@ -56,7 +56,7 @@ test('missing or incomplete records leave just the profile header and sync time 
     const card = cardFor('GitHub', records);
     assert.equal(card.querySelector('.sync-card-latest').hidden, true);
     assert.equal(card.querySelector('.sync-card-profile').href, 'https://github.com/ferhattufekci');
-    assert.equal(card.querySelector('.sync-card-sync').textContent, 'Project list last updated · 14:00');
+    assert.equal(card.querySelector('.sync-card-sync').textContent, 'Last Updated: 14:00');
   }
 });
 
@@ -64,11 +64,11 @@ test('R-SYNC-UI-01: a published snapshot identifies its provider but cannot conf
   for (const source of ['Medium', 'GitHub']) {
     const card = cardFor(source, []);
     const button = card.previousElementSibling;
-    assert.equal(button.querySelector('.sync-badge-status').textContent, 'Unknown');
+    assert.equal(button.querySelector('.sync-badge-status').textContent, 'Status Unknown');
     assert.equal(button.querySelector('.fa-question-circle').getAttribute('aria-hidden'), 'true');
     assert.equal(button.querySelector('.sync-badge-source').textContent, source);
     assert.equal(button.getAttribute('aria-controls'), card.id);
-    assert.equal(card.querySelector('.sync-card-result').textContent, 'The result of the last update is unknown.');
+    assert.equal(card.querySelector('.sync-card-result').textContent, '');
     assert.ok(button.querySelector('.sync-badge-chevron'));
   }
 });
@@ -83,9 +83,9 @@ test('R-SYNC-UI-06: GitHub details loaded after a Turkish Blog selection are ent
   for (const filter of ['all', 'en', 'tr']) {
     win.PortfolioSyncCards.setBlogLanguage(filter);
     assert.equal(card.lang, 'en');
-    assert.equal(card.querySelector('.sync-card-result').textContent, 'The result of the last update is unknown.');
-    assert.equal(card.querySelector('.sync-card-clock').textContent, 'Date unavailable');
-    assert.equal(card.previousElementSibling.querySelector('.sync-badge-purpose').textContent, 'sync information');
+    assert.equal(card.querySelector('.sync-card-result').textContent, '');
+    assert.equal(card.querySelector('.sync-card-clock').textContent, 'Date Unavailable');
+    assert.equal(card.previousElementSibling.querySelector('.sync-badge-purpose').textContent, 'Sync Details');
     assert.equal(card.textContent, initial);
   }
 });
@@ -95,16 +95,43 @@ test('GitHub shows the published outcome and rejects incomplete or inconsistent 
   const later = '2026-11-30T16:00:00.000Z';
   for (const [status, completedAt, total, expected, icon] of [
     ['success', updated, 1, 'Synced', 'fa-check-circle'],
-    ['failure', later, 1, 'Sync failed', 'fa-times-circle'],
-    ['success', later, 1, 'Unknown', 'fa-question-circle'],
-    ['success', updated, 0, 'Unknown', 'fa-question-circle'],
-    ['success', 'invalid', 1, 'Unknown', 'fa-question-circle'],
-    ['failure', '2025-11-30T16:00:00Z', 1, 'Unknown', 'fa-question-circle'],
-    ['pending', updated, 1, 'Unknown', 'fa-question-circle']
+    ['failure', later, 1, 'Sync Failed', 'fa-times-circle'],
+    ['success', later, 1, 'Status Unknown', 'fa-question-circle'],
+    ['success', updated, 0, 'Status Unknown', 'fa-question-circle'],
+    ['success', 'invalid', 1, 'Status Unknown', 'fa-question-circle'],
+    ['failure', '2025-11-30T16:00:00Z', 1, 'Status Unknown', 'fa-question-circle'],
+    ['pending', updated, 1, 'Status Unknown', 'fa-question-circle']
   ]) {
     const meta = { lastUpdated: updated, counts: { total }, lastAttempt: { status, completedAt } };
-    const card = cardFor('GitHub', [{ name: 'example' }], meta);
+    const card = cardFor('GitHub', [{ name: 'example', url: 'https://github.com/fixture/example' }], meta);
     assert.equal(card.previousElementSibling.querySelector('.sync-badge-status').textContent, expected);
     assert.ok(card.previousElementSibling.querySelector('.' + icon));
+  }
+});
+
+test('R-SYNC-UI-01: both catalogs distinguish an unreadable snapshot, saved content and an empty failed attempt', () => {
+  const lastUpdated = '2025-02-01T00:00:00Z';
+  for (const source of ['Medium', 'GitHub']) {
+    const record = { title: 'Original iOS & CI/CD', name: 'example-API', url: 'https://example.org/item' };
+    const meta = (status, total, completedAt = lastUpdated) => ({ lastUpdated, counts: { total }, lastAttempt: { status, completedAt } });
+    for (const [records, metadata, state, message] of [
+      [[record], meta('success', 1), 'success', ''],
+      [[record], meta('success', 1, '2025-03-01T00:00:00Z'), source === 'Medium' ? 'success' : 'unknown', ''],
+      [[record], meta('failure', 1), 'failure', 'Showing previously saved content.'],
+      [[], meta('failure', 0), 'failure', 'Content could not be retrieved.'],
+      [null, meta('success', 1), 'unknown', ''],
+      [null, meta('failure', 1), 'unknown', ''],
+      [[null], meta('success', 1), 'unknown', ''],
+      [[record], meta('failure', 2), 'unknown', ''],
+      [[record], meta('success', '1'), 'unknown', ''],
+      [[record], meta('success', 1, '2025-02-31T00:00:00Z'), 'unknown', ''],
+      [[record], meta('pending', 1), 'unknown', ''],
+    ]) {
+      const card = cardFor(source, records, metadata);
+      const result = card.querySelector('.sync-card-result');
+      assert.equal(card.dataset.status, state);
+      assert.equal(result.textContent, message);
+      assert.equal(result.hidden, !message);
+    }
   }
 });

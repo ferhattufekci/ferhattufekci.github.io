@@ -84,10 +84,10 @@ test.describe('A0-06 | date formatting helpers', () => {
   test('fmtDT renders Istanbul wall-clock time and rejects unusable input with an empty string', async ({ page }) => {
     await open(page);
     const cases = [
-      ['2026-01-15T12:00:00Z', '15.01.2026 15:00'],
-      ['2026-07-01T21:30:00Z', '02.07.2026 00:30'],
-      ['2026-12-31T21:00:00Z', '01.01.2027 00:00'],
-      ['2026-03-29T00:59:00+03:00', '29.03.2026 00:59'],
+      ['2026-01-15T12:00:00Z', '15 Jan 2026, 15:00'],
+      ['2026-07-01T21:30:00Z', '2 Jul 2026, 00:30'],
+      ['2026-12-31T21:00:00Z', '1 Jan 2027, 00:00'],
+      ['2026-03-29T00:59:00+03:00', '29 Mar 2026, 00:59'],
       ['', ''], [null, ''], [undefined, ''], ['undefined', ''], ['not a date', ''], [0, '']
     ];
     for (const [input, expected] of cases)
@@ -100,10 +100,10 @@ test.describe('A0-06 | date formatting helpers', () => {
     const ago = ms => new Date(Date.parse(now) - ms).toISOString();
     const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN, DAY = 24 * HOUR;
     const cases = [
-      [0, 'just now'], [29 * SEC, 'just now'], [31 * SEC, '1m ago'], [59 * MIN, '59m ago'],
-      [89 * MIN, '1h ago'], [90 * MIN, '2h ago'], [23 * HOUR, '23h ago'],
-      [36 * HOUR, '2d ago'], [6 * DAY, '6d ago'], [7 * DAY, '01.11.2026'], [40 * DAY, '29.09.2026'],
-      [-5 * MIN, 'just now']
+      [0, 'Just now'], [29 * SEC, 'Just now'], [31 * SEC, '1 minute ago'], [59 * MIN, '59 minutes ago'],
+      [89 * MIN, '1 hour ago'], [90 * MIN, '2 hours ago'], [23 * HOUR, '23 hours ago'],
+      [36 * HOUR, '2 days ago'], [6 * DAY, '6 days ago'], [7 * DAY, '1 Nov 2026'], [40 * DAY, '29 Sept 2026'],
+      [-5 * MIN, '8 Nov 2026']
     ];
     for (const [offset, expected] of cases) {
       const value = await withNow(page, now, iso => window.relTime(new Date(iso)), ago(offset));
@@ -126,15 +126,15 @@ test.describe('A0-06 | sync badge', () => {
     await withNow(page, '2026-11-08T12:00:00Z', () => window.renderSyncBadge('a0-badge', 'GitHub', '2026-11-08T11:00:00Z'));
     const badge = page.locator('#a0-badge');
     await expect(badge.locator('.sync-badge-source')).toHaveText('GitHub');
-    await expect(badge.locator('time.sync-badge-time')).toHaveText('1h ago');
+    await expect(badge.locator('time.sync-badge-time')).toHaveText('1 hour ago');
     await expect(badge.locator('time.sync-badge-time')).toHaveAttribute('datetime', '2026-11-08T11:00:00.000Z');
     await expect(badge.locator('time.sync-badge-time')).toHaveAttribute('data-ts', String(Date.parse('2026-11-08T11:00:00Z')));
-    await expect(badge.locator('.sync-card-sync')).toHaveText('Project list last updated · 08.11.2026 14:00');
+    await expect(badge.locator('.sync-card-sync')).toHaveText('Last Updated: 8 Nov 2026, 14:00');
     await expect(badge.locator('.sync-card-profile')).toHaveAttribute('href', 'https://github.com/ferhattufekci');
     await expect(badge.locator('.sync-card-latest')).toBeHidden();
-    const trigger = badge.getByRole('button', { name: 'GitHub sync information Unknown 1h ago', exact: true });
+    const trigger = badge.getByRole('button', { name: 'GitHub Sync Details Status Unknown 1 hour ago', exact: true });
     await expect(trigger.locator('.fa-question-circle')).toHaveAttribute('aria-hidden', 'true');
-    await expect(trigger).toHaveAccessibleDescription('Project list last updated · 08.11.2026 14:00');
+    await expect(trigger).toHaveAccessibleDescription('Last Updated: 8 Nov 2026, 14:00');
     await expect(badge).not.toHaveAttribute('tabindex', /.*/);
     await expect(badge).not.toHaveAttribute('title', /.*/);
     await expect(badge).toHaveClass(/\bis-ready\b/);
@@ -157,19 +157,19 @@ test.describe('A0-06 | sync badge', () => {
     await expect(blog.locator('.sync-card-entry')).toHaveAttribute('href', 'https://medium.com/@fixture/systems-en');
     await expect(projects.locator('.sync-card-entry')).toHaveAttribute('href', 'https://github.com/fixture/new-push');
     await page.getByRole('button', { name: 'TR', exact: true }).click();
-    await expect(blog.locator('.sync-card-latest-label')).toHaveText('Son Yazı');
-    await expect(projects.locator('.sync-card-latest-label')).toHaveText('Latest Repo');
-    await expect(projects.locator('.sync-card-result')).toHaveText('The result of the last update is unknown.');
-    await expect(blog.locator('.sync-card-result')).toHaveText('Son güncellemenin sonucu bilinmiyor.');
-    await expect(blog.locator('.sync-card-sync')).toHaveText('Yazı listesinin son güncellemesi · 08.11.2026 14:00');
-    await expect(projects.locator('.sync-card-sync')).toHaveText('Project list last updated · 08.11.2026 14:00');
+    await expect(blog.locator('.sync-card-latest-label')).toHaveText('Son Yayımlanan Yazı');
+    await expect(projects.locator('.sync-card-latest-label')).toHaveText('Last Updated Repository');
+    await expect(projects.locator('.sync-card-result')).toHaveText('');
+    await expect(blog.locator('.sync-card-result')).toHaveText('');
+    await expect(blog.locator('.sync-card-sync')).toHaveText('Son Güncelleme: 08.11.2026 14:00');
+    await expect(projects.locator('.sync-card-sync')).toHaveText('Last Updated: 8 Nov 2026, 14:00');
     await expect(blog.locator('.sync-card-profile')).toHaveText('@ferhattufekci');
     await expect(blog.locator('.sync-card-profile')).toHaveAttribute('href', 'https://medium.com/@ferhattufekci');
     await expect(blog.locator('.sync-card-title')).toHaveText('Systems EN');
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await expect(blog.locator('.sync-card-latest-label')).toHaveText('Latest Article');
-    await expect(projects.locator('.sync-card-latest-label')).toHaveText('Latest Repo');
-    await expect(blog.locator('.sync-card-sync')).toHaveText('Article list last updated · 08.11.2026 14:00');
+    await expect(projects.locator('.sync-card-latest-label')).toHaveText('Last Updated Repository');
+    await expect(blog.locator('.sync-card-sync')).toHaveText('Last Updated: 8 Nov 2026, 14:00');
   });
 
   test.describe('All with a Turkish browser', () => {
@@ -180,13 +180,13 @@ test.describe('A0-06 | sync badge', () => {
       await mockCatalog(page, { 'meta.json': meta, 'github-meta.json': meta });
       await page.goto('/#blog');
       const labels = page.locator('.sync-card-sync-label');
-      await expect(labels).toHaveText(['Project list last updated', 'Yazı listesinin son güncellemesi']);
+      await expect(labels).toHaveText(['Last Updated', 'Son Güncelleme']);
       await page.evaluate(() => window.setBlogLang('en'));
-      await expect(labels).toHaveText(['Project list last updated', 'Article list last updated']);
-      await expect(page.locator('#proj-updated .sync-card-result')).toHaveText('The result of the last update is unknown.');
+      await expect(labels).toHaveText(['Last Updated', 'Last Updated']);
+      await expect(page.locator('#proj-updated .sync-card-result')).toHaveText('');
       await expect(page.locator('#proj-updated .sync-badge-purpose')).toHaveAttribute('lang', 'en');
       await page.evaluate(() => window.setBlogLang('all'));
-      await expect(labels).toHaveText(['Project list last updated', 'Yazı listesinin son güncellemesi']);
+      await expect(labels).toHaveText(['Last Updated', 'Son Güncelleme']);
     });
   });
 
@@ -198,10 +198,10 @@ test.describe('A0-06 | sync badge', () => {
     await expect(badge).toHaveText('untouched');
     for (const date of ['', undefined, 'garbage', 1, {}, '2026-02-31T11:00:00Z']) {
       await page.evaluate(d => window.renderSyncBadge('a0-badge', 'GitHub', d), date);
-      const trigger = badge.getByRole('button', { name: 'GitHub sync information Unknown', exact: true });
+      const trigger = badge.getByRole('button', { name: 'GitHub Sync Details Status Unknown', exact: true });
       await expect(trigger).toHaveAttribute('aria-expanded', 'false');
       await expect(trigger.locator('time')).toHaveCount(0);
-      await expect(trigger).toHaveAccessibleDescription('Project list last updated · Date unavailable');
+      await expect(trigger).toHaveAccessibleDescription('Last Updated: Date Unavailable');
       await expect(badge).not.toHaveAttribute('tabindex', /.*/);
     }
   });
@@ -234,11 +234,11 @@ test.describe('A0-06 | sync badge', () => {
     await open(page);
     await mount(page);
     await page.evaluate(() => window.renderSyncBadge('a0-badge', 'GitHub', '2026-11-08T11:59:30Z'));
-    await expect(page.locator('#a0-badge time')).toHaveText('1m ago');
+    await expect(page.locator('#a0-badge time')).toHaveText('1 minute ago');
     const requests = [];
     page.on('request', request => requests.push(request.url()));
     await page.clock.fastForward('02:00:00');
-    await expect(page.locator('#a0-badge time')).toHaveText('2h ago');
+    await expect(page.locator('#a0-badge time')).toHaveText('2 hours ago');
     expect(requests.filter(url => url.includes('/data/'))).toEqual([]);
   });
 });

@@ -21,7 +21,7 @@ test('R-TRUST-01: document navigation provides one explicit return action and ma
     assert.equal(nav.querySelectorAll('a').length, 1);
     assert.equal(nav.querySelector('a').getAttribute('href'), '/');
     assert.equal(nav.querySelector('a [aria-hidden="true"]').textContent, '←');
-    assert.equal(nav.querySelector('a').textContent.replace('←', '').trim(), 'Back to portfolio');
+    assert.equal(nav.querySelector('a').textContent.replace('←', '').trim(), 'Back to Portfolio');
     assert.equal(nav.querySelectorAll('button.theme-toggle-btn').length, 1);
     const footer = document.querySelector('footer');
     assert.deepEqual([...footer.querySelectorAll('a, [aria-current]')].map(el =>
