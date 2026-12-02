@@ -4865,6 +4865,11 @@ i.resume-cta__icon {
 
 /* Keep source and outcome together beside the language filters. */
 @media only screen and (max-width: 480px) {
+  .blog-lang-toggle .blt-btn {
+    min-inline-size: 24px;
+    padding-inline: 5px;
+    gap: 3px;
+  }
   button.sync-badge-trigger,
   button.sync-badge-trigger:is(:hover, :focus, :active) {
     display: grid;
