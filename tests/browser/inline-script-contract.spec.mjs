@@ -140,7 +140,7 @@ test.describe('A0-06 | sync badge', () => {
     await expect(badge).toHaveClass(/\bis-ready\b/);
   });
 
-  test('R-SYNC-UI-06 | the Blog language filter changes only Medium details and preserves both catalog links', async ({ page }) => {
+  test('R-SYNC-UI-06 | the Blog language filter preserves the English details and preserves both catalog links', async ({ page }) => {
     const lastUpdated = '2026-11-08T11:00:00Z';
     await mockCatalog(page, {
       'meta.json': { lastUpdated }, 'github-meta.json': { lastUpdated },
@@ -157,11 +157,11 @@ test.describe('A0-06 | sync badge', () => {
     await expect(blog.locator('.sync-card-entry')).toHaveAttribute('href', 'https://medium.com/@fixture/systems-en');
     await expect(projects.locator('.sync-card-entry')).toHaveAttribute('href', 'https://github.com/fixture/new-push');
     await page.getByRole('button', { name: 'TR', exact: true }).click();
-    await expect(blog.locator('.sync-card-latest-label')).toHaveText('Son Yayımlanan Yazı');
+    await expect(blog.locator('.sync-card-latest-label')).toHaveText('Latest Article');
     await expect(projects.locator('.sync-card-latest-label')).toHaveText('Last Updated Repository');
     await expect(projects.locator('.sync-card-result')).toHaveText('');
     await expect(blog.locator('.sync-card-result')).toHaveText('');
-    await expect(blog.locator('.sync-card-sync')).toHaveText('Son Güncelleme: 08.11.2026 14:00');
+    await expect(blog.locator('.sync-card-sync')).toHaveText('Last Updated: 8 Nov 2026, 14:00');
     await expect(projects.locator('.sync-card-sync')).toHaveText('Last Updated: 8 Nov 2026, 14:00');
     await expect(blog.locator('.sync-card-profile')).toHaveText('@ferhattufekci');
     await expect(blog.locator('.sync-card-profile')).toHaveAttribute('href', 'https://medium.com/@ferhattufekci');
@@ -175,18 +175,18 @@ test.describe('A0-06 | sync badge', () => {
   test.describe('All with a Turkish browser', () => {
     test.use({ locale: 'tr-TR' });
 
-    test('R-SYNC-UI-06 | GitHub stays English in a Turkish browser while Medium switches to EN and back to All', async ({ page }) => {
+    test('R-SYNC-UI-06 | both disclosures stay English in a Turkish browser as the article filter changes', async ({ page }) => {
       const meta = { lastUpdated: '2026-11-08T11:00:00Z' };
       await mockCatalog(page, { 'meta.json': meta, 'github-meta.json': meta });
       await page.goto('/#blog');
       const labels = page.locator('.sync-card-sync-label');
-      await expect(labels).toHaveText(['Last Updated', 'Son Güncelleme']);
+      await expect(labels).toHaveText(['Last Updated', 'Last Updated']);
       await page.evaluate(() => window.setBlogLang('en'));
       await expect(labels).toHaveText(['Last Updated', 'Last Updated']);
       await expect(page.locator('#proj-updated .sync-card-result')).toHaveText('');
       await expect(page.locator('#proj-updated .sync-badge-purpose')).toHaveAttribute('lang', 'en');
       await page.evaluate(() => window.setBlogLang('all'));
-      await expect(labels).toHaveText(['Last Updated', 'Son Güncelleme']);
+      await expect(labels).toHaveText(['Last Updated', 'Last Updated']);
     });
   });
 

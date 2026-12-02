@@ -408,7 +408,7 @@
       }
     </style>
 
-    <script src="js/sync-cards.js?v=122a828dab922c29"></script>
+    <script src="js/sync-cards.js?v=8c5eb9819d79e687"></script>
     <script>
       window.fmtDT = window.PortfolioSyncCards.fmtDT;
       window.relTime = window.PortfolioSyncCards.relTime;
@@ -442,7 +442,7 @@
         var nodes = document.querySelectorAll(".sync-badge-time[data-ts]");
         for (var i = 0; i < nodes.length; i++) {
           var ts = parseInt(nodes[i].getAttribute("data-ts"), 10);
-          if (!isNaN(ts)) nodes[i].textContent = window.relTime(new Date(ts), nodes[i].closest("button").lang);
+          if (!isNaN(ts)) nodes[i].textContent = window.relTime(new Date(ts));
         }
       }, 60000);
     </script>

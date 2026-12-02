@@ -87,34 +87,43 @@ for (const [status, label, message] of [
   });
 }
 
-for (const [status, label, en, tr] of [
-  ['success', 'Synced', '', ''],
-  ['failure', 'Sync Failed', 'Showing previously saved content.', 'Son kaydedilen içerikler gösteriliyor.']
+for (const [status, label, message] of [
+  ['success', 'Synced', ''],
+  ['failure', 'Sync Failed', 'Showing previously saved content.']
 ]) {
-  test('R-SYNC-UI-06 | Blog localizes the published ' + status + ' while retaining the article date', async ({ page }) => {
-    const lastUpdated = '2026-11-10T14:30:46.684Z';
-    await mockCatalog(page, { 'meta.json': {
-      lastUpdated, counts: { total: 6 }, lastAttempt: { status, completedAt: '2026-11-30T16:28:13.000Z' }
-    } });
-    await page.goto('/#blog');
-    const host = page.locator('#blog-updated');
-    await expect(host.locator('.sync-badge-status')).toHaveText(label);
-    await expect(host.locator('.sync-card-title')).toHaveText('Systems EN');
-    for (const [lang, message] of [['TR', tr], ['EN', en]]) {
-      await page.locator('#blog-lang-toggle').getByRole('button', { name: lang, exact: true }).click();
-      await host.getByRole('button').click();
-      await expect(host.locator('.sync-card-result')).toHaveText(message);
-      await expect(host.locator('.sync-card-result')).toBeVisible({ visible: status === 'failure' });
-      await expect(host.locator('.sync-card-language')).toBeVisible();
-      await expect(host.locator('.sync-badge-status')).toHaveText(lang === 'EN' ? label : status === 'success' ? 'Senkronize Edildi' : 'Senkronizasyon Başarısız');
+  for (const language of ['tr', 'en']) {
+    test(`R-SYNC-UI-06 | English Medium ${status} details keep the latest ${language} article across filters`, async ({ page }) => {
+      const stamp = '2026-11-10T14:30:46.684Z';
+      const title = language === 'tr' ? 'SLA ve SLO' : 'SLA and SLO';
+      const url = 'https://medium.com/@fixture/latest-' + language;
+      await mockCatalog(page, {
+        'medium-systems.json': [{ title, lang: language, date: stamp, url }],
+        'meta.json': { lastUpdated: stamp, counts: { total: 5 }, lastAttempt: { status, completedAt: '2026-11-30T16:28:13.000Z' } }
+      });
+      await page.goto('/#blog');
+      const host = page.locator('#blog-updated');
       const badge = host.locator('.sync-card-language');
-      await expect(badge.locator('[aria-hidden="true"]')).toHaveText('EN');
-      await expect(badge).toMatchAriaSnapshot(lang === 'TR' ? '- text: İngilizce yazı' : '- text: English article');
-      await expect(host.locator('.sync-card-entry')).toHaveAttribute('hreflang', 'en');
-      await expect(host.locator('time')).toHaveAttribute('datetime', lastUpdated);
-      await host.getByRole('button').press('Escape');
-    }
-  });
+      for (const filter of ['all', 'tr', 'en', 'all']) {
+        await page.locator(`#blog-lang-toggle [data-lang-filter="${filter}"]`).click();
+        await host.getByRole('button').click();
+        await expect(host.locator('.sync-card')).toHaveAttribute('lang', 'en');
+        await expect(host.locator('.sync-badge-status')).toHaveText(label);
+        await expect(host.locator('.sync-card-result')).toHaveText(message);
+        await expect(host.locator('.sync-card-result')).toBeVisible({ visible: status === 'failure' });
+        await expect(host.locator('.sync-card-latest-label')).toHaveText('Latest Article');
+        await expect(badge).toBeVisible({ visible: filter !== language });
+        if (filter !== language) {
+          await expect(badge.locator('[aria-hidden="true"]')).toHaveText(language.toUpperCase());
+          await expect(badge).toMatchAriaSnapshot(language === 'tr' ? '- text: Turkish article' : '- text: English article');
+        }
+        await expect(host.locator('.sync-card-entry')).toHaveAttribute('hreflang', language);
+        await expect(host.locator('.sync-card-entry')).toHaveAttribute('href', url);
+        await expect(host.locator('.sync-card-title')).toHaveText(title);
+        await expect(host.locator('time')).toHaveAttribute('datetime', stamp);
+        await host.getByRole('button').press('Escape');
+      }
+    });
+  }
 }
 
 for (const reducedMotion of ['no-preference', 'reduce']) {
@@ -172,7 +181,7 @@ test('R-SYNC-UI-02 | an unreadable article category keeps the status unknown eve
   await expect(host.locator('.sync-card-clock')).toHaveText('2 Dec 2026, 08:53');
 });
 
-test('R-SYNC-UI-06 | the minute timer and browser language changes follow the selected locale without fetching a catalog', async ({ page }) => {
+test('R-SYNC-UI-06 | the timer stays English across browser and article filter changes without fetching a catalog', async ({ page }) => {
   const stamp = '2026-12-02T05:53:00.000Z';
   await page.clock.install({ time: new Date('2026-12-02T06:53:00Z') });
   await mockCatalog(page, { 'meta.json': { lastUpdated: stamp, counts: { total: 6 }, lastAttempt: { status: 'success', completedAt: stamp } } });
@@ -186,16 +195,16 @@ test('R-SYNC-UI-06 | the minute timer and browser language changes follow the se
     Object.defineProperty(navigator, 'language', { configurable: true, value: 'tr-TR' });
     window.dispatchEvent(new Event('languagechange'));
   });
-  await expect(host.locator('time')).toHaveText('1 saat önce');
+  await expect(host.locator('time')).toHaveText('1 hour ago');
   await page.clock.fastForward('01:00:00');
-  await expect(host.locator('time')).toHaveText('2 saat önce');
+  await expect(host.locator('time')).toHaveText('2 hours ago');
   await page.locator('#blog-lang-toggle [data-lang-filter="en"]').click();
   await expect(host.locator('time')).toHaveText('2 hours ago');
   await expect(page.locator('#proj-updated .sync-card')).toHaveAttribute('lang', 'en');
   expect(dataRequests).toEqual([]);
 });
 
-test('R-SYNC-UI-04 | the Turkish failure label fits at 320 pixels with double-sized text', async ({ page }) => {
+test('R-SYNC-UI-04 | the failure label with the Turkish article filter fits at 320 pixels with double-sized text', async ({ page }) => {
   const stamp = '2026-12-02T05:53:00.000Z';
   await page.setViewportSize({ width: 320, height: 800 });
   await mockCatalog(page, { 'meta.json': { lastUpdated: stamp, counts: { total: 6 }, lastAttempt: { status: 'failure', completedAt: stamp } } });
@@ -203,7 +212,7 @@ test('R-SYNC-UI-04 | the Turkish failure label fits at 320 pixels with double-si
   await page.locator('#blog-lang-toggle [data-lang-filter="tr"]').click();
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
   const host = page.locator('#blog-updated');
-  await expect(host.locator('.sync-badge-status')).toHaveText('Senkronizasyon Başarısız');
+  await expect(host.locator('.sync-badge-status')).toHaveText('Sync Failed');
   const button = host.getByRole('button');
   await button.focus();
   await expect(host.locator('.sync-card-result')).toBeInViewport({ ratio: 1 });

@@ -11,53 +11,38 @@
   };
 
   const icons = { unknown: "fa-question-circle", success: "fa-check-circle", failure: "fa-times-circle" };
-  const copy = {
-    en: {
-      success: "Synced", failure: "Sync Failed", unknown: "Status Unknown", details: "Sync Details",
-      updated: "Last Updated", unavailable: "Date Unavailable", now: "Just now",
-      saved: "Showing previously saved content.", empty: "Content could not be retrieved.",
-      article: { tr: "Turkish article", en: "English article" },
-      Medium: "Latest Article", GitHub: "Last Updated Repository",
-    },
-    tr: {
-      success: "Senkronize Edildi", failure: "Senkronizasyon Başarısız", unknown: "Durum Bilinmiyor", details: "Senkronizasyon Bilgileri",
-      updated: "Son Güncelleme", unavailable: "Tarih Bilgisi Yok", now: "Az önce",
-      saved: "Son kaydedilen içerikler gösteriliyor.", empty: "İçerikler alınamadı.",
-      article: { tr: "Türkçe yazı", en: "İngilizce yazı" },
-      Medium: "Son Yayımlanan Yazı", GitHub: "Son Güncellenen Kod Deposu",
-    },
+  const words = {
+    success: "Synced", failure: "Sync Failed", unknown: "Status Unknown", details: "Sync Details",
+    updated: "Last Updated", unavailable: "Date Unavailable", now: "Just now",
+    saved: "Showing previously saved content.", empty: "Content could not be retrieved.",
+    article: { tr: "Turkish article", en: "English article" },
+    Medium: "Latest Article", GitHub: "Last Updated Repository",
   };
-  const formats = {};
-  for (const [lang, locale] of [["en", "en-GB"], ["tr", "tr-TR"]]) {
-    const options = { timeZone: "Europe/Istanbul", day: lang === "tr" ? "2-digit" : "numeric",
-      month: lang === "tr" ? "2-digit" : "short", year: "numeric" };
-    formats[lang] = {
-      date: new Intl.DateTimeFormat(locale, options),
-      clock: new Intl.DateTimeFormat(locale, { timeZone: options.timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
-      age: new Intl.RelativeTimeFormat(locale, { numeric: "always" }),
-    };
-  }
+  const dateFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Istanbul", day: "numeric", month: "short", year: "numeric",
+  });
+  const clockFormat = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const ageFormat = new Intl.RelativeTimeFormat("en-GB", { numeric: "always" });
 
-  function fmtDT(value, lang) {
+  function fmtDT(value) {
     if (!value) return "";
     const date = new Date(value);
     if (!Number.isFinite(date.getTime())) return "";
-    const f = lang === "tr" ? formats.tr : formats.en;
-    return f.date.format(date) + (lang === "tr" ? " " : ", ") + f.clock.format(date);
+    return dateFormat.format(date) + ", " + clockFormat.format(date);
   }
 
-  function relTime(date, lang) {
-    lang = lang === "tr" ? "tr" : "en";
+  function relTime(date) {
     const elapsed = Date.now() - (date?.getTime?.() ?? NaN);
-    if (!Number.isFinite(elapsed)) return copy[lang].unavailable;
-    const f = formats[lang];
-    if (elapsed < 0 || elapsed >= 7 * 86400000) return f.date.format(date);
+    if (!Number.isFinite(elapsed)) return words.unavailable;
+    if (elapsed < 0 || elapsed >= 7 * 86400000) return dateFormat.format(date);
     const minutes = Math.round(elapsed / 60000);
-    if (!minutes) return copy[lang].now;
-    if (minutes < 60) return f.age.format(-minutes, "minute");
+    if (!minutes) return words.now;
+    if (minutes < 60) return ageFormat.format(-minutes, "minute");
     const hours = Math.round(minutes / 60);
-    if (hours < 24) return f.age.format(-hours, "hour");
-    return f.age.format(-Math.round(hours / 24), "day");
+    if (hours < 24) return ageFormat.format(-hours, "hour");
+    return ageFormat.format(-Math.round(hours / 24), "day");
   }
 
   function publishedStatus(source, meta, records) {
@@ -73,24 +58,20 @@
     return "unknown";
   }
 
-  let blogLanguage = "all";
+  let articleLanguageFilter = "all";
 
-  function localize(card) {
+  function updateArticleBadge(badge) {
+    const language = badge.dataset.articleLanguage;
+    badge.hidden = !language || language === articleLanguageFilter;
+  }
+
+  function renderDetails(card) {
     const source = card.dataset.platform;
-    let lang = "en";
-    if (source === "Medium") {
-      lang = blogLanguage;
-      if (lang === "all") {
-        try { lang = new Intl.Locale(navigator.language).language === "tr" ? "tr" : "en"; }
-        catch { lang = "en"; }
-      }
-    }
-    const words = copy[lang];
     const status = card.dataset.status;
     const trigger = card.previousElementSibling;
-    card.lang = trigger.lang = lang;
+    card.lang = trigger.lang = "en";
     const purpose = trigger.querySelector(".sync-badge-purpose");
-    purpose.lang = lang;
+    purpose.lang = "en";
     purpose.textContent = words.details;
     trigger.querySelector(".sync-badge-status").textContent = words[status];
     card.querySelector(".sync-card-sync-label").textContent = words.updated;
@@ -100,17 +81,8 @@
     result.textContent = result.hidden ? "" : words[card.dataset.hasContent === "true" ? "saved" : "empty"];
     const time = trigger.querySelector("time[data-ts]");
     const clock = card.querySelector(".sync-card-clock");
-    clock.textContent = time ? fmtDT(new Date(Number(time.dataset.ts)), lang) : clock.dataset.fallback || words.unavailable;
-    if (time) time.textContent = relTime(new Date(Number(time.dataset.ts)), lang);
-    const badge = card.querySelector(".sync-card-language");
-    if (!badge.hidden) {
-      badge.querySelector(".sr-only").textContent = words.article[badge.dataset.articleLanguage];
-      badge.lang = lang;
-    }
-  }
-
-  function refreshBlogLanguage() {
-    document.querySelectorAll('.sync-card[data-platform="Medium"]').forEach(localize);
+    clock.textContent = time ? fmtDT(new Date(Number(time.dataset.ts))) : clock.dataset.fallback || words.unavailable;
+    if (time) time.textContent = relTime(new Date(Number(time.dataset.ts)));
   }
 
   function httpsUrl(value) {
@@ -167,10 +139,8 @@
       result.id = id + "-result";
       trigger.setAttribute("aria-describedby", result.id + " " + description.id);
     }
-    if (!latest) {
-      localize(card);
-      return;
-    }
+    renderDetails(card);
+    if (!latest) return;
     const link = card.querySelector(".sync-card-entry");
     link.href = latest.url;
     link.querySelector(".sync-card-title").textContent = latest.title;
@@ -178,11 +148,11 @@
       const badge = card.querySelector(".sync-card-language");
       badge.querySelector('[aria-hidden="true"]').textContent = latest.lang.toUpperCase();
       badge.dataset.articleLanguage = latest.lang;
-      badge.hidden = false;
+      badge.querySelector(".sr-only").textContent = words.article[latest.lang];
+      updateArticleBadge(badge);
       link.lang = latest.lang;
       link.setAttribute("hreflang", latest.lang);
     }
-    localize(card);
     if (source === "GitHub") {
       const folder = link.querySelector(".repo-folder");
       folder.hidden = false;
@@ -218,9 +188,8 @@
     fmtDT, relTime, snapshotDate,
     populate,
     setBlogLanguage(value) {
-      blogLanguage = value === "tr" || value === "en" ? value : "all";
-      refreshBlogLanguage();
+      articleLanguageFilter = value === "tr" || value === "en" ? value : "all";
+      document.querySelectorAll('.sync-card[data-platform="Medium"] .sync-card-language').forEach(updateArticleBadge);
     },
   };
-  window.addEventListener("languagechange", refreshBlogLanguage);
 })();

@@ -77,7 +77,7 @@ once that record is released. Legacy or inconsistent metadata yields **Status Un
 Valid timestamps retain their relative age and Istanbul time. Tests cover
 missing dates, opening details without a sync request, larger text and access
 to the last link in a short viewport. GitHub details always use English.
-Only Medium follows the Blog language filter and the browser locale under All.
+Medium details also use English. All, TR and EN filter the articles. The latest article keeps its language badge under All or a different language filter.
 
 `R-PANEL-01–07` validates fixed title/control geometry while the named content region scrolls with real wheel/touch events; one vertical owner, reachable last content, category/language reset with retained focus, repeated selection and horizontal-scroll independence, paging keys, inert/history/menu behavior, loading/empty/rapid-result states and print overflow release. Responsive checks cover 320/390/768/1440px, short landscape and 200% desktop reflow emulated with a 720×450 CSS viewport at device scale 2. This is browser emulation, not physical hardware or a native browser-menu zoom measurement. All/Summary keep separate semantics even when both resolve to scroll position zero. The visible helper label was removed; navigation retains its accessible name. PANEL-07 covers the Contact title/description row, natural short-screen scrolling, fully reachable last link, keyboard paging, route/history resets and print overflow release; Contact is now the fourth panel page.
 
@@ -220,8 +220,7 @@ birlikte PR’a ekler. Bu kayıt yayımlandığında **Sync Failed** görünür.
 tutarsız kayıtta gösterge **Status Unknown** olur. Testler geçerli
 tarihin ve İstanbul saatinin korunmasını, eksik tarihi, yeni istek olmadan
 detayların açılmasını, büyütülmüş metni ve kısa ekranda son bağlantıya erişimi
-kapsar. GitHub detayları her zaman İngilizcedir. Blog dil seçimi ve All
-seçiliyken tarayıcı dili yalnızca Medium kartını etkiler.
+kapsar. GitHub detayları her zaman İngilizcedir. Medium ayrıntıları da İngilizcedir. TR/EN filtrelerinde son yazının dili seçimle eşleşiyorsa rozeti gizlenir. All seçiminde yazının dili gösterilir.
 
 `R-PANEL-01–07`, gerçek tekerlek/dokunma olaylarıyla içerik kayarken sabit başlık/kontrol geometrisini sınar: tek dikey sahip, son içeriğe erişim, odağı koruyan kategori/dil sıfırlaması, tekrarlı seçim ve yatay kaydırma bağımsızlığı, sayfalama tuşları, inert/geçmiş/menü, yükleme/boş/hızlı sonuç durumları ve yazdırmada taşma kısıtlarının kaldırılması. 320/390/768/1440px, kısa yatay ekran ve ölçek 2 ile 720×450 CSS viewport üzerinden %200 masaüstü yeniden akış emülasyonu kapsanır. Bu, fiziksel cihaz veya tarayıcı menüsünden gerçek zoom ölçümü değildir. All/Summary, kaydırma konumları sıfır olsa da ayrı anlamlarını korur. Görünür yardımcı etiket kaldırılmış, erişilebilir gezinme adı korunmuştur. PANEL-07, dördüncü panel sayfası olan Contact için başlık/açıklama satırını, kısa ekranda doğal kaydırmayı, son bağlantıya tam erişimi, klavye sayfalamayı, rota/geçmiş sıfırlamasını ve yazdırma taşmasını doğrular.
 
@@ -309,4 +308,4 @@ and deterministic rerun tests do not establish those manual results.
 
 R-UI-COPY-01 and R-SYNC-UI-01 through 06 cover authored labels, published evidence, time and localized disclosure behavior. Use the [style guide checklist](docs/design/ui-content-style-guide.md#review-checklist--inceleme-listesi) for contextual grammar and external names. Record manual findings separately from test results.
 
-Dilbilgisi ve terim seçimi kılavuzla incelenir. Testler kaynak etiketlerini, erişilebilir adları ve yayımlanmış durumları doğrular. Medium dil seçimini izler. Projects İngilizce kalır.
+Dilbilgisi ve terim seçimi kılavuzla incelenir. Testler kaynak etiketlerini, erişilebilir adları ve yayımlanmış durumları doğrular. Medium ve GitHub ayrıntıları tüm filtrelerde İngilizce kalır.

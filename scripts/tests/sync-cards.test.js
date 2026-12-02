@@ -135,3 +135,21 @@ test('R-SYNC-UI-01: both catalogs distinguish an unreadable snapshot, saved cont
     }
   }
 });
+
+test('R-SYNC-UI-06: the latest article honors a filter selected before the snapshot arrives', () => {
+  for (const language of ['tr', 'en']) {
+    const { win, window, document } = browser(template);
+    load('sync-cards.js', { window: win, document, navigator: { language: 'tr-TR' }, URL, Image: window.Image });
+    win.PortfolioSyncCards.setBlogLanguage(language);
+    const card = document.querySelector('.sync-card');
+    win.PortfolioSyncCards.populate(card, 'badge', 'Medium', '', [
+      { title: 'SLA', url: 'https://medium.com/@fixture/sla', date: '2026-12-02', lang: language }
+    ]);
+    const badge = card.querySelector('.sync-card-language');
+    assert.equal(card.lang, 'en');
+    assert.equal(badge.hidden, true);
+    win.PortfolioSyncCards.setBlogLanguage('all');
+    assert.equal(badge.hidden, false);
+    assert.equal(card.querySelector('.sync-card-entry').getAttribute('hreflang'), language);
+  }
+});
