@@ -190,3 +190,42 @@ test('R-RESUME-EXPERTISE-01 | the mobile role title stays above every field as t
     }
   }
 });
+
+test('R-RESUME-EXPERTISE-02 | the diagram follows the visible mobile navigation center and retains desktop end alignment', async ({ page }) => {
+  await open(page, 'resume');
+  await page.evaluate(() => document.fonts.ready);
+  const panel = page.locator('[data-id="resume"] .page-controls-panel');
+  for (const width of [320, 360, 375, 390, 414, 480, 768, 991, 992, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await panel.evaluate(el => {
+      const diagram = el.querySelector('.resume-expertise');
+      const nav = el.querySelector('.resume-navigation .category-filter-bar');
+      const byline = el.querySelector('.resume-byline').getBoundingClientRect();
+      const bounds = diagram.getBoundingClientRect();
+      const viewport = nav.getBoundingClientRect();
+      const fields = [...diagram.querySelectorAll('.expertise-fields > li')].map(item => {
+        const text = document.createRange();
+        text.selectNodeContents(item);
+        return text.getBoundingClientRect();
+      });
+      nav.scrollLeft = nav.scrollWidth;
+      const scrollOffset = nav.scrollLeft;
+      const afterScroll = diagram.getBoundingClientRect();
+      nav.scrollLeft = 0;
+      return {
+        centerDifference: Math.abs((bounds.left + bounds.right - viewport.left - viewport.right) / 2),
+        endDifference: Math.abs(bounds.right - byline.right),
+        overlaps: fields.some((field, index) => field.left < bounds.left - 1 || field.right > bounds.right + 1 ||
+          (index > 0 && fields[index - 1].right > field.left + 1 && fields[index - 1].bottom > field.top + 1)),
+        pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        scrollable: nav.scrollWidth > nav.clientWidth + 1,
+        scrollOffset, movement: Math.abs(bounds.x - afterScroll.x)
+      };
+    });
+    expect(width < 992 ? layout.centerDifference : layout.endDifference, `alignment at ${width}px`).toBeLessThanOrEqual(1);
+    expect(layout.overlaps, `field bounds at ${width}px`).toBe(false);
+    expect(layout.pageOverflow).toBeLessThanOrEqual(1);
+    if (layout.scrollable) expect(layout.scrollOffset).toBeGreaterThan(0);
+    expect(layout.movement).toBeLessThanOrEqual(1);
+  }
+});
