@@ -4,7 +4,7 @@
 > `scripts/tests/rtm.test.js` fails when this file is stale. Direction covered here: **requirement id -> verifying test**.
 > Not covered: business objective -> requirement (see `docs/business-analysis/`) and requirement -> source code.
 
-**326 requirement ids, 384 test titles, 66 areas.**
+**327 requirement ids, 385 test titles, 67 areas.**
 
 | Area | Ids |
 |---|---|
@@ -57,6 +57,7 @@
 | R-PROGRESS | 6 |
 | R-RELEASE | 4 |
 | R-RESUME | 15 |
+| R-RESUME-EXPERTISE | 1 |
 | R-RESUME-NAV | 7 |
 | R-SCROLLBAR | 5 |
 | R-SHELL | 5 |
@@ -318,6 +319,7 @@
 | R-RESUME-13 | Given the PDF action, when activated, then a real PDF navigation is requested and Resume remains open | Browser (Playwright) | `tests/browser/resume-disclosures.spec.mjs` |
 | R-RESUME-14 | Given the short TÜBİTAK tool list, then its heading shares the other tool headings typography without adding a disclosure | Browser (Playwright) | `tests/browser/resume-disclosures.spec.mjs` |
 | R-RESUME-15 | Given Resume metadata, then the whole desktop assessment aligns with coursework while smaller layouts retain their flow | Browser (Playwright) | `tests/browser/resume-disclosures.spec.mjs` |
+| R-RESUME-EXPERTISE-01 | the mobile role title stays above every field as text grows | Browser (Playwright) | `tests/browser/resume-expertise.spec.mjs` |
 | R-RESUME-NAV-01 | Given a direct visit or reload, then All is the only initial selection and all ten destinations retain their full content without a visible helper label | Browser (Playwright) | `tests/browser/resume-navigation.spec.mjs` |
 | R-RESUME-NAV-02 | When every destination is activated, then its geometry is correct, URL/history stay stable and no sections or disclosures are filtered | Browser (Playwright) | `tests/browser/resume-navigation.spec.mjs` |
 | R-RESUME-NAV-03 | Given keyboard navigation, then focused items reveal horizontally without moving vertically and Enter/Space focus the actual target | Browser (Playwright) | `tests/browser/resume-navigation.spec.mjs` |

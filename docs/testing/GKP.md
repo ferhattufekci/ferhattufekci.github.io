@@ -86,6 +86,7 @@ Kapsam sütunundaki **Designed** yalnızca manuel tasarım bağlantısı olduğu
 | R-THEME-04 | Kontroller eşleşir; seçim yenilemede kalır | S-3 | GKP-005 | theme.test.js, portfolio.spec.mjs; durum | Orta | Designed | Derived / Pending Validation |
 | R-ICON-01 | Pointer bırakınca basılı görünüm biter; klavye odağı görünür | S-3 | GKP-007 | button-states.spec.mjs; girdi/erişilebilirlik | Yüksek | Designed | Hover yalnız gerçek hover cihazında |
 | R-ICON-02 | Menü kapatma yöntemi odağı doğru yerde bırakır | S-2 | GKP-007 | button-states.spec.mjs; durum | Yüksek | Designed | Escape odağı geri getirir |
+| R-RESUME-EXPERTISE-01 | Dar ekranda rol başlığı ve üç uzmanlık alanı ayrı satırlarda okunabilir | S-1 | GKP-041 | resume-expertise.spec.mjs | Yüksek | Designed | Mobil metin büyütme |
 | R-RESUME-01 | Resume içeriği ve görsel okuma sırası korunur | S-1 | GKP-008, GKP-010 | resume-disclosures.test.js/spec.mjs; içerik | Yüksek | Designed | 8 başlık ve PDF eylemi = 9 parça |
 | R-RESUME-02 | Üç okulun 37/11/16 derslik tek düz listesi vardır | S-1 | GKP-009 | resume-disclosures.test.js; veri bütünlüğü | Yüksek | Designed | 37 kullanıcı onaylı; kategorileştirme yok |
 | R-RESUME-03 | Beş işte ilk üç katkı görünür; uzun katkı/araçlar bağımsız açılır | S-1 | GKP-010 | resume-disclosures.test.js/spec.mjs; durum | Yüksek | Designed | Engineering Contributions ayrıca görünür |
@@ -851,6 +852,7 @@ Her vakanın adı, amacı, tekniği, önceliği ve otomasyon ilişkisi başlıkt
 | Summary | Tam metin | 3 | Summary'yi aç. | Akademik geçmiş "Since 2011" paragrafından önce ve aynı tipografide gelir. | — | Not Run | R-RESUME-12 | ÖK-1, ÖK-2 | TD-1 | — |
 | Kişilik değerlendirmesi | Hizalama | 4 | Masaüstünde ve dar ekranda Personality Assessment bölümünü incele. | Masaüstünde ders bilgisiyle hizalı; küçük ekranlarda akış korunur. | — | Not Run | R-RESUME-15 | ÖK-1, ÖK-2 | TD-1 | — |
 | Açılım düğmeleri | Erişilebilir ad | 5 | Ekran okuyucu veya erişilebilirlik ağacıyla her Show More düğmesini incele. | Her düğmenin sayısı doğru, adı benzersiz ve bağlamlıdır; klavye durumu yereldir. | — | Not Run | R-DISCLOSURE-03 | ÖK-1, ÖK-2 | TD-1 | Ekran okuyucu ayrı konfigürasyon ister |
+| Mobil uzmanlık başlığı | Metin büyütme | 6 | iOS Brave ile Resume sayfasını varsayılan ve büyütülmüş yazıyla aç. | Computer Engineer ile üç uzmanlık etiketinin metinleri kesişmez. Bilgi düğmesi erişilebilir kalır. | — | Not Run | R-RESUME-EXPERTISE-01 | ÖK-1, ÖK-2 | 375–430 px, iki tema | Fiziksel cihaz sonucunu emülasyondan ayrı kaydet. |
 
 ### GKP-042 — Resume bölüm gezinmesi
 

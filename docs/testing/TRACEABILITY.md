@@ -4,8 +4,8 @@
 > [GKP.md](GKP.md). Do not edit by hand; `scripts/tests/traceability.test.js` fails when this file is stale.
 > Each CI build regenerates it with that build's browser results (job summary and `merged-browser-report`).
 
-**326 requirement ids carried by automated tests; 323 (99.1%) also have a manual procedure step.**
-**48 procedure cases; steps: Not Run 202.**
+**327 requirement ids carried by automated tests; 324 (99.1%) also have a manual procedure step.**
+**48 procedure cases; steps: Not Run 203.**
 
 A manual step result is recorded in GKP.md by the person who executes it; an automated pass never marks a manual step Pass.
 
@@ -254,6 +254,7 @@ A manual step result is recorded in GKP.md by the person who executes it; an aut
 | R-RESUME-13 | resume-disclosures.spec.mjs | GKP-012, GKP-028 | Not Run 4 |
 | R-RESUME-14 | resume-disclosures.spec.mjs | GKP-010 | Not Run 1 |
 | R-RESUME-15 | resume-disclosures.spec.mjs | GKP-041 | Not Run 1 |
+| R-RESUME-EXPERTISE-01 | resume-expertise.spec.mjs | GKP-041 | Not Run 1 |
 | R-RESUME-NAV-01 | resume-navigation.spec.mjs | GKP-042 | Not Run 1 |
 | R-RESUME-NAV-02 | resume-navigation.spec.mjs | GKP-042 | Not Run 1 |
 | R-RESUME-NAV-03 | resume-navigation.spec.mjs | GKP-042 | Not Run 1 |
@@ -384,7 +385,7 @@ A manual step result is recorded in GKP.md by the person who executes it; an aut
 | GKP-038 | Klavye erişilebilirliği | R-KEYBOARD-01, R-KEYBOARD-02, R-KEYBOARD-03, R-KEYBOARD-04, R-KEYBOARD-05, R-KEYBOARD-06, R-KEYBOARD-07, R-KEYBOARD-08 | Not Run 7 |
 | GKP-039 | Sayfa geçişleri ve hareket tercihleri | R-FOCUS-09, R-FOCUS-10, R-FOCUS-11, R-MOTION-01, R-MOTION-02, R-MOTION-03, R-MOTION-04, R-MOTION-05, R-MOTION-06, R-MOTION-07, R-NAV-07 | Not Run 7 |
 | GKP-040 | Sabit kontrol paneli ve içerik kaydırma | R-PANEL-01, R-PANEL-02, R-PANEL-03, R-PANEL-04, R-PANEL-05, R-PANEL-06, R-PANEL-07 | Not Run 7 |
-| GKP-041 | Resume içerik düzeni ve açılımlar | R-DISCLOSURE-03, R-RESUME-06, R-RESUME-08, R-RESUME-12, R-RESUME-15 | Not Run 5 |
+| GKP-041 | Resume içerik düzeni ve açılımlar | R-DISCLOSURE-03, R-RESUME-06, R-RESUME-08, R-RESUME-12, R-RESUME-15, R-RESUME-EXPERTISE-01 | Not Run 6 |
 | GKP-042 | Resume bölüm gezinmesi | R-RESUME-NAV-01, R-RESUME-NAV-02, R-RESUME-NAV-03, R-RESUME-NAV-04, R-RESUME-NAV-05, R-RESUME-NAV-06, R-RESUME-NAV-07 | Not Run 7 |
 | GKP-043 | Scrollbar ve reklam alanının kaydırmaya etkisi | R-AD-EMPTY-01, R-AD-SCROLL-01, R-AD-WIDTH-01, R-SCROLLBAR-01, R-SCROLLBAR-02, R-SCROLLBAR-03, R-SCROLLBAR-04, R-SCROLLBAR-05 | Not Run 7 |
 | GKP-044 | Statik 404 ve güven sayfası gezinmesi | R-SHELL-01, R-SHELL-05, R-TRUST-01, R-TRUST-02, R-TRUST-05 | Not Run 4 |

@@ -164,3 +164,29 @@ for (const [id, label, description] of [
     }
   });
 }
+
+test('R-RESUME-EXPERTISE-01 | the mobile role title stays above every field as text grows', async ({ page }) => {
+  await open(page, 'resume');
+  await page.evaluate(() => document.fonts.ready);
+  const strip = page.locator('.resume-expertise');
+  for (const width of [375, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const scale of ['100%', '160%']) {
+      await page.evaluate(value => {
+        document.documentElement.style.setProperty('-webkit-text-size-adjust', value);
+        document.documentElement.style.setProperty('text-size-adjust', value);
+      }, scale);
+      const gap = await strip.evaluate(el => {
+        const title = document.createRange();
+        title.selectNodeContents(el.querySelector('.expertise-role'));
+        const fieldTops = [...el.querySelectorAll('.expertise-first-word')].map(word => {
+          const label = document.createRange();
+          label.selectNodeContents(word);
+          return label.getBoundingClientRect().top;
+        });
+        return Math.min(...fieldTops) - title.getBoundingClientRect().bottom;
+      });
+      expect(gap, `role-to-field clearance at ${width}px with ${scale} text`).toBeGreaterThanOrEqual(2);
+    }
+  }
+});
