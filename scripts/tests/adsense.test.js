@@ -18,14 +18,18 @@ test('R-AD-02 | AC-13/15 | Declared units retain the per-page request formats an
   for (const page of ['projects', 'blog']) {
     const slot = document.querySelector(`.ad-slot-${page}`);
     assert.ok(slot.classList.contains('js-adsense'));
-    // Deferred templates are permitted to prevent the global queue selecting
-    // an inactive unit. Validate authored configuration in either location.
-    const ins = slot.querySelector('ins.adsbygoogle') || slot.querySelector('template')?.content.querySelector('ins.adsbygoogle');
-    assert.ok(ins, `${page}: authored unit exists`);
-    const unit = facts.units[page];
-    for (const [attribute, value] of Object.entries({ 'data-ad-client': facts.publisher,
-      'data-ad-slot': unit.slot, 'data-ad-format': unit.format, 'data-ad-layout': unit.layout,
-      'data-ad-layout-key': unit.layoutKey, 'data-full-width-responsive': unit.fullWidth })) assert.equal(ins.getAttribute(attribute), value, `${page}: ${attribute}`);
+    const config = require('../../js/adsense-config.js');
+    assert.equal(slot.dataset.adUnit, page);
+    assert.equal(slot.querySelector('ins'), null);
+    const spec = config[page], unit = facts.units[page];
+    assert.equal(spec.unit.client, config.publisher);
+    assert.equal(config.publisher, facts.publisher);
+    assert.deepEqual([spec.unit.slot, spec.unit.format, spec.unit.layout ?? null, spec.unit.layoutKey ?? null,
+      spec.unit.fullWidth ?? null], [unit.slot, unit.format, unit.layout, unit.layoutKey, unit.fullWidth]);
+    assert.equal(spec.minimumWidth, 250);
+    assert.equal(document.querySelectorAll('script[src*="pagead/js/adsbygoogle.js"]').length, 1);
+    assert.match(document.querySelector('script[src*="pagead/js/adsbygoogle.js"]').src, new RegExp(facts.publisher));
+
   }
   assert.equal(document.querySelector('amp-auto-ads'), null);
   assert.equal(document.querySelector('script[custom-element="amp-auto-ads"]'), null);

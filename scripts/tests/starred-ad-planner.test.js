@@ -51,7 +51,7 @@ test('SM-03/05/10 | Failed or unfilled reservations continue consuming the docum
 
 test('SM-12/14/15 | Production feed ads use the supplied In-feed unit and retain the approved spacing and quota', () => {
   const { starred } = require('../../js/adsense-config.js');
-  assert.equal(starred.enabled, true); assert.deepEqual(starred.unit, facts.productionUnit);
+  assert.equal(starred.enabled, false); assert.deepEqual(starred.unit, facts.productionUnit);
   assert.notEqual(starred.unit.slot, '2029775306', 'The static unit is not repurposed');
   for (const [key, value] of Object.entries(facts.policy)) assert.equal(starred[key], value);
 });

@@ -200,6 +200,7 @@ async function run() {
       languages,
       stars:       r.stargazers_count ?? 0,
       forks:       r.forks_count,
+      fork:        r.fork,
       topics,
       pinned,
       category:    cat,

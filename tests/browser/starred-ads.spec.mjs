@@ -17,7 +17,7 @@ async function expand(page, expected) {
 }
 
 test('SM-01/02/03/06/14 | Actual 20/40/60/80/100/140-card progression reserves at most two independent placements', async ({ page }) => {
-  await open(page, 140, { dynamic: null });
+  await open(page, 140, { dynamic: { ...dynamic, unit: facts.productionUnit } });
   for (const [total, count] of [[20,0],[40,0],[60,1],[80,1],[100,2],[120,2],[140,2]]) {
     if (total > 20) await expand(page, total);
     await expect(placements(page)).toHaveCount(count);
@@ -180,4 +180,12 @@ test('SM-10/12 | A late no-fill above the reader preserves the real repository a
   await expect.poll(async () => (await geometry(ad)).height).toBe(0);
   await expect.poll(async () => Math.abs(await top() - before)).toBeLessThanOrEqual(1);
   await info.attach('dynamic-reading-anchor', { body: JSON.stringify({ before, after: await top() }), contentType: 'application/json' });
+});
+
+test('SM-01 | Production leaves all 188 third-party bookmarks accessible without new ad requests', async ({ page }) => {
+  await open(page, 188, { dynamic: null });
+  for (const total of [40,60,80,100,120,140,160,180,188]) await expand(page, total);
+  expect(await requestKeys(page)).toEqual([]);
+  await expect(placements(page)).toHaveCount(0);
+  await expect(more(page)).toBeHidden();
 });
