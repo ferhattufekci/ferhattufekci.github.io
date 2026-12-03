@@ -12,6 +12,38 @@
     if (!page || !page.classList.contains('pt-page-current') || page.hasAttribute('inert')) return;
     get(page).scrollTo({ top: 0, behavior: 'instant' });
   }
+  function alignExpertise(doc, win) {
+    var diagram = doc.querySelector('.resume-expertise');
+    if (!diagram || !win.ResizeObserver) return;
+    var first = diagram.querySelector('.expertise-label');
+    var labels = diagram.querySelectorAll('.expertise-term, .expertise-label');
+    var icon = diagram.querySelector('.info-tooltip-button i');
+    var range = doc.createRange();
+    function align() {
+      var viewport = diagram.getBoundingClientRect();
+      if (!viewport.width) return;
+      var glyph = icon.getBoundingClientRect();
+      var left = glyph.left, right = glyph.right;
+      labels.forEach(function (label) {
+        range.selectNodeContents(label);
+        var rect = range.getBoundingClientRect();
+        left = Math.min(left, rect.left);
+        right = Math.max(right, rect.right);
+      });
+      // Measure from the original track, so repeated font or resize notifications are idempotent.
+      var applied = first.getBoundingClientRect().left - first.parentElement.getBoundingClientRect().left;
+      var offset = applied + (viewport.left + viewport.right - left - right) / 2;
+      diagram.style.setProperty('--expertise-inline-offset', offset + 'px');
+    }
+    var observer = new win.ResizeObserver(align);
+    observer.observe(diagram);
+    observer.observe(diagram.parentElement);
+    if (doc.fonts) doc.fonts.addEventListener('loadingdone', align);
+    return function () {
+      observer.disconnect();
+      if (doc.fonts) doc.fonts.removeEventListener('loadingdone', align);
+    };
+  }
   function init(doc, win) {
     if (instances.has(doc)) return instances.get(doc);
     // Even inactive pages participate in layout. Observe intrinsic row contents,
@@ -32,6 +64,7 @@
     }
     var descriptions = matchRow('.page-controls-panel .section-description', '--panel-description-size');
     var navRows = matchRow('.page-controls-panel .category-filter-scroll', '--panel-nav-row-size');
+    var stopAlignment = alignExpertise(doc, win);
     function keydown(event) {
       var panel = event.target;
       // Scope keyboard paging to the region itself. A native PageUp animation
@@ -46,6 +79,7 @@
         behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
     function destroy() {
+      if (stopAlignment) stopAlignment();
       if (descriptions) descriptions.disconnect();
       if (navRows) navRows.disconnect();
       doc.removeEventListener('keydown', keydown);

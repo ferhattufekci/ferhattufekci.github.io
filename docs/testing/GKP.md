@@ -854,7 +854,7 @@ Her vakanın adı, amacı, tekniği, önceliği ve otomasyon ilişkisi başlıkt
 | Kişilik değerlendirmesi | Hizalama | 4 | Masaüstünde ve dar ekranda Personality Assessment bölümünü incele. | Masaüstünde ders bilgisiyle hizalı; küçük ekranlarda akış korunur. | — | Not Run | R-RESUME-15 | ÖK-1, ÖK-2 | TD-1 | — |
 | Açılım düğmeleri | Erişilebilir ad | 5 | Ekran okuyucu veya erişilebilirlik ağacıyla her Show More düğmesini incele. | Her düğmenin sayısı doğru, adı benzersiz ve bağlamlıdır; klavye durumu yereldir. | — | Not Run | R-DISCLOSURE-03 | ÖK-1, ÖK-2 | TD-1 | Ekran okuyucu ayrı konfigürasyon ister |
 | Mobil uzmanlık başlığı | Metin büyütme | 6 | iOS Brave ile Resume sayfasını varsayılan ve büyütülmüş yazıyla aç. | Computer Engineer ile üç uzmanlık etiketinin metinleri kesişmez. Bilgi düğmesi erişilebilir kalır. | — | Not Run | R-RESUME-EXPERTISE-01 | ÖK-1, ÖK-2 | 375–430 px, iki tema | Fiziksel cihaz sonucunu emülasyondan ayrı kaydet. |
-| Diyagram hizası | Ekran genişliği | 7 | Dar görünümde gezinme çubuğunu yatay kaydır, sonra masaüstüne genişlet. | Diyagram mobil ve tablette görünür çubuğun merkezinde sabit kalır. Masaüstünde sağ kenara hizalanır. | — | Not Run | R-RESUME-EXPERTISE-02 | ÖK-1, ÖK-2 | 320–1920 CSS piksel, iki tema | Eşik 992 CSS piksel. |
+| Diyagram hizası | Ekran genişliği | 7 | Dar görünümde gezinme çubuğunu yatay kaydır, sonra masaüstüne genişlet. | Mobil ve tablette başlık, ikon ve uzmanlık metinlerinin dış uçları görünür çubuğun merkezine en fazla 1 CSS piksel farkla hizalanır ve kaydırırken sabit kalır. Masaüstünde sağ kenara hizalanır. | — | Not Run | R-RESUME-EXPERTISE-02 | ÖK-1, ÖK-2 | 320–1920 CSS piksel, iki tema | Eşik 992 CSS piksel. |
 
 ### GKP-042 — Resume bölüm gezinmesi
 

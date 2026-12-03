@@ -137,6 +137,11 @@
     --wire-top: 1.35em;
     --turn-rise: .1em;
   }
+  /* Move heading and wires together when wrapping leaves unused space in the last track. */
+  .expertise-anchor, .expertise-fields > li::before, .expertise-software::after {
+    translate: var(--expertise-inline-offset, 0px) 0;
+  }
+  .expertise-label { position: relative; inset-inline-start: var(--expertise-inline-offset, 0px); }
   .expertise-fields > li { line-height: 1.3; }
 }
 /* Size the two-line heading from its text before laying out the hats. */
