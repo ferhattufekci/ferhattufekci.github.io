@@ -4,7 +4,7 @@
 > `scripts/tests/rtm.test.js` fails when this file is stale. Direction covered here: **requirement id -> verifying test**.
 > Not covered: business objective -> requirement (see `docs/business-analysis/`) and requirement -> source code.
 
-**328 requirement ids, 386 test titles, 67 areas.**
+**329 requirement ids, 387 test titles, 67 areas.**
 
 | Area | Ids |
 |---|---|
@@ -61,7 +61,7 @@
 | R-RESUME-NAV | 7 |
 | R-SCROLLBAR | 5 |
 | R-SHELL | 5 |
-| R-SYNC-UI | 6 |
+| R-SYNC-UI | 7 |
 | R-THEME | 4 |
 | R-TIP | 5 |
 | R-TRUST | 5 |
@@ -344,6 +344,7 @@
 | R-SYNC-UI-04 | status and details remain readable with larger text and keyboard focus | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
 | R-SYNC-UI-05 | the card fits a short viewport and its last link is reachable | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
 | R-SYNC-UI-06 | the Blog language filter preserves the English details and preserves both catalog links | Browser (Playwright), Unit/contract (node:test) | `tests/browser/inline-script-contract.spec.mjs`<br>`tests/browser/sync-status.spec.mjs`<br>`scripts/tests/sync-cards.test.js` |
+| R-SYNC-UI-07 | both badges keep compact spacing independent of the rendered age | Browser (Playwright) | `tests/browser/sync-status.spec.mjs` |
 | R-THEME-01 | theme boot replacement is explicit and fails loudly on damaged markers | Unit/contract (node:test) | `scripts/tests/agent-documents.test.js`<br>`scripts/tests/theme.test.js` |
 | R-THEME-02 | Given corrupt stored preferences, when loading, then OS preference remains usable | Browser (Playwright), Unit/contract (node:test) | `tests/browser/portfolio.spec.mjs`<br>`scripts/tests/theme.test.js` |
 | R-THEME-03 | blocked storage does not prevent the initial theme being applied | Unit/contract (node:test) | `scripts/tests/theme.test.js` |

@@ -231,3 +231,82 @@ test('R-SYNC-UI-02 | a missing repository record leaves the available repository
   await host.getByRole('button').click();
   await expect(host.locator('.sync-card-title')).toHaveText('Example-API');
 });
+
+const badgeAges = [
+  [0, 'Just now'], [5, '5 minutes ago'], [1200, '20 hours ago'], [1440, '1 day ago'], [43200, '3 Nov 2026']
+];
+
+function measureBadgeAges(host, { ages, source }) {
+  function measureBadge() {
+    const trigger = host.querySelector('button');
+    const bounds = trigger.getBoundingClientRect();
+    function content(part) {
+      const element = trigger.querySelector('.sync-badge-' + part);
+      if (element.tagName === 'I') return element.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getBoundingClientRect();
+    }
+    const [icon, source, status, chevron, time] = ['icon', 'source', 'status', 'chevron', 'time'].map(content);
+    const clock = trigger.querySelector('time');
+    const gap = clock.getBoundingClientRect().top - trigger.querySelector('.sync-badge-status').getBoundingClientRect().bottom;
+    const middle = rect => (rect.top + rect.bottom) / 2;
+    return {
+      text: clock.textContent,
+      gaps: [source.left - icon.right, status.left - source.right, chevron.left - status.right],
+      centerError: Math.abs(time.left + time.right - bounds.left - bounds.right) / 2,
+      rowGap: gap,
+      firstRowAligned: [icon, source, chevron].every(rect => Math.abs(middle(rect) - middle(status)) <= 1),
+      inlineTime: Math.abs(middle(time) - middle(status)) <= 1 && time.left > status.right && time.right < chevron.left,
+      separator: parseFloat(getComputedStyle(clock).borderInlineStartWidth),
+      fits: [icon, source, status, chevron, time].every(rect =>
+        rect.left >= bounds.left && rect.right <= bounds.right && rect.top >= bounds.top && rect.bottom <= bounds.bottom),
+      pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+    };
+  }
+  return ages.map(([minutes]) => {
+    const stamp = new Date(Date.now() - minutes * 60000).toISOString();
+    window.renderSyncBadge(host.id, source, stamp, [], {
+      lastUpdated: stamp, counts: { total: 0 }, lastAttempt: { completedAt: stamp, status: 'success' }
+    });
+    return measureBadge();
+  });
+}
+
+test('R-SYNC-UI-07 | both badges keep compact spacing independent of the rendered age', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-03T12:00:00Z'));
+  for (const [route, id, source] of [['projects', 'proj-updated', 'GitHub'], ['blog', 'blog-updated', 'Medium']]) {
+    await page.goto('/#' + route);
+    const host = page.locator('#' + id);
+    await expect(host.getByRole('button')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 335, 336, 337, 360, 375, 390, 414, 479, 480, 481, 767, 768, 769, 991, 992, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const layouts = await host.evaluate(measureBadgeAges, { ages: badgeAges, source });
+      for (const [index, layout] of layouts.entries()) {
+        const text = badgeAges[index][1];
+        expect(layout.text).toBe(text);
+        const sample = source + ' · ' + text + ' · ' + width + 'px';
+        expect(layout.fits && layout.firstRowAligned, sample).toBe(true);
+        expect(layout.pageOverflow, sample).toBeLessThanOrEqual(1);
+        if (width <= 480) {
+          for (const gap of layout.gaps) {
+            expect(gap, sample).toBeGreaterThanOrEqual(4);
+            expect(gap, sample).toBeLessThanOrEqual(6);
+          }
+          expect(layout.rowGap, sample).toBeGreaterThanOrEqual(3);
+          expect(layout.rowGap, sample).toBeLessThanOrEqual(4);
+          expect(layout.centerError, sample).toBeLessThanOrEqual(1);
+          expect(layout.separator, sample).toBe(0);
+        } else {
+          expect(layout.inlineTime, sample).toBe(true);
+          expect(layout.separator, sample).toBe(1);
+        }
+      }
+    }
+    // The toolbar can also be narrow inside an otherwise wide page.
+    await host.evaluate(element => { element.parentElement.style.inlineSize = '320px'; });
+    const [narrow] = await host.evaluate(measureBadgeAges, { ages: [[5]], source });
+    expect(narrow.rowGap).toBeGreaterThanOrEqual(3);
+  }
+});

@@ -398,6 +398,7 @@ Kapsam sütunundaki **Designed** yalnızca manuel tasarım bağlantısı olduğu
 | R-SYNC-UI-04 | Odak, taşma ve kontrast | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
 | R-SYNC-UI-05 | Dar yükseklikte klavye erişimi | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
 | R-SYNC-UI-06 | Dil ve zaman politikası | Arayüz | GKP-048 | sync-status.spec.mjs ve sync-cards.test.js | Yüksek | Designed | Derived / Pending Validation |
+| R-SYNC-UI-07 | Dar alanda iki bağımsız rozet satırı | Arayüz | GKP-048 | sync-status.spec.mjs | Orta | Designed | Süre ve ekran genişliği matrisi |
 
 ## TEST DURUMLARI
 
@@ -942,6 +943,7 @@ Her vakanın adı, amacı, tekniği, önceliği ve otomasyon ilişkisi başlıkt
 | İçerik incelemesi | Odak, taşma ve kontrast | 5 | 320 pikselde metni yüzde 200 büyüt. TR yazı filtresini seç ve Tab ile İngilizce hata etiketine ulaş. | Metin sığar, odak görünür, sonuç ve tarih ayrı okunur. | — | Not Run | R-SYNC-UI-04 | ÖK-1, ÖK-2, ÖK-4 | Açık ve koyu tema | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
 | İçerik incelemesi | Dar yükseklikte klavye erişimi | 6 | 568 × 320 görünümde son bağlantıya Tab ile ulaş ve Escape ile kapat. | Bağlantı görünür, kart kapanır, odak tetikleyiciye döner. | — | Not Run | R-SYNC-UI-05 | ÖK-1, ÖK-2, ÖK-4 | Yatay telefon görünümü | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
 | İçerik incelemesi | Dil ve zaman politikası | 7 | Blog dilini değiştir, bir dakika bekle ve Projects ayrıntısını aç. | Medium ve Projects İngilizcedir. Son yazının dili filtreyle eşleştiğinde rozet gizlenir. All seçiminde tekrar görünür. Son güncellemede İstanbul saati görünür. | — | Not Run | R-SYNC-UI-06 | ÖK-1, ÖK-2, ÖK-4 | All, TR ve EN | Yalnızca yerel fixture veya DevTools geçersiz kılması. |
+| İçerik incelemesi | Rozet hizalaması | 8 | Projects ve Blog rozetlerini kısa ve uzun zamanlarla 480 pikselin iki yanında ve dar bir araç çubuğunda incele. | Dar alanda süre altta ortalı, üst satır aralıkları eşit. Geniş alanda zaman ayraçtan sonra ve chevrondan önce görünür. | — | Not Run | R-SYNC-UI-07 | ÖK-1, ÖK-2, ÖK-4 | Açık ve koyu tema | Yalnızca yerel fixture veya DevTools. |
 
 ## Yürütme kaydı ve açıklıklar
 

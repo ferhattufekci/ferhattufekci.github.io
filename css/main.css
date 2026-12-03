@@ -2464,8 +2464,10 @@ button.sync-badge-trigger:is(:hover, :active, [aria-expanded="true"]) {
 }
 .sync-badge-icon.fa-check-circle { color: var(--color-success); }
 .sync-badge-icon.fa-times-circle { color: var(--color-danger); }
-.sync-badge-chevron { font-size: 0.8em; }
-[aria-expanded="true"] > .sync-badge-chevron { transform: rotate(180deg); }
+.sync-controls { container: sync-controls / inline-size; }
+.sync-badge-summary { display: contents; }
+.sync-badge-chevron { font-size: 0.8em; order: 1; }
+.sync-badge-trigger[aria-expanded="true"] .sync-badge-chevron { transform: rotate(180deg); }
 .sync-badge.is-ready {
   opacity: 1;
 }
@@ -4870,21 +4872,28 @@ i.resume-cta__icon {
     padding-inline: 5px;
     gap: 3px;
   }
+}
+
+/* At the existing compact toolbar width, let each line size itself. */
+@container sync-controls (max-width: 30em) {
   button.sync-badge-trigger,
   button.sync-badge-trigger:is(:hover, :focus, :active) {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, auto) auto;
-    gap: 0 0.3em;
+    flex-direction: column;
+    row-gap: .25em;
     padding-inline: 6px;
+  }
+  .sync-badge-summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: inherit;
+    max-inline-size: 100%;
   }
   .sync-badge-status { overflow-wrap: anywhere; }
   .sync-badge-time {
-    grid-column: 2 / 4;
-    grid-row: 2;
     padding: 0;
     border: 0;
   }
-  .sync-badge-chevron { grid-column: 4; grid-row: 1; }
 }
 
 .pt-page[data-id="blog"] .portfolio-page-content,

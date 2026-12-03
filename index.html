@@ -219,7 +219,7 @@
     <link rel="stylesheet" href="css/animate.css?v=2faed2dab1cae781" type="text/css" />
     <link rel="stylesheet" href="css/animations.css?v=d06db7059ec84420" type="text/css" />
     <link rel="stylesheet" href="css/owl.carousel.css?v=67525619190cda63" type="text/css" />
-    <link rel="stylesheet" href="css/main.css?v=65ce937aa2285c34" type="text/css" />
+    <link rel="stylesheet" href="css/main.css?v=da6e0b5721988885" type="text/css" />
     <link rel="stylesheet" href="css/hero-fix.css?v=d08f5613048653d9" type="text/css" />
     <link rel="stylesheet" href="css/dark-theme.css?v=526f6669d94807a0" type="text/css" />
     <link rel="stylesheet" href="css/blog-cards.css?v=26a1c344cd3bce2b" type="text/css" />
@@ -451,12 +451,14 @@
   <body>
     <template id="sync-badge-template">
       <button type="button" class="sync-badge-trigger" aria-expanded="false">
-        <i class="fas sync-badge-icon" aria-hidden="true"></i>
-        <span class="sync-badge-source"></span>
-        <span class="sr-only sync-badge-purpose"></span>
-        <span class="sync-badge-status"></span>
+        <span class="sync-badge-summary">
+          <i class="fas sync-badge-icon" aria-hidden="true"></i>
+          <span class="sync-badge-source"></span>
+          <span class="sr-only sync-badge-purpose"></span>
+          <span class="sync-badge-status"></span>
+          <i class="fas fa-chevron-down sync-badge-chevron" aria-hidden="true"></i>
+        </span>
         <time class="sync-badge-time"></time>
-        <i class="fas fa-chevron-down sync-badge-chevron" aria-hidden="true"></i>
       </button>
       <span class="sync-badge-tip sync-card" tabindex="-1" role="group" aria-label="@ferhattufekci">
         <span class="sync-card-header">
@@ -2496,7 +2498,7 @@
                 <div class="page-controls-panel">
 <div class="section-title-block second-style">
                   <h2 class="section-title">Projects</h2>
-                  <div class="section-description">
+                  <div class="section-description sync-controls">
                     <span id="proj-updated" class="sync-badge"></span>
                   </div>
                 </div>
@@ -3098,7 +3100,7 @@
                 <div class="page-controls-panel">
 <div class="section-title-block second-style">
                   <h2 class="section-title">Blog</h2>
-                  <div class="section-description">
+                  <div class="section-description sync-controls">
                     <span class="blog-lang-toggle" id="blog-lang-toggle">
                       <button
                         class="blt-btn active"
