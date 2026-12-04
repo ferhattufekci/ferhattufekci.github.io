@@ -151,15 +151,6 @@ yeniden yazmadan Projects/Blog içindeki kaydırma alanını korur. `R-AD-SCROLL
 boyutlandırma yan etkisini yeniden üretir ve sağlayıcının farklı dolum durumlarında fare
 tekerleği/dokunma, sabit kontroller ve klavyeyle sayfalamayı kontrol eder.
 
-Starred genişletmesi saf `js/starred-ad-planner.js` dosyasını ve aynı reklam yöneticisini
-kullanır. `js/adsense-config.js`, yapılandırılmış In-feed birimini manuel genişletme için
-etkinleştirir. Statik Projects birimi, hesabın Multiplex slotuyla (`1912820269`, "multiplex
-reklam yatay esnek") `autorelaxed` kullanır: biçim AdSense'teki slotun birim türüyle eşleşmek
-zorundadır ve `2029775306` bir In-article birimidir. Statik Blog birimi, hesabın `2029775306`
-için verdiği In-article kodunu aynen kullanır (`data-ad-layout="in-article"`, `fluid`; In-feed
-niteliği olan layout key yoktur). Bu mevcut statik ayarlar yeni dinamik yerleşimler için
-yeniden kullanılmaz. Elle açılan her 40 benzersiz kart bir yerleşim ayırabilir, belge başına
-en fazla iki yerleşim olur; başarısız veya dolmayan ayırmalar da sayılır. İlk 20 kart,
-filtreler, temalar ve tekrar ziyaretler fırsat oluşturmaz. Değişikliklerden sonra iki reklam
-tarayıcı spec'ini ve iki reklam Node test dosyasını çalıştırın. Sentetik sağlayıcı testleri
-hesap onayını veya gerçek reklam dolumunu kanıtlamaz.
+Blog akışının sonunda 6547040162 In-feed birimi, `-gw-3+1f-3d+2z` anahtarıyla kullanılır. Altı görünür özet ve en az 250 CSS piksel gerekir. Projects bölüm geçişindeki 1912820269 Multiplex birimi için aynı genişlik ürün tercihidir. En az altı görünür açıklama ve aralarında fork olmadığı doğrulanmış açıklamalı bir depo gerekir. Filtreleme kartları değiştirdiğinde reklam düğümü yerinde kalır.
+
+Starred açıklamaları kaynak depolardan gelir. Üretimde bu listede reklam kapalıdır. İsteğe bağlı planlayıcı ve testleri korunur. Mevcut ayarlarla belge başına Blog ve Projects için en fazla birer istek yapılır. Yönetici, önceki isteğin işlenme işaretini bekler. Belirsiz veya sonradan kabul edilebilecek bir isteği tekrarlamaz. Reklamın içeriğini ve boyutunu sağlayıcı yönetir. Yayından önce panelde sertifikalı CMP, Auto ads yoğunluğu, birim önizlemesi ve yayın durumunu doğrulayın.

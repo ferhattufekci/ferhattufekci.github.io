@@ -54,30 +54,8 @@ Resume disclosures use **Show More (+N)** / **Show Less** (Summary has no count)
 
 ## Manual advertising units
 
-`js/adsense.js` owns both Projects and Blog units; `css/adsense.css` owns their
-outer presentation. Only provider `data-ad-status` determines fill. Confirmed
-no-fill and SDK load failures collapse the empty shell; pending and optimized
-responses are retained. Hidden pages do not expose unrequested units to the
-global SDK queue.
-A unit may name its page's loading placeholder in `data-ad-await` (Projects and
-Blog do); it is requested only after that placeholder is hidden, so the one request
-is made against the final content layout instead of the empty loading state
-(`AC-05/13`). Provider creatives are neither clipped nor recolored.
+The configuration in `js/adsense-config.js` supplies the unit and placement rules. Blog has one stable feed footer outside the replaceable card grid. Its In-feed slot is 6547040162 with layout key `-gw-3+1f-3d+2z`. It requires six rendered article summaries. Projects retains Multiplex 1912820269 between repositories and bookmarks. Six visible repository descriptions and at least one described non-fork in that grid are required. Missing fork provenance does not qualify a repository as original. These thresholds are portfolio choices. Both placements use a 250 CSS pixel width floor; Google documents this minimum for In-feed.
 
-The application content grid remains bounded by its containing page even when
-the fluid SDK applies important auto height to that ancestor. This preserves the
-inner Projects/Blog scrollport without rewriting provider styles or creative sizes.
-`R-AD-SCROLL-01` reproduces that external sizing side effect and checks wheel/touch,
-fixed controls and keyboard paging across provider fill states.
+Starred lists upstream descriptions. Production leaves bookmark advertising disabled. The optional, tested planner remains capped at two insertions, with six cards on each side, after user-initiated batches. The initial twenty cards consume no budget. With current settings the document can request at most one Blog and one Projects unit.
 
-Starred expansion uses the pure `js/starred-ad-planner.js` and the same ad owner.
-`js/adsense-config.js` enables the configured In-feed unit for manual expansion.
-Static Projects uses `autorelaxed` with the account's Multiplex slot (`1912820269`, "multiplex reklam yatay esnek"):
-the format must match the slot's unit type in AdSense, and `2029775306` is an In-article unit.
-Static Blog uses the account's In-article code for `2029775306` verbatim
-(`data-ad-layout="in-article"`, `fluid`; no layout key, which is an In-feed attribute). These existing static settings are not
-reused for new dynamic placements. Every 40 unique manually revealed cards can reserve one
-placement, with at most two per document; failed/no-fill reservations still count.
-The first 20 cards, filters, themes and revisits do not create opportunities.
-Run the two advertising browser specs and both advertising Node test files after
-changes. Synthetic provider tests do not prove account approval or real ad fill.
+The central controller mounts a unit only near the settled page’s native scrollport. Once it pushes, it preserves the node and waits for the SDK’s processing marker before exposing another unit. A thrown push may still be accepted later. The controller never retries it. Only a confirmed unfilled response collapses a requested unit. CSS styles the shell and label; the provider controls the creative. Use the synthetic SDK for automated checks. Verify the certified CMP, Auto ads, unit preview and serving status in the publisher account before rollout.

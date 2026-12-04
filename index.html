@@ -228,7 +228,7 @@
     <link rel="stylesheet" href="css/resume-expertise.css?v=273ed814045cfed2" type="text/css" />
     <link rel="stylesheet" href="css/page-content-panels.css?v=d520213476250ea7" type="text/css" />
     <link rel="stylesheet" href="css/keyboard.css?v=66b71b1c6d57e78c" />
-    <link rel="stylesheet" href="css/adsense.css?v=72326135ab4a02e1" />
+    <link rel="stylesheet" href="css/adsense.css?v=a8b767527a853e4d" />
     <link rel="stylesheet" href="css/build-info.css?v=5deff1078fe1b564" />
     <!-- Calendly renders after page load; load its stylesheet without blocking the first paint. -->
     <link
@@ -239,8 +239,8 @@
     />
 
     <script src="js/modernizr.custom.js?v=05d1bb503b50cf5e"></script>
-    <script src="js/adsense-config.js?v=30756116e9ae6742"></script>
-    <script src="js/adsense.js?v=4c7a8709f2a3324d"></script>
+    <script src="js/adsense-config.js?v=f4d6229b25684d48"></script>
+    <script src="js/adsense.js?v=50784498f87948f0"></script>
     <script src="js/starred-ad-planner.js?v=8cb0546b5f4e1f61"></script>
     <script src="js/starred-ads.js?v=c5bcfd6488a77f91"></script>
 
@@ -2634,20 +2634,11 @@
 
                         <aside
                           class="ads-resume-post-advertising js-adsense ad-slot-projects"
+                          data-ad-unit="projects"
                           data-ad-await="#proj-loading"
                           aria-labelledby="projects-ad-label"
                         >
                           <span class="ad-label" id="projects-ad-label">Advertisements</span>
-                          <template>
-                          <ins
-                            class="adsbygoogle"
-                            style="display:block; text-align:center;"
-                            data-ad-client="ca-pub-1316559702402555"
-                            data-ad-slot="1912820269"
-                            data-ad-format="autorelaxed"
-                          >
-                          </ins>
-                          </template>
                         </aside>
 
                         <div id="proj-starred-wrap" style="display: none">
@@ -2758,6 +2749,7 @@
                       '"]',
                   );
                   card.setAttribute("data-plang", r.lang || "en");
+                  if (r.fork === false) card.setAttribute("data-original-repo", "");
 
                   var header = mkCardHeader(r);
 
@@ -3299,31 +3291,23 @@
                           }
                         </style>
 
-                        <div
-                          class="blog-article-grid"
-                          id="blog-grid"
-                          aria-busy="true"
-                          style="display: none"
-                        ></div>
-                        <div id="blog-empty" role="status" aria-live="polite" style="display: none"></div>
-                        <aside
-                          class="ads-resume-post-advertising js-adsense ad-slot-blog"
-                          data-ad-await="#blog-loading"
-                          aria-labelledby="blog-ad-label"
-                        >
-                          <span class="ad-label" id="blog-ad-label">Advertisements</span>
-                          <template>
-                          <ins
-                            class="adsbygoogle"
-                            style="display:block; text-align:center;"
-                            data-ad-layout="in-article"
-                            data-ad-format="fluid"
-                            data-ad-client="ca-pub-1316559702402555"
-                            data-ad-slot="2029775306"
+                        <div class="blog-catalog-feed">
+                          <div
+                            class="blog-article-grid"
+                            id="blog-grid"
+                            aria-busy="true"
+                            style="display: none"
+                          ></div>
+                          <div id="blog-empty" role="status" aria-live="polite" style="display: none"></div>
+                          <aside
+                            class="ads-resume-post-advertising js-adsense ad-slot-blog"
+                            data-ad-unit="blog"
+                            data-ad-await="#blog-loading"
+                            aria-labelledby="blog-ad-label"
                           >
-                          </ins>
-                          </template>
-                        </aside>
+                            <span class="ad-label" id="blog-ad-label">Advertisements</span>
+                          </aside>
+                        </div>
                       </div>
                     </div>
                   </div>
