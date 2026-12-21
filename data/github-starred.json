@@ -7,7 +7,7 @@
     "homepage": "https://codecrafters.io/",
     "language": "Markdown",
     "langColor": "#8b949e",
-    "stars": 569195,
+    "stars": 570261,
     "topics": [
       "awesome-list",
       "free",
@@ -25,38 +25,13 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 552683,
+    "stars": 556095,
     "topics": [
       "awesome",
       "awesome-list",
       "lists",
       "resources",
       "unicorns"
-    ]
-  },
-  {
-    "name": "public-apis",
-    "owner": "public-apis",
-    "description": "A collective list of free APIs",
-    "url": "https://github.com/public-apis/public-apis",
-    "homepage": "https://apilayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo",
-    "language": "Python",
-    "langColor": "#3572A5",
-    "stars": 504813,
-    "topics": [
-      "api",
-      "apis",
-      "dataset",
-      "development",
-      "free",
-      "list",
-      "lists",
-      "open-source",
-      "public",
-      "public-api",
-      "public-apis",
-      "resources",
-      "software"
     ]
   },
   {
@@ -67,7 +42,7 @@
     "homepage": "https://rea.tools/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 499342,
+    "stars": 506145,
     "topics": [
       "agent-skills",
       "ai",
@@ -92,6 +67,31 @@
     ]
   },
   {
+    "name": "public-apis",
+    "owner": "public-apis",
+    "description": "A collective list of free APIs",
+    "url": "https://github.com/public-apis/public-apis",
+    "homepage": "https://apilayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo",
+    "language": "Python",
+    "langColor": "#3572A5",
+    "stars": 505745,
+    "topics": [
+      "api",
+      "apis",
+      "dataset",
+      "development",
+      "free",
+      "list",
+      "lists",
+      "open-source",
+      "public",
+      "public-api",
+      "public-apis",
+      "resources",
+      "software"
+    ]
+  },
+  {
     "name": "freeCodeCamp",
     "owner": "freeCodeCamp",
     "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
@@ -99,7 +99,7 @@
     "homepage": "https://contribute.freecodecamp.org/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 460261,
+    "stars": 460438,
     "topics": [
       "careers",
       "certification",
@@ -126,7 +126,7 @@
     "homepage": "https://ebookfoundation.github.io/free-programming-books/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 403783,
+    "stars": 404062,
     "topics": [
       "books",
       "education",
@@ -143,7 +143,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 380415,
+    "stars": 380929,
     "topics": [
       "design",
       "design-patterns",
@@ -168,7 +168,7 @@
     "homepage": "https://roadmap.sh/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 373832,
+    "stars": 374210,
     "topics": [
       "angular-roadmap",
       "backend-roadmap",
@@ -198,7 +198,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 365747,
+    "stars": 365913,
     "topics": [
       "algorithm",
       "algorithms",
@@ -222,7 +222,7 @@
     "homepage": "https://aihero.dev/skills",
     "language": "Shell",
     "langColor": "#89e051",
-    "stars": 347076,
+    "stars": 354204,
     "topics": []
   },
   {
@@ -233,7 +233,7 @@
     "homepage": "https://awesome-selfhosted.net/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 346202,
+    "stars": 348337,
     "topics": [
       "awesome",
       "awesome-list",
@@ -253,7 +253,7 @@
     "homepage": null,
     "language": "Shell",
     "langColor": "#89e051",
-    "stars": 337770,
+    "stars": 341535,
     "topics": [
       "ai",
       "brainstorming",
@@ -273,7 +273,7 @@
     "homepage": "https://ecc.tools/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 322832,
+    "stars": 325952,
     "topics": [
       "ai-agents",
       "anthropic",
@@ -293,7 +293,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 291540,
+    "stars": 291929,
     "topics": [
       "beginner-project",
       "cpp",
@@ -313,7 +313,7 @@
     "homepage": "https://hermesagent.com/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 272177,
+    "stars": 275042,
     "topics": [
       "ai",
       "ai-agent",
@@ -338,7 +338,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 265991,
+    "stars": 267655,
     "topics": [
       "awesome",
       "awesome-list",
@@ -369,7 +369,7 @@
     "homepage": null,
     "language": "C",
     "langColor": "#8b949e",
-    "stars": 257957,
+    "stars": 257440,
     "topics": []
   },
   {
@@ -380,7 +380,7 @@
     "homepage": "https://react.dev/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 252597,
+    "stars": 251534,
     "topics": [
       "declarative",
       "frontend",
@@ -398,7 +398,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 241157,
+    "stars": 242318,
     "topics": []
   },
   {
@@ -409,24 +409,8 @@
     "homepage": "https://opencode.ai/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 233052,
+    "stars": 234921,
     "topics": []
-  },
-  {
-    "name": "computer-science",
-    "owner": "ossu",
-    "description": "🎓 Path to a free self-taught education in Computer Science!",
-    "url": "https://github.com/ossu/computer-science",
-    "homepage": "https://cs.ossu.dev/",
-    "language": "HTML",
-    "langColor": "#e34c26",
-    "stars": 213368,
-    "topics": [
-      "awesome-list",
-      "computer-science",
-      "courses",
-      "curriculum"
-    ]
   },
   {
     "name": "ponytail",
@@ -436,7 +420,7 @@
     "homepage": "https://ponytail.dev/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 213066,
+    "stars": 217462,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -451,6 +435,22 @@
     ]
   },
   {
+    "name": "computer-science",
+    "owner": "ossu",
+    "description": "🎓 Path to a free self-taught education in Computer Science!",
+    "url": "https://github.com/ossu/computer-science",
+    "homepage": "https://cs.ossu.dev/",
+    "language": "HTML",
+    "langColor": "#e34c26",
+    "stars": 213822,
+    "topics": [
+      "awesome-list",
+      "computer-science",
+      "courses",
+      "curriculum"
+    ]
+  },
+  {
     "name": "skills",
     "owner": "anthropics",
     "description": "Public repository for Agent Skills",
@@ -458,7 +458,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 208028,
+    "stars": 210385,
     "topics": [
       "agent-skills"
     ]
@@ -471,7 +471,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 201867,
+    "stars": 203219,
     "topics": [
       "autogen",
       "autogen-extension",
@@ -490,7 +490,7 @@
     "homepage": "https://prompts.chat/",
     "language": "MDX",
     "langColor": "#8b949e",
-    "stars": 180027,
+    "stars": 180459,
     "topics": [
       "ai",
       "artificial-intelligence",
@@ -520,7 +520,7 @@
     "homepage": "https://www.uupm.cc/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 163704,
+    "stars": 166249,
     "topics": [
       "ai-skills",
       "antigravity",
@@ -551,7 +551,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 160899,
+    "stars": 163386,
     "topics": [
       "ai-agents",
       "antigravity",
@@ -583,7 +583,7 @@
     "homepage": "https://code.claude.com/docs/en/overview",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 159272,
+    "stars": 159956,
     "topics": []
   },
   {
@@ -594,7 +594,7 @@
     "homepage": "https://github.github.com/spec-kit/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 155540,
+    "stars": 156436,
     "topics": [
       "ai",
       "copilot",
@@ -613,7 +613,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 149177,
+    "stars": 150083,
     "topics": [
       "ai-video-generator",
       "content-creation",
@@ -639,7 +639,7 @@
     "homepage": "https://free-for.dev/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 145557,
+    "stars": 146202,
     "topics": [
       "awesome-list",
       "free-for-developers"
@@ -653,7 +653,7 @@
     "homepage": null,
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 144014,
+    "stars": 145200,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -670,7 +670,7 @@
     "homepage": "https://www.techinterviewhandbook.org/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 143955,
+    "stars": 144055,
     "topics": [
       "algorithm",
       "algorithm-interview",
@@ -692,7 +692,7 @@
     "homepage": "https://getdesign.md/design-md-pro",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 140503,
+    "stars": 143512,
     "topics": [
       "awesome-list",
       "design-md",
@@ -706,14 +706,38 @@
     ]
   },
   {
+    "name": "PowerToys",
+    "owner": "microsoft",
+    "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+    "url": "https://github.com/microsoft/PowerToys",
+    "homepage": null,
+    "language": "C",
+    "langColor": "#8b949e",
+    "stars": 142640,
+    "topics": [
+      "advanced-paste",
+      "color-picker",
+      "command-palette",
+      "desktop",
+      "fancyzones",
+      "keyboard-manager",
+      "microsoft-powertoys",
+      "powerrename",
+      "powertoys",
+      "windows",
+      "windows-10",
+      "windows-11"
+    ]
+  },
+  {
     "name": "codex",
     "owner": "openai",
-    "description": "Lightweight coding agent that runs in your terminal",
+    "description": "Coding agent that runs in your terminal",
     "url": "https://github.com/openai/codex",
     "homepage": null,
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 138472,
+    "stars": 139453,
     "topics": []
   },
   {
@@ -724,7 +748,7 @@
     "homepage": "https://excalidraw.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 137416,
+    "stars": 137763,
     "topics": [
       "canvas",
       "collaboration",
@@ -743,7 +767,7 @@
     "homepage": "https://rustdesk.com/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 135349,
+    "stars": 136681,
     "topics": [
       "android",
       "anydesk",
@@ -767,29 +791,6 @@
     ]
   },
   {
-    "name": "taste-skill",
-    "owner": "Leonxlnx",
-    "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
-    "url": "https://github.com/Leonxlnx/taste-skill",
-    "homepage": "https://tasteskill.dev/",
-    "language": "JavaScript",
-    "langColor": "#f1e05a",
-    "stars": 129252,
-    "topics": [
-      "agent-skills",
-      "ai-agents",
-      "anti-slop",
-      "claude-code",
-      "codex",
-      "cursor",
-      "design-system",
-      "frontend",
-      "landing-page",
-      "ui-design",
-      "web-design"
-    ]
-  },
-  {
     "name": "VoiceStudio",
     "owner": "debpalash",
     "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
@@ -797,7 +798,7 @@
     "homepage": "https://voicestudio.sh/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 127776,
+    "stars": 132249,
     "topics": [
       "ai",
       "audiobook",
@@ -821,6 +822,46 @@
     ]
   },
   {
+    "name": "taste-skill",
+    "owner": "Leonxlnx",
+    "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "homepage": "https://tasteskill.dev/",
+    "language": "JavaScript",
+    "langColor": "#f1e05a",
+    "stars": 131862,
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "anti-slop",
+      "claude-code",
+      "codex",
+      "cursor",
+      "design-system",
+      "frontend",
+      "landing-page",
+      "ui-design",
+      "web-design"
+    ]
+  },
+  {
+    "name": "impeccable",
+    "owner": "pbakaus",
+    "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "url": "https://github.com/pbakaus/impeccable",
+    "homepage": "https://impeccable.style/",
+    "language": "Rust",
+    "langColor": "#dea584",
+    "stars": 129040,
+    "topics": [
+      "agent-skills",
+      "ai",
+      "anti-slop",
+      "design",
+      "slop"
+    ]
+  },
+  {
     "name": "caveman",
     "owner": "JuliusBrussee",
     "description": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
@@ -828,7 +869,7 @@
     "homepage": "https://docs.caveman.so/caveman",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 126739,
+    "stars": 127959,
     "topics": [
       "ai",
       "anthropic",
@@ -843,20 +884,21 @@
     ]
   },
   {
-    "name": "impeccable",
-    "owner": "pbakaus",
-    "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
-    "url": "https://github.com/pbakaus/impeccable",
-    "homepage": "https://impeccable.style/",
-    "language": "Rust",
-    "langColor": "#dea584",
-    "stars": 126498,
+    "name": "agent-skills",
+    "owner": "addyosmani",
+    "description": "Production-grade engineering skills for AI coding agents.",
+    "url": "https://github.com/addyosmani/agent-skills",
+    "homepage": "https://skills.addy.ie/",
+    "language": "JavaScript",
+    "langColor": "#f1e05a",
+    "stars": 126001,
     "topics": [
       "agent-skills",
-      "ai",
-      "anti-slop",
-      "design",
-      "slop"
+      "antigravity",
+      "claude-code",
+      "codex",
+      "cursor",
+      "skills"
     ]
   },
   {
@@ -867,7 +909,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 125403,
+    "stars": 125758,
     "topics": [
       "ai",
       "azure",
@@ -886,24 +928,6 @@
     ]
   },
   {
-    "name": "agent-skills",
-    "owner": "addyosmani",
-    "description": "Production-grade engineering skills for AI coding agents.",
-    "url": "https://github.com/addyosmani/agent-skills",
-    "homepage": "https://skills.addy.ie/",
-    "language": "JavaScript",
-    "langColor": "#f1e05a",
-    "stars": 124738,
-    "topics": [
-      "agent-skills",
-      "antigravity",
-      "claude-code",
-      "codex",
-      "cursor",
-      "skills"
-    ]
-  },
-  {
     "name": "claude-mem",
     "owner": "thedotmack",
     "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
@@ -911,7 +935,7 @@
     "homepage": "https://claude-mem.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 122906,
+    "stars": 123660,
     "topics": [
       "ai",
       "ai-agents",
@@ -943,7 +967,7 @@
     "homepage": "https://paperclip.ing/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 121883,
+    "stars": 123423,
     "topics": [
       "acpx",
       "agent-orchestration",
@@ -975,7 +999,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 120303,
+    "stars": 122610,
     "topics": [
       "agent-infrastructure",
       "ai-agent",
@@ -1004,7 +1028,7 @@
     "homepage": "https://open-design.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 112233,
+    "stars": 112971,
     "topics": [
       "agent-skills",
       "ai-design",
@@ -1036,7 +1060,7 @@
     "homepage": "https://hyperframes.studio/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 103709,
+    "stars": 111292,
     "topics": [
       "agent-skills",
       "ai",
@@ -1068,7 +1092,7 @@
     "homepage": "https://playwright.dev/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 102509,
+    "stars": 103032,
     "topics": [
       "automation",
       "chrome",
@@ -1095,7 +1119,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 100706,
+    "stars": 100710,
     "topics": [
       "cc-by",
       "collection",
@@ -1112,7 +1136,7 @@
     "homepage": "https://glama.ai/mcp/servers",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 99175,
+    "stars": 99429,
     "topics": [
       "ai",
       "mcp"
@@ -1126,7 +1150,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 98240,
+    "stars": 98299,
     "topics": [
       "python",
       "shell"
@@ -1134,13 +1158,13 @@
   },
   {
     "name": "Understand-Anything",
-    "owner": "Egonex-AI",
+    "owner": "KnowifyLab",
     "description": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
-    "url": "https://github.com/Egonex-AI/Understand-Anything",
+    "url": "https://github.com/KnowifyLab/Understand-Anything",
     "homepage": "https://understand-anything.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 96404,
+    "stars": 97237,
     "topics": [
       "antigravity-skills",
       "business-knowledge",
@@ -1169,7 +1193,7 @@
     "homepage": "https://ragflow.io/",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 95541,
+    "stars": 95754,
     "topics": [
       "agent-harness",
       "agent-native-database",
@@ -1192,12 +1216,12 @@
   {
     "name": "OmniRoute",
     "owner": "cheaper-inference",
-    "description": "~11.8B free tokens a month. 505 providers, 76 with free access. 297 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
+    "description": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, caching, token compression, encrypted keys. Free and open source (MIT). Works with Claude Code, Codex, Cursor, Cline and Copilot.",
     "url": "https://github.com/cheaper-inference/OmniRoute",
     "homepage": "https://omniroute.online/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 94063,
+    "stars": 95344,
     "topics": [
       "a2a",
       "ai-agents",
@@ -1229,7 +1253,7 @@
     "homepage": "https://modelcontextprotocol.io/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 92867,
+    "stars": 93055,
     "topics": []
   },
   {
@@ -1240,7 +1264,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 92817,
+    "stars": 92938,
     "topics": [
       "data-science",
       "education",
@@ -1264,7 +1288,7 @@
     "homepage": "https://www.rtk-ai.app/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 89861,
+    "stars": 90565,
     "topics": [
       "agentic-coding",
       "ai-coding",
@@ -1289,7 +1313,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 87572,
+    "stars": 89287,
     "topics": []
   },
   {
@@ -1300,7 +1324,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 87167,
+    "stars": 87195,
     "topics": [
       "ansible",
       "aws",
@@ -1324,21 +1348,6 @@
     ]
   },
   {
-    "name": "lazygit",
-    "owner": "jesseduffield",
-    "description": "simple terminal UI for git commands",
-    "url": "https://github.com/jesseduffield/lazygit",
-    "homepage": null,
-    "language": "Go",
-    "langColor": "#00ADD8",
-    "stars": 84505,
-    "topics": [
-      "cli",
-      "git",
-      "terminal"
-    ]
-  },
-  {
     "name": "last30days-skill",
     "owner": "mvanhorn",
     "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
@@ -1346,25 +1355,25 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 84408,
+    "stars": 86318,
     "topics": [
       "agent-skills",
+      "ai-agents",
       "artificial-intelligence",
       "automation",
-      "bot",
+      "claude-code",
+      "claude-code-plugin",
+      "claude-code-skills",
+      "claude-skills",
       "codex",
-      "command-line",
-      "data-science",
-      "dsh",
-      "dsh-plugin",
-      "golang",
+      "cursor",
       "instagram",
       "llms",
-      "nlp",
+      "mcp-server",
+      "openclaw",
       "osint",
       "python3",
       "reddit",
-      "terminal",
       "tiktok",
       "twitter",
       "youtube"
@@ -1378,7 +1387,7 @@
     "homepage": "https://cognitum.one/ruPro",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 84316,
+    "stars": 84853,
     "topics": [
       "agent-memory",
       "agent-orchestration",
@@ -1403,6 +1412,21 @@
     ]
   },
   {
+    "name": "lazygit",
+    "owner": "jesseduffield",
+    "description": "simple terminal UI for git commands",
+    "url": "https://github.com/jesseduffield/lazygit",
+    "homepage": null,
+    "language": "Go",
+    "langColor": "#00ADD8",
+    "stars": 84586,
+    "topics": [
+      "cli",
+      "git",
+      "terminal"
+    ]
+  },
+  {
     "name": "ai-agents-for-beginners",
     "owner": "microsoft",
     "description": "18 Lessons to Get Started Building AI Agents",
@@ -1410,7 +1434,7 @@
     "homepage": "https://aka.ms/ai-agents-beginners",
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 83198,
+    "stars": 83713,
     "topics": [
       "agentic-ai",
       "agentic-framework",
@@ -1426,6 +1450,31 @@
     ]
   },
   {
+    "name": "humanizer",
+    "owner": "blader",
+    "description": "Agent skill that removes signs of AI-generated writing from text",
+    "url": "https://github.com/blader/humanizer",
+    "homepage": "https://skills.sh/blader/humanizer",
+    "language": "Python",
+    "langColor": "#3572A5",
+    "stars": 83061,
+    "topics": [
+      "agent-skills",
+      "ai-humanizer",
+      "ai-writing",
+      "chatgpt",
+      "claude",
+      "claude-code",
+      "codex",
+      "cursor",
+      "humanize-ai-text",
+      "humanizer",
+      "llm",
+      "prompt-engineering",
+      "writing-tools"
+    ]
+  },
+  {
     "name": "headroom",
     "owner": "headroomlabs-ai",
     "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server.",
@@ -1433,7 +1482,7 @@
     "homepage": "https://docs.headroomlabs.ai/docs",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 82070,
+    "stars": 82410,
     "topics": [
       "agent",
       "ai",
@@ -1458,17 +1507,6 @@
     ]
   },
   {
-    "name": "screenshot-to-code",
-    "owner": "abi",
-    "description": "Drop in a screenshot and convert it to clean code (HTML/Tailwind/React/Vue)",
-    "url": "https://github.com/abi/screenshot-to-code",
-    "homepage": "https://screenshottocode.com/",
-    "language": "Python",
-    "langColor": "#3572A5",
-    "stars": 81789,
-    "topics": []
-  },
-  {
     "name": "awesome-claude-skills",
     "owner": "ComposioHQ",
     "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
@@ -1476,7 +1514,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 81643,
+    "stars": 81991,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -1498,39 +1536,14 @@
     ]
   },
   {
-    "name": "humanizer",
-    "owner": "blader",
-    "description": "Agent skill that removes signs of AI-generated writing from text",
-    "url": "https://github.com/blader/humanizer",
-    "homepage": "https://skills.sh/blader/humanizer",
+    "name": "screenshot-to-code",
+    "owner": "abi",
+    "description": "Drop in a screenshot and convert it to clean code (HTML/Tailwind/React/Vue)",
+    "url": "https://github.com/abi/screenshot-to-code",
+    "homepage": "https://screenshottocode.com/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 80671,
-    "topics": [
-      "agent-skills",
-      "ai-humanizer",
-      "ai-writing",
-      "chatgpt",
-      "claude",
-      "claude-code",
-      "codex",
-      "cursor",
-      "humanize-ai-text",
-      "humanizer",
-      "llm",
-      "prompt-engineering",
-      "writing-tools"
-    ]
-  },
-  {
-    "name": "codegraph",
-    "owner": "colbymchenry",
-    "description": "Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes Agent — fewer tokens, fewer tool calls, 100% local",
-    "url": "https://github.com/colbymchenry/codegraph",
-    "homepage": "https://colbymchenry.github.io/codegraph/",
-    "language": "TypeScript",
-    "langColor": "#3178c6",
-    "stars": 80189,
+    "stars": 81879,
     "topics": []
   },
   {
@@ -1541,12 +1554,23 @@
     "homepage": "https://remotion.dev/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 79483,
+    "stars": 80654,
     "topics": [
       "javascript",
       "react",
       "video"
     ]
+  },
+  {
+    "name": "codegraph",
+    "owner": "colbymchenry",
+    "description": "Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes Agent — fewer tokens, fewer tool calls, 100% local",
+    "url": "https://github.com/colbymchenry/codegraph",
+    "homepage": "https://colbymchenry.github.io/codegraph/",
+    "language": "TypeScript",
+    "langColor": "#3178c6",
+    "stars": 80615,
+    "topics": []
   },
   {
     "name": "ai-job-search",
@@ -1556,7 +1580,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 75951,
+    "stars": 76711,
     "topics": [
       "ai",
       "ai-agents",
@@ -1580,7 +1604,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 75579,
+    "stars": 75648,
     "topics": [
       "awesome",
       "awesome-list",
@@ -1595,6 +1619,22 @@
     ]
   },
   {
+    "name": "hindsight",
+    "owner": "hindsightai",
+    "description": "Hindsight: Agent Memory That Learns",
+    "url": "https://github.com/hindsightai/hindsight",
+    "homepage": "https://hindsight.ai/oss",
+    "language": "Python",
+    "langColor": "#3572A5",
+    "stars": 75534,
+    "topics": [
+      "agentic-ai",
+      "agents",
+      "ai-memory",
+      "memory"
+    ]
+  },
+  {
     "name": "Front-End-Checklist",
     "owner": "thedaviddias",
     "description": "🗂 The essential checklist for modern web development, for humans and AI agents",
@@ -1602,7 +1642,7 @@
     "homepage": "https://frontendchecklist.io/",
     "language": "MDX",
     "langColor": "#8b949e",
-    "stars": 75013,
+    "stars": 75065,
     "topics": [
       "ai-agent",
       "ai-agents",
@@ -1622,71 +1662,6 @@
     ]
   },
   {
-    "name": "the-algorithm",
-    "owner": "twitter",
-    "description": "Source code for the X Recommendation Algorithm",
-    "url": "https://github.com/twitter/the-algorithm",
-    "homepage": "https://blog.twitter.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm",
-    "language": "Scala",
-    "langColor": "#8b949e",
-    "stars": 74141,
-    "topics": []
-  },
-  {
-    "name": "hindsight",
-    "owner": "hindsightai",
-    "description": "Hindsight: Agent Memory That Learns",
-    "url": "https://github.com/hindsightai/hindsight",
-    "homepage": "https://hindsight.ai/oss",
-    "language": "Python",
-    "langColor": "#3572A5",
-    "stars": 73185,
-    "topics": [
-      "agentic-ai",
-      "agents",
-      "ai-memory",
-      "memory"
-    ]
-  },
-  {
-    "name": "act",
-    "owner": "nektos",
-    "description": "Run your GitHub Actions locally 🚀",
-    "url": "https://github.com/nektos/act",
-    "homepage": "https://nektosact.com/",
-    "language": "Go",
-    "langColor": "#00ADD8",
-    "stars": 72930,
-    "topics": [
-      "ci",
-      "devops",
-      "github-actions",
-      "golang"
-    ]
-  },
-  {
-    "name": "AI-For-Beginners",
-    "owner": "microsoft",
-    "description": "12 Weeks, 24 Lessons, AI for All!",
-    "url": "https://github.com/microsoft/AI-For-Beginners",
-    "homepage": null,
-    "language": "Jupyter Notebook",
-    "langColor": "#8b949e",
-    "stars": 71837,
-    "topics": [
-      "ai",
-      "artificial-intelligence",
-      "cnn",
-      "computer-vision",
-      "deep-learning",
-      "gan",
-      "machine-learning",
-      "microsoft-for-beginners",
-      "nlp",
-      "rnn"
-    ]
-  },
-  {
     "name": "claude-code-best-practice",
     "owner": "shanraisshan",
     "description": "from vibe coding to agentic engineering - practice makes claude perfect",
@@ -1694,7 +1669,7 @@
     "homepage": "https://linkedin.com/in/shanraisshan",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 69887,
+    "stars": 74599,
     "topics": [
       "agentic-ai",
       "agentic-coding",
@@ -1719,6 +1694,55 @@
     ]
   },
   {
+    "name": "the-algorithm",
+    "owner": "twitter",
+    "description": "Source code for the X Recommendation Algorithm",
+    "url": "https://github.com/twitter/the-algorithm",
+    "homepage": "https://blog.twitter.com/engineering/en_us/topics/open-source/2023/twitter-recommendation-algorithm",
+    "language": "Scala",
+    "langColor": "#8b949e",
+    "stars": 74146,
+    "topics": []
+  },
+  {
+    "name": "act",
+    "owner": "nektos",
+    "description": "Run your GitHub Actions locally 🚀",
+    "url": "https://github.com/nektos/act",
+    "homepage": "https://nektosact.com/",
+    "language": "Go",
+    "langColor": "#00ADD8",
+    "stars": 72982,
+    "topics": [
+      "ci",
+      "devops",
+      "github-actions",
+      "golang"
+    ]
+  },
+  {
+    "name": "AI-For-Beginners",
+    "owner": "microsoft",
+    "description": "12 Weeks, 24 Lessons, AI for All!",
+    "url": "https://github.com/microsoft/AI-For-Beginners",
+    "homepage": null,
+    "language": "Jupyter Notebook",
+    "langColor": "#8b949e",
+    "stars": 72103,
+    "topics": [
+      "ai",
+      "artificial-intelligence",
+      "cnn",
+      "computer-vision",
+      "deep-learning",
+      "gan",
+      "machine-learning",
+      "microsoft-for-beginners",
+      "nlp",
+      "rnn"
+    ]
+  },
+  {
     "name": "FFmpeg",
     "owner": "FFmpeg",
     "description": "Mirror of https://git.ffmpeg.org/ffmpeg.git",
@@ -1726,7 +1750,7 @@
     "homepage": "https://ffmpeg.org/",
     "language": "C",
     "langColor": "#8b949e",
-    "stars": 69475,
+    "stars": 70043,
     "topics": [
       "audio",
       "c",
@@ -1753,7 +1777,7 @@
     "homepage": "https://winutil.christitus.com/",
     "language": "PowerShell",
     "langColor": "#8b949e",
-    "stars": 67758,
+    "stars": 68420,
     "topics": []
   },
   {
@@ -1764,7 +1788,7 @@
     "homepage": null,
     "language": "Java",
     "langColor": "#b07219",
-    "stars": 67485,
+    "stars": 67618,
     "topics": [
       "algorithm",
       "algorithm-challenges",
@@ -1776,6 +1800,38 @@
       "search",
       "sort",
       "sorting-algorithms"
+    ]
+  },
+  {
+    "name": "Win11Debloat",
+    "owner": "Raphire",
+    "description": "A simple, lightweight PowerShell script that allows you to remove pre-installed apps, disable telemetry, as well as perform various other changes to declutter and customize your Windows experience. Win11Debloat works for both Windows 10 and Windows 11.",
+    "url": "https://github.com/Raphire/Win11Debloat",
+    "homepage": null,
+    "language": "PowerShell",
+    "langColor": "#8b949e",
+    "stars": 66377,
+    "topics": [
+      "automated",
+      "bloatware",
+      "bloatware-removal",
+      "cleanup",
+      "cli",
+      "debloat",
+      "debloater",
+      "interactive",
+      "optimize",
+      "powershell",
+      "powershell-script",
+      "privacy",
+      "ps1",
+      "registry-tweaks",
+      "tweaks",
+      "windows",
+      "windows-10",
+      "windows-11",
+      "windows10",
+      "windows11"
     ]
   },
   {
@@ -1811,38 +1867,6 @@
     ]
   },
   {
-    "name": "Win11Debloat",
-    "owner": "Raphire",
-    "description": "A simple, lightweight PowerShell script that allows you to remove pre-installed apps, disable telemetry, as well as perform various other changes to declutter and customize your Windows experience. Win11Debloat works for both Windows 10 and Windows 11.",
-    "url": "https://github.com/Raphire/Win11Debloat",
-    "homepage": null,
-    "language": "PowerShell",
-    "langColor": "#8b949e",
-    "stars": 65551,
-    "topics": [
-      "automated",
-      "bloatware",
-      "bloatware-removal",
-      "cleanup",
-      "cli",
-      "debloat",
-      "debloater",
-      "interactive",
-      "optimize",
-      "powershell",
-      "powershell-script",
-      "privacy",
-      "ps1",
-      "registry-tweaks",
-      "tweaks",
-      "windows",
-      "windows-10",
-      "windows-11",
-      "windows10",
-      "windows11"
-    ]
-  },
-  {
     "name": "drawio-desktop",
     "owner": "jgraph",
     "description": "Official electron build of draw.io",
@@ -1850,7 +1874,7 @@
     "homepage": "https://www.diagrams.net/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 64427,
+    "stars": 64547,
     "topics": [
       "diagram-editor",
       "electron-app",
@@ -1866,7 +1890,7 @@
     "homepage": "https://developer.chrome.com/docs/devtools/agents",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 63627,
+    "stars": 64030,
     "topics": [
       "browser",
       "chrome",
@@ -1886,7 +1910,7 @@
     "homepage": "https://buymeacoffee.com/crucify020v",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 60786,
+    "stars": 61368,
     "topics": [
       "academic-pipeline",
       "academic-writing",
@@ -1906,7 +1930,7 @@
     "homepage": null,
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 60665,
+    "stars": 61074,
     "topics": [
       "antigravity",
       "claude",
@@ -1926,7 +1950,7 @@
     "homepage": "https://microsoft.github.io/VibeVoice/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 57835,
+    "stars": 57888,
     "topics": []
   },
   {
@@ -1937,7 +1961,7 @@
     "homepage": "https://firstcontributions.github.io/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 57174,
+    "stars": 57265,
     "topics": [
       "beginner",
       "beginner-friendly",
@@ -1959,7 +1983,7 @@
     "homepage": "https://agent-browser.dev/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 56271,
+    "stars": 56624,
     "topics": []
   },
   {
@@ -1970,7 +1994,7 @@
     "homepage": null,
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 53646,
+    "stars": 53634,
     "topics": []
   },
   {
@@ -1981,7 +2005,7 @@
     "homepage": "https://code.claude.com/docs/en/plugins",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 49868,
+    "stars": 50333,
     "topics": [
       "claude-code",
       "mcp",
@@ -1996,7 +2020,7 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 49776,
+    "stars": 49820,
     "topics": [
       "awesome",
       "awesome-list"
@@ -2010,7 +2034,7 @@
     "homepage": "https://cowagent.ai/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 48342,
+    "stars": 48443,
     "topics": [
       "ai",
       "ai-agent",
@@ -2039,7 +2063,7 @@
     "homepage": "http://luongnv.com/claude-howto/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 48016,
+    "stars": 48079,
     "topics": [
       "claude-code",
       "guide",
@@ -2054,7 +2078,7 @@
     "homepage": "https://react-typescript-cheatsheet.netlify.app/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 47090,
+    "stars": 47086,
     "topics": [
       "cheatsheet",
       "guide",
@@ -2070,7 +2094,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 47059,
+    "stars": 47065,
     "topics": [
       "30daysofjavascript",
       "angular",
@@ -2102,7 +2126,7 @@
     "homepage": "https://lecoupa.github.io/awesome-cheatsheets/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 46776,
+    "stars": 46799,
     "topics": [
       "backend",
       "bash",
@@ -2134,7 +2158,7 @@
     "homepage": null,
     "language": "PowerShell",
     "langColor": "#8b949e",
-    "stars": 46345,
+    "stars": 46651,
     "topics": []
   },
   {
@@ -2145,7 +2169,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 44919,
+    "stars": 44916,
     "topics": [
       "interview-preparation",
       "interview-questions",
@@ -2170,7 +2194,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 44322,
+    "stars": 44523,
     "topics": [
       "chinese-llm",
       "chinese-nlp",
@@ -2195,7 +2219,7 @@
     "homepage": "https://skills.sh/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 43669,
+    "stars": 44503,
     "topics": []
   },
   {
@@ -2206,7 +2230,7 @@
     "homepage": "https://sethhobson.com/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 43581,
+    "stars": 43997,
     "topics": [
       "agent-skills",
       "agentic-ai",
@@ -2231,6 +2255,38 @@
     ]
   },
   {
+    "name": "context-mode",
+    "owner": "mksglu",
+    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+    "url": "https://github.com/mksglu/context-mode",
+    "homepage": "https://contextmode.ai/engine",
+    "language": "JavaScript",
+    "langColor": "#f1e05a",
+    "stars": 43497,
+    "topics": [
+      "antigravity",
+      "claude",
+      "claude-code",
+      "claude-code-hooks",
+      "claude-code-plugins",
+      "claude-code-skill",
+      "codex",
+      "codex-cli",
+      "context-mode",
+      "copilot",
+      "cursor-plugin",
+      "kiro",
+      "mcp",
+      "mcp-server",
+      "mcp-tools",
+      "openclaw",
+      "opencode",
+      "pi-agent",
+      "skills",
+      "zed-extension"
+    ]
+  },
+  {
     "name": "financial-services",
     "owner": "anthropics",
     "description": "",
@@ -2238,7 +2294,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 41859,
+    "stars": 42117,
     "topics": []
   },
   {
@@ -2249,7 +2305,7 @@
     "homepage": "https://pageindex.ai/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 41294,
+    "stars": 41409,
     "topics": [
       "agentic-ai",
       "agents",
@@ -2273,7 +2329,7 @@
     "homepage": "https://dsc.gg/jcodesmore",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 41122,
+    "stars": 41366,
     "topics": [
       "ai",
       "ai-agents",
@@ -2304,39 +2360,35 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 40673,
+    "stars": 40900,
     "topics": []
   },
   {
-    "name": "context-mode",
-    "owner": "mksglu",
-    "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
-    "url": "https://github.com/mksglu/context-mode",
-    "homepage": "https://contextmode.ai/",
-    "language": "JavaScript",
-    "langColor": "#f1e05a",
-    "stars": 40144,
+    "name": "Claude-BugHunter",
+    "owner": "elementalsouls",
+    "description": "A Claude Code skill bundle for bug hunting and external red-team work - 88 skills, 17 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+    "url": "https://github.com/elementalsouls/Claude-BugHunter",
+    "homepage": "https://elementalsouls.github.io/Claude-BugHunter/",
+    "language": "Python",
+    "langColor": "#3572A5",
+    "stars": 40054,
     "topics": [
-      "antigravity",
+      "ai-security",
+      "anthropic",
+      "application-security",
+      "bug-bounty",
+      "bugbounty",
+      "bugcrowd",
       "claude",
       "claude-code",
-      "claude-code-hooks",
-      "claude-code-plugins",
-      "claude-code-skill",
-      "codex",
-      "codex-cli",
-      "context-mode",
-      "copilot",
-      "cursor-plugin",
-      "kiro",
-      "mcp",
-      "mcp-server",
-      "mcp-tools",
-      "openclaw",
-      "opencode",
-      "pi-agent",
-      "skills",
-      "zed-extension"
+      "claude-skills",
+      "ethical-hacking",
+      "hackerone",
+      "offensive-security",
+      "pentesting",
+      "red-team",
+      "security-tools",
+      "web-security"
     ]
   },
   {
@@ -2347,7 +2399,7 @@
     "homepage": "https://mindshub.ai/",
     "language": "Makefile",
     "langColor": "#8b949e",
-    "stars": 39911,
+    "stars": 39921,
     "topics": [
       "agents",
       "ai",
@@ -2374,7 +2426,7 @@
     "homepage": "https://ccrdesk.top/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 38590,
+    "stars": 38660,
     "topics": []
   },
   {
@@ -2385,58 +2437,12 @@
     "homepage": "https://asp.net/",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 38569,
+    "stars": 38585,
     "topics": [
       "aspnetcore",
       "dotnet",
       "hacktoberfest",
       "help-wanted"
-    ]
-  },
-  {
-    "name": "Data-Science-For-Beginners",
-    "owner": "microsoft",
-    "description": "10 Weeks, 20 Lessons, Data Science for All!",
-    "url": "https://github.com/microsoft/Data-Science-For-Beginners",
-    "homepage": null,
-    "language": "Jupyter Notebook",
-    "langColor": "#8b949e",
-    "stars": 38380,
-    "topics": [
-      "data-analysis",
-      "data-science",
-      "data-visualization",
-      "microsoft-for-beginners",
-      "pandas",
-      "python"
-    ]
-  },
-  {
-    "name": "Claude-BugHunter",
-    "owner": "elementalsouls",
-    "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
-    "url": "https://github.com/elementalsouls/Claude-BugHunter",
-    "homepage": "https://elementalsouls.github.io/Claude-BugHunter/",
-    "language": "Python",
-    "langColor": "#3572A5",
-    "stars": 38368,
-    "topics": [
-      "ai-security",
-      "anthropic",
-      "application-security",
-      "bug-bounty",
-      "bugbounty",
-      "bugcrowd",
-      "claude",
-      "claude-code",
-      "claude-skills",
-      "ethical-hacking",
-      "hackerone",
-      "offensive-security",
-      "pentesting",
-      "red-team",
-      "security-tools",
-      "web-security"
     ]
   },
   {
@@ -2447,67 +2453,25 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 38070,
+    "stars": 38507,
     "topics": []
   },
   {
-    "name": "agents-course",
-    "owner": "huggingface",
-    "description": "This repository contains the Hugging Face Agents Course. ",
-    "url": "https://github.com/huggingface/agents-course",
+    "name": "Data-Science-For-Beginners",
+    "owner": "microsoft",
+    "description": "10 Weeks, 20 Lessons, Data Science for All!",
+    "url": "https://github.com/microsoft/Data-Science-For-Beginners",
     "homepage": null,
-    "language": "MDX",
+    "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 36484,
+    "stars": 38460,
     "topics": [
-      "agentic-ai",
-      "agents",
-      "course",
-      "huggingface",
-      "langchain",
-      "llamaindex",
-      "smolagents"
-    ]
-  },
-  {
-    "name": "astryx",
-    "owner": "meta",
-    "description": "An open source design system that's fully customizable and agent ready",
-    "url": "https://github.com/meta/astryx",
-    "homepage": "http://astryx.atmeta.com/",
-    "language": "TypeScript",
-    "langColor": "#3178c6",
-    "stars": 36261,
-    "topics": []
-  },
-  {
-    "name": "pentagi",
-    "owner": "vxcontrol",
-    "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
-    "url": "https://github.com/vxcontrol/pentagi",
-    "homepage": "https://pentagi.com/",
-    "language": "Go",
-    "langColor": "#00ADD8",
-    "stars": 36213,
-    "topics": [
-      "ai-agents",
-      "ai-security-tool",
-      "anthropic",
-      "autonomous-agents",
-      "golang",
-      "gpt",
-      "graphql",
-      "multi-agent-system",
-      "offensive-security",
-      "open-source",
-      "openai",
-      "penetration-testing",
-      "penetration-testing-tools",
-      "react",
-      "security-automation",
-      "security-testing",
-      "security-tools",
-      "self-hosted"
+      "data-analysis",
+      "data-science",
+      "data-visualization",
+      "microsoft-for-beginners",
+      "pandas",
+      "python"
     ]
   },
   {
@@ -2518,7 +2482,7 @@
     "homepage": "https://filee.sh/",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 36205,
+    "stars": 38152,
     "topics": [
       "audio-converter",
       "avalonia",
@@ -2543,6 +2507,66 @@
     ]
   },
   {
+    "name": "astryx",
+    "owner": "meta",
+    "description": "An open source design system that's fully customizable and agent ready",
+    "url": "https://github.com/meta/astryx",
+    "homepage": "http://astryx.atmeta.com/",
+    "language": "TypeScript",
+    "langColor": "#3178c6",
+    "stars": 36870,
+    "topics": []
+  },
+  {
+    "name": "agents-course",
+    "owner": "huggingface",
+    "description": "This repository contains the Hugging Face Agents Course. ",
+    "url": "https://github.com/huggingface/agents-course",
+    "homepage": null,
+    "language": "MDX",
+    "langColor": "#8b949e",
+    "stars": 36870,
+    "topics": [
+      "agentic-ai",
+      "agents",
+      "course",
+      "huggingface",
+      "langchain",
+      "llamaindex",
+      "smolagents"
+    ]
+  },
+  {
+    "name": "pentagi",
+    "owner": "vxcontrol",
+    "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
+    "url": "https://github.com/vxcontrol/pentagi",
+    "homepage": "https://pentagi.com/",
+    "language": "Go",
+    "langColor": "#00ADD8",
+    "stars": 36628,
+    "topics": [
+      "ai-agents",
+      "ai-security-tool",
+      "anthropic",
+      "autonomous-agents",
+      "golang",
+      "gpt",
+      "graphql",
+      "multi-agent-system",
+      "offensive-security",
+      "open-source",
+      "openai",
+      "penetration-testing",
+      "penetration-testing-tools",
+      "react",
+      "security-automation",
+      "security-testing",
+      "security-tools",
+      "self-hosted"
+    ]
+  },
+  {
     "name": "agent-skills",
     "owner": "vercel-labs",
     "description": "Vercel's official collection of agent skills",
@@ -2550,7 +2574,7 @@
     "homepage": "https://skills.sh/vercel-labs/agent-skills",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 35927,
+    "stars": 36182,
     "topics": []
   },
   {
@@ -2561,7 +2585,7 @@
     "homepage": "https://atuin.sh/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 33040,
+    "stars": 33064,
     "topics": [
       "ai-agents",
       "bash",
@@ -2584,7 +2608,7 @@
     "homepage": "https://univer.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 32646,
+    "stars": 32713,
     "topics": [
       "board",
       "collaboration",
@@ -2616,7 +2640,7 @@
     "homepage": null,
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 32634,
+    "stars": 32663,
     "topics": [
       "browser-extension",
       "chrome-extension",
@@ -2628,6 +2652,22 @@
     ]
   },
   {
+    "name": "anatomy",
+    "owner": "wheresryan22",
+    "description": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+    "url": "https://github.com/wheresryan22/anatomy",
+    "homepage": "https://skills.wheresryan.sh/anatomy",
+    "language": "JavaScript",
+    "langColor": "#f1e05a",
+    "stars": 32188,
+    "topics": [
+      "agent-skill",
+      "open-source",
+      "svg",
+      "vizualization"
+    ]
+  },
+  {
     "name": "qmd",
     "owner": "tobi",
     "description": "mini cli search engine for your docs, knowledge bases, meeting notes, whatever. Tracking current sota approaches while being all local",
@@ -2635,7 +2675,7 @@
     "homepage": null,
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 32053,
+    "stars": 32174,
     "topics": []
   },
   {
@@ -2646,7 +2686,7 @@
     "homepage": "https://bit.ly/awesome-gh",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 31809,
+    "stars": 31870,
     "topics": [
       "awesome",
       "awesome-list",
@@ -2658,42 +2698,6 @@
     ]
   },
   {
-    "name": "anatomy",
-    "owner": "wheresryan22",
-    "description": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
-    "url": "https://github.com/wheresryan22/anatomy",
-    "homepage": "https://skills.wheresryan.sh/anatomy",
-    "language": "JavaScript",
-    "langColor": "#f1e05a",
-    "stars": 31482,
-    "topics": [
-      "agent-skill",
-      "open-source",
-      "svg",
-      "vizualization"
-    ]
-  },
-  {
-    "name": "90DaysOfDevOps",
-    "owner": "MichaelCade",
-    "description": "This repository started out as a learning in public project for myself and has now become a structured learning map for many in the community. We have 3 years under our belt covering all things DevOps, including Principles, Processes, Tooling and Use Cases surrounding this vast topic. ",
-    "url": "https://github.com/MichaelCade/90DaysOfDevOps",
-    "homepage": "https://www.90daysofdevops.com/",
-    "language": "Shell",
-    "langColor": "#89e051",
-    "stars": 31017,
-    "topics": [
-      "ansible",
-      "backup",
-      "containers",
-      "devops",
-      "iac",
-      "kubernetes",
-      "networking",
-      "terraform"
-    ]
-  },
-  {
     "name": "agentmemory",
     "owner": "rohitg00",
     "description": "#1 Persistent memory for AI coding agents based on real-world benchmarks",
@@ -2701,7 +2705,7 @@
     "homepage": "https://www.agent-memory.dev/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 30926,
+    "stars": 31035,
     "topics": [
       "agentmemory",
       "agents",
@@ -2719,7 +2723,28 @@
       "omp",
       "openclaw",
       "opencode",
+      "orca-plugin",
       "pi"
+    ]
+  },
+  {
+    "name": "90DaysOfDevOps",
+    "owner": "MichaelCade",
+    "description": "This repository started out as a learning in public project for myself and has now become a structured learning map for many in the community. We have 3 years under our belt covering all things DevOps, including Principles, Processes, Tooling and Use Cases surrounding this vast topic. ",
+    "url": "https://github.com/MichaelCade/90DaysOfDevOps",
+    "homepage": "https://www.90daysofdevops.com/",
+    "language": "Shell",
+    "langColor": "#89e051",
+    "stars": 31021,
+    "topics": [
+      "ansible",
+      "backup",
+      "containers",
+      "devops",
+      "iac",
+      "kubernetes",
+      "networking",
+      "terraform"
     ]
   },
   {
@@ -2730,7 +2755,7 @@
     "homepage": "https://resemble-ai.github.io/chatterbox_demopage/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 28765,
+    "stars": 29059,
     "topics": []
   },
   {
@@ -2741,7 +2766,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 27528,
+    "stars": 27530,
     "topics": [
       "30dayofjavascript",
       "challenge",
@@ -2767,7 +2792,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 25910,
+    "stars": 25965,
     "topics": [
       "deep-learning",
       "platform",
@@ -2782,7 +2807,36 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 25691,
+    "stars": 25700,
+    "topics": []
+  },
+  {
+    "name": "blender",
+    "owner": "blender",
+    "description": "Official mirror of Blender",
+    "url": "https://github.com/blender/blender",
+    "homepage": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
+    "language": "C++",
+    "langColor": "#f34b7d",
+    "stars": 24073,
+    "topics": [
+      "3d",
+      "animation",
+      "b3d",
+      "computer-graphics",
+      "modeling",
+      "rendering"
+    ]
+  },
+  {
+    "name": "claude-video",
+    "owner": "bradautomates",
+    "description": "Give Claude the ability to watch any video. /watch downloads, extracts frames, transcribes, hands it all to Claude.",
+    "url": "https://github.com/bradautomates/claude-video",
+    "homepage": null,
+    "language": "Python",
+    "langColor": "#3572A5",
+    "stars": 24053,
     "topics": []
   },
   {
@@ -2793,7 +2847,7 @@
     "homepage": "https://vanna.ai/docs/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 23780,
+    "stars": 23767,
     "topics": [
       "agent",
       "ai",
@@ -2806,33 +2860,15 @@
     ]
   },
   {
-    "name": "claude-video",
-    "owner": "bradautomates",
-    "description": "Give Claude the ability to watch any video. /watch downloads, extracts frames, transcribes, hands it all to Claude.",
-    "url": "https://github.com/bradautomates/claude-video",
-    "homepage": null,
+    "name": "OpenJarvis",
+    "owner": "open-jarvis",
+    "description": "Personal AI, On Personal Devices",
+    "url": "https://github.com/open-jarvis/OpenJarvis",
+    "homepage": "https://openjarvis.stanford.edu/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 23627,
+    "stars": 23091,
     "topics": []
-  },
-  {
-    "name": "blender",
-    "owner": "blender",
-    "description": "Official mirror of Blender",
-    "url": "https://github.com/blender/blender",
-    "homepage": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
-    "language": "C++",
-    "langColor": "#f34b7d",
-    "stars": 23599,
-    "topics": [
-      "3d",
-      "animation",
-      "b3d",
-      "computer-graphics",
-      "modeling",
-      "rendering"
-    ]
   },
   {
     "name": "openshell",
@@ -2842,19 +2878,23 @@
     "homepage": "https://docs.nvidia.com/openshell/latest/",
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 22457,
+    "stars": 22632,
     "topics": []
   },
   {
-    "name": "OpenJarvis",
-    "owner": "open-jarvis",
-    "description": "Personal AI, On Personal Devices",
-    "url": "https://github.com/open-jarvis/OpenJarvis",
-    "homepage": "https://openjarvis.stanford.edu/",
-    "language": "Python",
-    "langColor": "#3572A5",
-    "stars": 21814,
-    "topics": []
+    "name": "motion-canvas",
+    "owner": "motion-canvas",
+    "description": "Visualize Your Ideas With Code",
+    "url": "https://github.com/motion-canvas/motion-canvas",
+    "homepage": "https://motion-canvas.io/",
+    "language": "TypeScript",
+    "langColor": "#3178c6",
+    "stars": 21450,
+    "topics": [
+      "animation",
+      "presentation",
+      "visualization"
+    ]
   },
   {
     "name": "DevOps-Roadmap",
@@ -2864,7 +2904,7 @@
     "homepage": "https://newsletter.techworld-with-milan.com/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 21110,
+    "stars": 21131,
     "topics": [
       "aws",
       "azure",
@@ -2888,21 +2928,6 @@
     ]
   },
   {
-    "name": "motion-canvas",
-    "owner": "motion-canvas",
-    "description": "Visualize Your Ideas With Code",
-    "url": "https://github.com/motion-canvas/motion-canvas",
-    "homepage": "https://motion-canvas.io/",
-    "language": "TypeScript",
-    "langColor": "#3178c6",
-    "stars": 21033,
-    "topics": [
-      "animation",
-      "presentation",
-      "visualization"
-    ]
-  },
-  {
     "name": "auto-ontology",
     "owner": "NVIDIA",
     "description": "Auto Ontology is a Python framework for building semantic, graph-based reasoning layers over data. It enables deterministic query generation, better context retrieval, and more explainable AI for LLM and agent workflows.",
@@ -2910,7 +2935,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 20124,
+    "stars": 20700,
     "topics": []
   },
   {
@@ -2932,7 +2957,7 @@
     "homepage": null,
     "language": "Jupyter Notebook",
     "langColor": "#8b949e",
-    "stars": 18640,
+    "stars": 18728,
     "topics": []
   },
   {
@@ -2943,7 +2968,7 @@
     "homepage": "https://vasanthk.gitbooks.io/react-bits",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 17424,
+    "stars": 17423,
     "topics": [
       "best-practices",
       "design-patterns",
@@ -2955,6 +2980,17 @@
     ]
   },
   {
+    "name": "mitnc",
+    "owner": "the-shop",
+    "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+    "url": "https://github.com/the-shop/mitnc",
+    "homepage": null,
+    "language": null,
+    "langColor": "#8b949e",
+    "stars": 17021,
+    "topics": []
+  },
+  {
     "name": "dagger",
     "owner": "dagger",
     "description": "Automation engine to build, test and ship any codebase. Runs locally, in CI, or directly in the cloud",
@@ -2962,7 +2998,7 @@
     "homepage": "https://dagger.io/",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 16693,
+    "stars": 16725,
     "topics": [
       "agents",
       "caching",
@@ -2977,25 +3013,14 @@
     ]
   },
   {
-    "name": "subtitleedit",
-    "owner": "SubtitleEdit",
-    "description": "the subtitle editor :)",
-    "url": "https://github.com/SubtitleEdit/subtitleedit",
-    "homepage": "http://www.nikse.dk/SubtitleEdit/Help",
-    "language": "C#",
-    "langColor": "#178600",
-    "stars": 15334,
-    "topics": []
-  },
-  {
     "name": "awesome-free-llm-apis",
     "owner": "mnfst",
-    "description": "List of Permanent Free LLM API  (API Keys)",
+    "description": "List of Permanent Free LLM APIs  (API Keys)",
     "url": "https://github.com/mnfst/awesome-free-llm-apis",
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 15273,
+    "stars": 15593,
     "topics": [
       "ai",
       "aion",
@@ -3012,6 +3037,17 @@
     ]
   },
   {
+    "name": "subtitleedit",
+    "owner": "SubtitleEdit",
+    "description": "the subtitle editor :)",
+    "url": "https://github.com/SubtitleEdit/subtitleedit",
+    "homepage": "http://www.nikse.dk/SubtitleEdit/Help",
+    "language": "C#",
+    "langColor": "#178600",
+    "stars": 15406,
+    "topics": []
+  },
+  {
     "name": "dozzle",
     "owner": "amir20",
     "description": "Realtime log viewer for containers.  Supports Docker, Swarm and K8s. ",
@@ -3019,7 +3055,7 @@
     "homepage": "https://dozzle.dev/",
     "language": "Go",
     "langColor": "#00ADD8",
-    "stars": 15150,
+    "stars": 15188,
     "topics": [
       "docker",
       "docker-container",
@@ -3042,7 +3078,7 @@
     "homepage": "https://devblogs.microsoft.com/dotnet/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 15128,
+    "stars": 15130,
     "topics": []
   },
   {
@@ -3053,7 +3089,7 @@
     "homepage": "https://learn.microsoft.com/ef/",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 14827,
+    "stars": 14829,
     "topics": [
       "aspnet-product",
       "c-sharp",
@@ -3074,7 +3110,7 @@
     "homepage": "https://interfaces.dev/magazine/skills",
     "language": "Markdown",
     "langColor": "#8b949e",
-    "stars": 14138,
+    "stars": 14360,
     "topics": []
   },
   {
@@ -3085,7 +3121,7 @@
     "homepage": "https://alexandresanlim.github.io/Badges4-README.md-Profile/",
     "language": "Markdown",
     "langColor": "#8b949e",
-    "stars": 13630,
+    "stars": 13642,
     "topics": [
       "awesome",
       "awesome-list",
@@ -3117,7 +3153,7 @@
     "homepage": "https://www.gitbook.com/book/krasimir/react-in-patterns/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 13571,
+    "stars": 13572,
     "topics": [
       "data-flow",
       "dependency",
@@ -3145,7 +3181,7 @@
     "homepage": "https://docs.microsoft.com/aspnet/core",
     "language": "C#",
     "langColor": "#178600",
-    "stars": 13157,
+    "stars": 13158,
     "topics": [
       "asp",
       "aspnet",
@@ -3162,7 +3198,7 @@
     "homepage": "https://opusjake.ai/",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 12223,
+    "stars": 12683,
     "topics": [
       "agent",
       "agent-skills",
@@ -3183,7 +3219,7 @@
     "homepage": "https://mjmirza.github.io/app-store-compliance/",
     "language": "Shell",
     "langColor": "#89e051",
-    "stars": 11908,
+    "stars": 12217,
     "topics": [
       "accessibility",
       "ai-agents",
@@ -3226,7 +3262,7 @@
     "homepage": "https://infinite.red/technologies/react-native",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 10410,
+    "stars": 10408,
     "topics": []
   },
   {
@@ -3237,7 +3273,7 @@
     "homepage": null,
     "language": "PowerShell",
     "langColor": "#8b949e",
-    "stars": 10036,
+    "stars": 10058,
     "topics": [
       "25h2",
       "26h2",
@@ -3267,7 +3303,7 @@
     "homepage": "https://jomjol.github.io/AI-on-the-edge-device-docs/",
     "language": "C++",
     "langColor": "#f34b7d",
-    "stars": 9076,
+    "stars": 9096,
     "topics": []
   },
   {
@@ -3278,7 +3314,7 @@
     "homepage": null,
     "language": "Rust",
     "langColor": "#dea584",
-    "stars": 8874,
+    "stars": 8877,
     "topics": []
   },
   {
@@ -3289,7 +3325,7 @@
     "homepage": "https://wwweb-dev-resources.netlify.app/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 8109,
+    "stars": 8107,
     "topics": [
       "chrome-extensions",
       "color-palettes",
@@ -3310,7 +3346,7 @@
     "homepage": "https://dockerlabs.collabnix.com/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 8036,
+    "stars": 8037,
     "topics": [
       "advance",
       "beginners",
@@ -3332,7 +3368,7 @@
     "homepage": "http://owlcarousel2.github.io/OwlCarousel2/",
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 7871,
+    "stars": 7870,
     "topics": []
   },
   {
@@ -3363,7 +3399,7 @@
     "homepage": "https://transitions.dev/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 6876,
+    "stars": 7074,
     "topics": [
       "design",
       "motion",
@@ -3397,7 +3433,7 @@
     "homepage": null,
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 6201,
+    "stars": 6229,
     "topics": [
       "academic-research",
       "ai-agents",
@@ -3421,7 +3457,7 @@
     "homepage": null,
     "language": "JavaScript",
     "langColor": "#f1e05a",
-    "stars": 5980,
+    "stars": 6014,
     "topics": []
   },
   {
@@ -3432,7 +3468,7 @@
     "homepage": "https://www.onlyoffice.com/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 5932,
+    "stars": 5987,
     "topics": [
       "collaboration",
       "desktop",
@@ -3458,34 +3494,12 @@
     "homepage": "https://agentation.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 5678,
+    "stars": 5717,
     "topics": [
       "ai",
       "design",
       "tools",
       "ui"
-    ]
-  },
-  {
-    "name": "Remove-MS-Edge",
-    "owner": "ShadowWhisperer",
-    "description": "Uninstall Microsoft Edge with a batch script.",
-    "url": "https://github.com/ShadowWhisperer/Remove-MS-Edge",
-    "homepage": null,
-    "language": "Batchfile",
-    "langColor": "#8b949e",
-    "stars": 5599,
-    "topics": [
-      "batch",
-      "edge",
-      "microsoft",
-      "removal",
-      "remove",
-      "remover",
-      "script",
-      "uninstall",
-      "uninstaller",
-      "windows"
     ]
   },
   {
@@ -3496,7 +3510,7 @@
     "homepage": "https://libraries.dev/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 5472,
+    "stars": 5524,
     "topics": [
       "beam",
       "design",
@@ -3507,20 +3521,6 @@
     ]
   },
   {
-    "name": "fsearch",
-    "owner": "cboxdoerfer",
-    "description": "A fast file search utility for Unix-like systems based on GTK3",
-    "url": "https://github.com/cboxdoerfer/fsearch",
-    "homepage": null,
-    "language": "C",
-    "langColor": "#8b949e",
-    "stars": 4582,
-    "topics": [
-      "file-search",
-      "search-engine"
-    ]
-  },
-  {
     "name": "linkedin-agent-skill",
     "owner": "Jakeschincariol",
     "description": "Eleven free Claude skills that run a LinkedIn account: posts off 21 hook formulas, comments, replies, profile score, weekly plan, and a humanizer that strips the AI fingerprint and scores the draft before it goes out.",
@@ -3528,7 +3528,7 @@
     "homepage": "https://opusjake.ai/r/linkedin-agent",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 4515,
+    "stars": 4709,
     "topics": [
       "agent-skills",
       "ai-humanizer",
@@ -3540,6 +3540,20 @@
     ]
   },
   {
+    "name": "fsearch",
+    "owner": "cboxdoerfer",
+    "description": "A fast file search utility for Unix-like systems based on GTK3",
+    "url": "https://github.com/cboxdoerfer/fsearch",
+    "homepage": null,
+    "language": "C",
+    "langColor": "#8b949e",
+    "stars": 4592,
+    "topics": [
+      "file-search",
+      "search-engine"
+    ]
+  },
+  {
     "name": "LMOps",
     "owner": "microsoft",
     "description": "General technology for enabling AI capabilities w/ LLMs and MLLMs",
@@ -3547,7 +3561,7 @@
     "homepage": "https://aka.ms/GeneralAI",
     "language": "Python",
     "langColor": "#3572A5",
-    "stars": 4480,
+    "stars": 4479,
     "topics": [
       "agi",
       "gpt",
@@ -3570,7 +3584,7 @@
     "homepage": "https://kananinirav.com/",
     "language": "HTML",
     "langColor": "#e34c26",
-    "stars": 4373,
+    "stars": 4379,
     "topics": [
       "amazon-web-services",
       "aws",
@@ -3597,7 +3611,7 @@
     "homepage": "https://mstryoda.github.io/kubernetes-kitap/#/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 1891,
+    "stars": 1892,
     "topics": [
       "book",
       "containers",
@@ -3669,7 +3683,7 @@
     "homepage": "https://creativedesignsguru.com/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 690,
+    "stars": 689,
     "topics": [
       "boilerplate",
       "boilerplate-front-end",
@@ -3717,7 +3731,7 @@
     "homepage": "https://extensions.gnome.org/extension/8834/copyous/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 669,
+    "stars": 671,
     "topics": [
       "clipboard-manager",
       "gnome",
@@ -3744,7 +3758,7 @@
     "homepage": "https://canirun.ai/",
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 617,
+    "stars": 635,
     "topics": []
   },
   {
@@ -3755,8 +3769,25 @@
     "homepage": null,
     "language": null,
     "langColor": "#8b949e",
-    "stars": 533,
+    "stars": 547,
     "topics": []
+  },
+  {
+    "name": "chatgpt-youtube-agent-skill",
+    "owner": "Jakeschincariol",
+    "description": "Eleven ChatGPT skills that run a YouTube channel. Free, MIT, no signup, no API key.",
+    "url": "https://github.com/Jakeschincariol/chatgpt-youtube-agent-skill",
+    "homepage": null,
+    "language": "Python",
+    "langColor": "#3572A5",
+    "stars": 382,
+    "topics": [
+      "agent",
+      "chatgpt",
+      "chatgpt-skills",
+      "codex",
+      "youtube"
+    ]
   },
   {
     "name": "Microsoft-Azure-AZ-900-Microsoft-Azure-Fundamentals-Practice-Tests-Exams-Questions-Answers",
@@ -3766,7 +3797,7 @@
     "homepage": "https://education.ditectrev.com/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 364,
+    "stars": 365,
     "topics": [
       "az-900",
       "az900",
@@ -3788,23 +3819,6 @@
       "microsoft-entra-id",
       "practice-exam",
       "practice-exams"
-    ]
-  },
-  {
-    "name": "chatgpt-youtube-agent-skill",
-    "owner": "Jakeschincariol",
-    "description": "Eleven ChatGPT skills that run a YouTube channel. Free, MIT, no signup, no API key.",
-    "url": "https://github.com/Jakeschincariol/chatgpt-youtube-agent-skill",
-    "homepage": null,
-    "language": "Python",
-    "langColor": "#3572A5",
-    "stars": 357,
-    "topics": [
-      "agent",
-      "chatgpt",
-      "chatgpt-skills",
-      "codex",
-      "youtube"
     ]
   },
   {
@@ -3830,7 +3844,7 @@
     "homepage": "https://muratdincc.github.io/dotnet-tips-turkish/",
     "language": null,
     "langColor": "#8b949e",
-    "stars": 210,
+    "stars": 211,
     "topics": [
       "dotnet",
       "dotnet-core",
@@ -3858,7 +3872,7 @@
     "homepage": null,
     "language": "Java",
     "langColor": "#b07219",
-    "stars": 179,
+    "stars": 183,
     "topics": []
   },
   {
@@ -3888,7 +3902,7 @@
     "homepage": null,
     "language": "TypeScript",
     "langColor": "#3178c6",
-    "stars": 18,
+    "stars": 21,
     "topics": [
       "animated-wallpaper",
       "desktop-customization",
